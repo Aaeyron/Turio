@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: var(--font-fredoka), "Fredoka", "Nunito", ui-rounded, sans-serif;
+  --font-sans: var(--font-nunito), "Nunito", system-ui, -apple-system, sans-serif;
+
+  --color-cream: #fffbf5;
+  --color-oat: #f7f0e6;
+  --color-card: #ffffff;
+  --color-border-warm: #efe6da;
+  --color-espresso: #2a2522;
+  --color-cocoa: #6d625a;
+
+  --color-sage: #2f7d6d;
+  --color-sage-dark: #236154;
+  --color-sage-soft: #e7f4f0;
+  --color-honey: #f4b942;
+  --color-honey-soft: #fff6df;
+  --color-peach: #f07f6b;
+  --color-peach-soft: #ffece8;
+  --color-lavender: #7c6ee6;
+  --color-lavender-soft: #efeffd;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background-color: #fffbf5;
+  color: #2a2522;
+  font-family: var(--font-nunito), "Nunito", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-fredoka), "Fredoka", "Nunito", ui-rounded, sans-serif;
+}
+
+/* Soft notebook dot pattern for hero/canvas sections */
+.bg-turio-dots {
+  background-color: #fffbf5;
+  background-image: radial-gradient(#e7dccd 1.1px, transparent 1.1px);
+  background-size: 20px 20px;
+}
+
+.shadow-cozy {
+  box-shadow: 0 8px 24px -10px rgba(82, 62, 42, 0.1), 0 2px 6px -2px rgba(82, 62, 42, 0.05);
+}
+
+.shadow-cozy-lg {
+  box-shadow: 0 18px 40px -16px rgba(47, 125, 109, 0.18), 0 4px 12px -4px rgba(82, 62, 42, 0.07);
+}
+
+.shadow-pill {
+  box-shadow: 0 4px 0 0 rgba(42, 37, 34, 0.08);
+}
+
+@keyframes turio-bob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-turio-bob {
+  animation: turio-bob 3.2s ease-in-out infinite;
+}
+
+@keyframes turio-pop {
+  0% {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-turio-pop {
+  animation: turio-pop 0.22s ease-out forwards;
+}
+
+/* Friendly scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #dfd4c5;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #cbbdab;
+}
+
+/* Safe area padding for mobile bottom bar (iOS notch/home indicator) */
+.pb-safe {
+  padding-bottom: max(0.65rem, env(safe-area-inset-bottom));
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}

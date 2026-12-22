@@ -1,0 +1,443 @@
+import type {
+  DemoScriptDoc,
+  LessonPlanDoc,
+  PresentationDoc,
+  WorkspaceDocument,
+  WorkspaceFolder,
+} from "./types";
+
+export const SEED_FOLDERS: WorkspaceFolder[] = [
+  { id: "folder_default", name: "Practice Teaching", color: "#2F7D6D", emoji: "🌱", createdAt: "2026-12-10T08:00:00.000Z" },
+  { id: "folder_fs", name: "Field Study 1", color: "#7C6EE6", emoji: "📓", createdAt: "2026-12-11T08:00:00.000Z" },
+  { id: "folder_demos", name: "Demo Teaching", color: "#F07F6B", emoji: "🎤", createdAt: "2026-12-12T08:00:00.000Z" },
+  { id: "folder_exams", name: "LET & Reviews", color: "#F4B942", emoji: "⭐", createdAt: "2026-12-13T08:00:00.000Z" },
+];
+
+export const SEED_PLAN_PHOTOSYNTHESIS: LessonPlanDoc = {
+  id: "plan_seed_photo",
+  type: "lesson_plan",
+  title: "Photosynthesis: How Plants Make Food",
+  description: "Complete DepEd 4As lesson plan with low-tech leaf activity, guided questions & exit ticket.",
+  folderId: "folder_default",
+  tags: ["4As", "Science 7", "Demo Ready"],
+  favorite: true,
+  status: "ready",
+  source: "offline-template",
+  createdAt: "2026-12-18T09:00:00.000Z",
+  updatedAt: "2026-12-21T14:30:00.000Z",
+  syncStatus: "local-only",
+  version: 2,
+  content: {
+    templateId: "4as",
+    subject: "Science",
+    gradeLevel: "Grade 7",
+    quarterOrTerm: "Quarter 2 / Week 3",
+    durationMinutes: 45,
+    instructionalApproach: "Constructivist / Inquiry-Based",
+    language: "English",
+    learningCompetency:
+      "Differentiate the basic features and importance of photosynthesis as the energy-capturing process in plants.",
+    objectives: [
+      "Identify the raw materials (sunlight, water, carbon dioxide) and products (glucose, oxygen) of photosynthesis.",
+      "Construct a simple visual flow diagram explaining how plants make their own food.",
+      "Appreciate the role of plants in sustaining clean air and life in the local community.",
+    ],
+    materials: [
+      "Fresh green leaf sample (or printed leaf photo cards for low-resource rooms)",
+      "Color-coded equation flashcards (CO₂, H₂O, Sunlight, Glucose, O₂)",
+      "Manila paper / recycled bond paper & crayons",
+      "YourFriendlyTurio Matcha Notebook slide deck (with PDF backup)",
+    ],
+    sections: [
+      {
+        id: "sec_photo_1",
+        title: "Preliminary Activities",
+        subtitle: "Prayer, greeting, attendance, review & motivation",
+        durationMinutes: 6,
+        items: [
+          "Warm greeting, short opening prayer, attendance check, and quick breathing stretch.",
+          "Quick review: 'Living vs. Non-Living' rapid-fire hand raise.",
+          "Motivation Hook: Hold up a healthy leaf and ask, 'Where does this leaf's lunch come from—no Jollibee or canteen nearby!'",
+        ],
+        teacherNote: "Smile warmly during the 'lunch' joke—it instantly relaxes Grade 7 learners.",
+      },
+      {
+        id: "sec_photo_2",
+        title: "Activity",
+        subtitle: "Hands-on engaging starter task",
+        durationMinutes: 9,
+        items: [
+          "Divide the class into 4 cozy teams: Sunbeams, Droplets, Breezes, and Leaves.",
+          "Give each team shuffled equation cards and ask them to arrange 'What Goes IN' vs 'What Comes OUT' of the leaf.",
+          "Teams tape their guess on the board within 6 minutes.",
+        ],
+        teacherNote: "Circulate gently; give guiding hints rather than the final answer.",
+      },
+      {
+        id: "sec_photo_3",
+        title: "Analysis",
+        subtitle: "Guided processing questions",
+        durationMinutes: 8,
+        items: [
+          "Ask each team representative to explain why they placed each card where they did.",
+          "Process with questions: 'Why do indoor plants lean toward windows?' and 'What might happen if we cover a leaf from sunlight for a week?'",
+          "Connect student clues gently to chlorophyll inside the chloroplasts.",
+        ],
+      },
+      {
+        id: "sec_photo_4",
+        title: "Abstraction",
+        subtitle: "Concept synthesis & generalization",
+        durationMinutes: 9,
+        items: [
+          "Reveal the balanced word equation: Carbon Dioxide + Water + Sunlight → Glucose + Oxygen.",
+          "Introduce the memory chant: 'Sun, Water, Air go IN — Sugar & Oxygen WIN!'",
+          "Quick Think-Pair-Share: Learners teach the equation to their seatmate in 30 seconds.",
+        ],
+      },
+      {
+        id: "sec_photo_5",
+        title: "Application",
+        subtitle: "Transfer to real-life or group performance",
+        durationMinutes: 8,
+        items: [
+          "Mini-poster challenge: Draw a quick comic strip or local farm scene showing how rice/banana plants feed our barangay.",
+          "Simple Rubric: Scientific Accuracy (40%), Creativity/Clarity (40%), Teamwork (20%).",
+        ],
+      },
+      {
+        id: "sec_photo_6",
+        title: "Evaluation",
+        subtitle: "Quick formative check for understanding",
+        durationMinutes: 5,
+        items: [
+          "5-item Quick Quiz (thumbs/finger signals or 1/4 sheet): raw materials, site of photosynthesis, and main products.",
+          "Exit Ticket: 'One thing I'll thank a tree for today!'",
+        ],
+      },
+    ],
+    assessmentNotes:
+      "Target ≥80% mastery (4/5 correct). Learners scoring 0–2 will receive a 5-minute paired flashcard recap before the next lab session.",
+    assignment:
+      "Take care of or observe one plant near your home. Sketch its leaves and write 2 sentences about what it needs each day.",
+    reflectionPrompt:
+      "Did the card-sorting hook work smoothly within 9 minutes? Which team needed extra scaffolding?",
+  },
+};
+
+export const SEED_SLIDES_PHOTOSYNTHESIS: PresentationDoc = {
+  id: "slides_seed_photo",
+  type: "presentation",
+  title: "Photosynthesis Visual Deck",
+  description: "7-slide Matcha Notebook deck linked to the Grade 7 4As Lesson Plan.",
+  folderId: "folder_demos",
+  tags: ["Science 7", "Matcha Theme", "PPTX Ready"],
+  favorite: true,
+  status: "ready",
+  source: "offline-template",
+  createdAt: "2026-12-19T10:00:00.000Z",
+  updatedAt: "2026-12-21T16:00:00.000Z",
+  syncStatus: "local-only",
+  version: 1,
+  content: {
+    themeId: "matcha",
+    subject: "Science",
+    gradeLevel: "Grade 7",
+    linkedPlanId: "plan_seed_photo",
+    language: "English",
+    slides: [
+      {
+        id: "sl_p1",
+        layout: "title",
+        title: "Photosynthesis: How Plants Make Food",
+        subtitle: "Grade 7 Science • DepEd 4As Interactive Lesson",
+        bullets: ["Prepared with YourFriendlyTurio"],
+        speakerNotes: "Greet learners warmly! Hold up your sample green leaf right as you introduce the title.",
+        durationSeconds: 60,
+      },
+      {
+        id: "sl_p2",
+        layout: "objectives",
+        title: "Today's Learning Goals",
+        subtitle: "By the end of our 45-minute adventure, you can:",
+        bullets: [
+          "Identify the raw materials and products of photosynthesis.",
+          "Arrange a clear visual flow diagram of how plants make food.",
+          "Explain why caring for plants helps our whole community breathe.",
+        ],
+        speakerNotes: "Invite one enthusiastic volunteer to read the three goals aloud.",
+        durationSeconds: 90,
+      },
+      {
+        id: "sl_p3",
+        layout: "activity",
+        title: "Mystery Lunch Challenge!",
+        subtitle: "Turn & Talk • 2 Minutes",
+        bullets: [
+          "A mango tree never visits the school canteen...",
+          "So HOW does it eat, grow tall, and make sweet fruit?",
+          "Share your wildest guess with your partner!",
+        ],
+        speakerNotes: "Walk briefly down the center aisle and smile at pairs sharing fun answers.",
+        durationSeconds: 180,
+      },
+      {
+        id: "sl_p4",
+        layout: "two_column",
+        title: "The Leaf Kitchen Recipe",
+        subtitle: "What goes IN vs. What comes OUT",
+        bullets: [
+          "Sunlight (energy from the sun)",
+          "Water (absorbed by roots)",
+          "Carbon Dioxide (through tiny stomata)",
+        ],
+        rightColumn: [
+          "Glucose (sugar food for the plant!)",
+          "Oxygen (fresh air we breathe!)",
+          "Bonus: Growth & sweet fruit",
+        ],
+        speakerNotes: "Chant together: 'Sun, Water, Air go IN — Sugar and Oxygen WIN!'",
+        durationSeconds: 240,
+      },
+      {
+        id: "sl_p5",
+        layout: "activity",
+        title: "Team Comic Strip Challenge",
+        subtitle: "4 Groups • 8 Minutes",
+        bullets: [
+          "Draw a quick 3-panel story of a happy rice or banana plant making lunch.",
+          "Label the 3 inputs and 2 outputs clearly.",
+          "Rubric: Accuracy 40% • Clarity 40% • Teamwork 20%",
+        ],
+        speakerNotes: "Give a cheerful 2-minute warning chime before sharing time.",
+        durationSeconds: 480,
+      },
+      {
+        id: "sl_p6",
+        layout: "quiz",
+        title: "Quick Check: Show Your Fingers!",
+        subtitle: "Which gas is RELEASED by plants during photosynthesis?",
+        bullets: [
+          "1) Carbon Dioxide (CO₂)",
+          "2) Oxygen (O₂)",
+          "3) Nitrogen (N₂)",
+        ],
+        speakerNotes: "Answer is #2 — Oxygen! Praise everyone who tried.",
+        durationSeconds: 120,
+      },
+      {
+        id: "sl_p7",
+        layout: "summary",
+        title: "Thank a Tree Today!",
+        subtitle: "Exit Ticket & Light Assignment",
+        bullets: [
+          "Exit Ticket: Name 1 thing plants give your family.",
+          "Assignment: Sketch one plant at home and label what it needs daily.",
+          "Amazing work, Grade 7 scientists! 🌱",
+        ],
+        speakerNotes: "Close warmly and dismiss calmly with a big smile.",
+        durationSeconds: 90,
+      },
+    ],
+  },
+};
+
+export const SEED_DEMO_PHOTOSYNTHESIS: DemoScriptDoc = {
+  id: "demo_seed_photo",
+  type: "demo_script",
+  title: "30-Min Photosynthesis Demo Script",
+  description: "Timed teacher cues, board transitions & materials checklist for Practice Teaching Demo 1.",
+  folderId: "folder_demos",
+  tags: ["Demo 1", "Science 7", "Teleprompter"],
+  favorite: true,
+  status: "ready",
+  source: "offline-template",
+  createdAt: "2026-12-20T11:00:00.000Z",
+  updatedAt: "2026-12-22T02:15:00.000Z",
+  syncStatus: "local-only",
+  version: 1,
+  content: {
+    subject: "Science",
+    gradeLevel: "Grade 7",
+    totalMinutes: 30,
+    linkedPlanId: "plan_seed_photo",
+    linkedPresentationId: "slides_seed_photo",
+    teachingStyle: "Warm, Story-Driven & Interactive",
+    language: "English",
+    openingAffirmation:
+      "Breathe in confidence, smile with warmth, and teach the students right in front of you. You've got this, future educator! 🌱",
+    phases: [
+      {
+        id: "ph_s1",
+        phaseName: "Greeting, Prayer & Check-In",
+        minutes: 3,
+        teacherScript:
+          "\"Good morning, Grade 7! Please stand for our quick prayer. Pick up any small paper under your chair, take one happy breath, and say 'Hello!' to your seatmate!\"",
+        expectedStudentResponse: "Class prays quietly, tidies desks, and greets cheerfully.",
+        slideOrBoardCue: "Slide 1: Title Banner • Hold green leaf prop casually",
+        classroomTip: "Keep posture open and relaxed; glance warmly at the panel evaluator with a brief nod.",
+      },
+      {
+        id: "ph_s2",
+        phaseName: "Motivation: Mystery Lunch",
+        minutes: 4,
+        teacherScript:
+          "\"Everyone, look at this green leaf. Quick question—does this mango tree ever line up at the school canteen for lunch? No? Then HOW does it make its own food? Turn to a partner for 30 seconds!\"",
+        expectedStudentResponse: "Giggles, animated pair discussions, guesses like 'sunlight', 'water', 'soil'.",
+        slideOrBoardCue: "Slide 3: Mystery Lunch Challenge",
+        classroomTip: "Celebrate creative guesses before introducing the scientific term.",
+      },
+      {
+        id: "ph_s3",
+        phaseName: "Card-Sorting Group Activity",
+        minutes: 7,
+        teacherScript:
+          "\"Let's test your guesses! In your four teams—Sunbeams, Droplets, Breezes, and Leaves—sort these flashcards into 'What Goes IN' and 'What Comes OUT'. You have 5 minutes—ready, set, explore!\"",
+        expectedStudentResponse: "Groups arrange CO₂, H₂O, Sunlight vs Glucose, Oxygen on their desk or board.",
+        slideOrBoardCue: "Distribute card envelopes • Start timer",
+        classroomTip: "Walk around all four corners so the evaluator sees active, inclusive monitoring.",
+      },
+      {
+        id: "ph_s4",
+        phaseName: "Processing & Big Idea Chant",
+        minutes: 7,
+        teacherScript:
+          "\"Fantastic teamwork! Let's check together: Carbon Dioxide + Water + Sunlight go IN, and Glucose + Oxygen come OUT. Repeat our little chant with me: 'Sun, Water, Air go IN — Sugar and Oxygen WIN!'\"",
+        expectedStudentResponse: "Learners chant together joyfully and correct any misplaced cards.",
+        slideOrBoardCue: "Slide 4: The Leaf Kitchen Recipe",
+        classroomTip: "Clap lightly on the rhythm of the chant—memorable for panel rubrics!",
+      },
+      {
+        id: "ph_s5",
+        phaseName: "Quick Quiz & Application",
+        minutes: 6,
+        teacherScript:
+          "\"Time for our Finger Check! Which gas do plants release so we can breathe fresh air? Show 1 for CO₂, 2 for Oxygen, 3 for Nitrogen. On three—1, 2, 3! Yes! Number 2—Oxygen!\"",
+        expectedStudentResponse: "Most students raise 2 fingers; brief cheer and quick explanation.",
+        slideOrBoardCue: "Slide 6: Quick Check",
+        classroomTip: "Explicitly acknowledge any learners who hesitated and clarify gently.",
+      },
+      {
+        id: "ph_s6",
+        phaseName: "Exit Ticket & Warm Close",
+        minutes: 3,
+        teacherScript:
+          "\"Before we pack up, whisper one thing you'd like to thank a tree for today! Remember our light home sketch. Thank you so much for learning joyfully with me—see you next time!\"",
+        expectedStudentResponse: "Smiling reflections, tidy dismissal, respectful goodbye.",
+        slideOrBoardCue: "Slide 7: Thank a Tree Today!",
+        classroomTip: "End cleanly with 30 seconds to spare—excellent time management signal!",
+      },
+    ],
+    materialsChecklist: [
+      { id: "mc_1", label: "3 printed DLP/4As copies for panel evaluators", checked: true },
+      { id: "mc_2", label: "Real green leaf prop (wipes clean in pouch)", checked: true },
+      { id: "mc_3", label: "4 envelopes of color-coded equation flashcards", checked: false },
+      { id: "mc_4", label: "Masking tape + extra whiteboard marker", checked: false },
+      { id: "mc_5", label: "Offline PDF backup of Slide Deck on phone", checked: true },
+    ],
+    rubricFocus: [
+      "Subject Mastery & Clear Scaffolding",
+      "Student Engagement & Questioning Technique",
+      "Voice Projection, Warmth & Enthusiasm",
+      "Smooth Board / Slide Transitions",
+      "Accurate 30-Minute Pacing",
+    ],
+    closingReflection: "Review timer splits after rehearsal—aim to stay within 2 minutes of target per phase.",
+  },
+};
+
+export const SEED_PLAN_FRACTIONS: LessonPlanDoc = {
+  id: "plan_seed_frac",
+  type: "lesson_plan",
+  title: "Understanding Similar Fractions (5Es)",
+  description: "Bilingual Grade 4 Math inquiry plan using bibingka & pizza paper folds.",
+  folderId: "folder_fs",
+  tags: ["5Es", "Math 4", "Bilingual"],
+  favorite: false,
+  status: "draft",
+  source: "offline-template",
+  createdAt: "2026-12-16T08:00:00.000Z",
+  updatedAt: "2026-12-20T09:15:00.000Z",
+  syncStatus: "pending",
+  version: 1,
+  content: {
+    templateId: "5es",
+    subject: "Mathematics",
+    gradeLevel: "Grade 4",
+    quarterOrTerm: "Quarter 2 / Week 1",
+    durationMinutes: 45,
+    instructionalApproach: "Gamified & Interactive",
+    language: "Bilingual",
+    learningCompetency: "Visualizes and adds similar fractions using concrete paper-folding models.",
+    objectives: [
+      "Identify similar fractions (magkatulad na denominator) using colorful paper strips.",
+      "Add simple similar fractions accurately and show solutions neatly.",
+      "Share strategies respectfully during group math talk (pagpapahalaga sa pagtutulungan).",
+    ],
+    materials: [
+      "Recycled paper circles (bibingka / pizza cutouts)",
+      "Color markers & fraction wall strip",
+      "Show-me boards or reusable plastic sleeves",
+    ],
+    sections: [
+      {
+        id: "sec_fr_1",
+        title: "Engage",
+        subtitle: "Hook curiosity & surface prior ideas",
+        durationMinutes: 7,
+        items: [
+          "Show a paper bibingka cut into 4 equal slices. Ask: 'Kung kumain si Ana ng 1 slice at si Ben ng 2 slices, ilang slice na ang nakain?'",
+          "Invite enthusiastic counting together.",
+        ],
+      },
+      {
+        id: "sec_fr_2",
+        title: "Explore",
+        subtitle: "Investigate, test, or manipulate models",
+        durationMinutes: 11,
+        items: [
+          "Pairs fold their paper strip into 8 equal parts and shade 2/8 + 3/8 in two colors.",
+          "Count the total shaded parts while keeping the bottom number (denominator) the same.",
+        ],
+      },
+      {
+        id: "sec_fr_3",
+        title: "Explain",
+        subtitle: "Learner articulation & concept clarification",
+        durationMinutes: 9,
+        items: [
+          "Ask volunteers: 'Bakit hindi nagbago ang 8 sa ibaba?'",
+          "Highlight rule: Add the numerators, copy the common denominator.",
+        ],
+      },
+      {
+        id: "sec_fr_4",
+        title: "Elaborate",
+        subtitle: "Extend understanding to a new context",
+        durationMinutes: 10,
+        items: [
+          "Mini-challenge: Sari-sari juice sharing word problems in pairs.",
+        ],
+      },
+      {
+        id: "sec_fr_5",
+        title: "Evaluate",
+        subtitle: "Assess conceptual mastery",
+        durationMinutes: 8,
+        items: [
+          "5-item Show-Me Board rapid check followed by a short notebook reflection.",
+        ],
+      },
+    ],
+    assessmentNotes: "Check common misconception of adding denominators together (e.g., 1/4 + 2/4 ≠ 3/8).",
+    assignment: "Draw your favorite snack cut into equal parts and write 1 simple addition sentence using similar fractions.",
+    reflectionPrompt: "Did every learner fold equal parts accurately? Prepare pre-folded backups next time.",
+  },
+};
+
+export const SEED_DOCUMENTS: WorkspaceDocument[] = [
+  SEED_DEMO_PHOTOSYNTHESIS,
+  SEED_SLIDES_PHOTOSYNTHESIS,
+  SEED_PLAN_PHOTOSYNTHESIS,
+  SEED_PLAN_FRACTIONS,
+];
