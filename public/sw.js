@@ -1,10 +1,12 @@
-const CACHE_NAME = "turio-offline-v1";
+const CACHE_NAME = "turio-offline-v2";
 const PRECACHE_URLS = [
   "/",
+  "/studio",
   "/library",
   "/plans",
   "/slides",
   "/demos",
+  "/videos",
   "/offline",
   "/evaluate",
   "/icon.svg",

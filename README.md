@@ -45,12 +45,12 @@ Most students—especially from provincial communities—do not have laptops or 
 
 | Capability | Status | Details |
 | --- | --- | --- |
-| **Prompt-First Turio Bundle Flow** | 🚧 Planned / Next | Single conversational prompt to Turio that accepts topic details and generates a linked Lesson Plan, PPT deck, Demo Script, and optional video storyboard/assets together. |
+| **Prompt-First Turio Bundle Flow** | ✅ Live in MVP | Conversational prompt studio (`/studio`) and Home composer that accept topic details and create linked Lesson Plan + PPT deck + Demo Script together, plus optional video storyboard plan. |
 | **AI-Assisted Lesson Plan Studio** | ✅ Live in MVP | Structured **DepEd** (`4As`, `DLP`, `DLL` 5-day matrix, `5Es`, `UbD`) and **CHED / General** (`OBE`, `Modular/SLM`) templates in English, Filipino, & Bilingual; Bloom's verb helper, inline editing, and section refinement (`/plans`). |
 | **AI Presentation Deck Studio (PPT)** | ✅ Live in MVP | Generate decks from a topic or linked lesson plan; 5 classroom themes, 7 layouts, slide reordering, speaker notes, Present Mode, and real `.PPTX` / `.PDF` downloads (`/slides`). |
 | **Teaching Demo Script & Rehearsal** | ✅ Live in MVP | Timed run-of-show pacing bar, teacher script cues, expected student responses, slide/board cues, materials checklist, rubric focus, and live **Rehearsal Teleprompter & Timer** (`/demos`). |
-| **Overall Topic / Demo Video Generator** | 🚧 Planned / Next | Turn the full lesson topic & demo script into an AI-assembled demo video (narration, animated slides/visuals, captions, and exportable MP4) with no manual editing needed. |
-| **Per-Example AI Short Video Generator** | 🚧 Planned / Next | Optional toggle per example in a lesson plan to generate short, entertaining, grade-appropriate clips specifically tuned for **elementary & high school** learners (storyboards → voiced/animated clips). |
+| **Overall Topic / Demo Video Generator** | 🚧 UI Preview (`/videos`) | Interactive storyboard, style/voice/aspect controls, and animated scene player ready; AI MP4 rendering engine coming next. |
+| **Per-Example AI Short Video Generator** | 🚧 UI Preview (`/videos`) | Per-example toggle UI tailored for **elementary & high school** engagement (Playful vs. Dynamic vibes, 9:16 phone / 16:9 screen) — AI MP4 rendering coming next. |
 | **Centralized Academic Workspace** | ✅ Live in MVP | Organize plans, decks, scripts, (and future videos) with custom emoji folders, tags, search, filters, starring, duplicate, and starter samples (`/library`). |
 | **Mobile-First Responsive UI & PWA** | ✅ Live in MVP | Bottom navigation on smartphones, sidebar on tablets/desktops, installable on Android Chrome & iOS Safari via `manifest.ts` and `public/sw.js`. |
 | **Offline-Ready File Exports** | ✅ Live in MVP | Client-side **DOCX**, **PPTX**, and **PDF** downloads that work without internet. |
