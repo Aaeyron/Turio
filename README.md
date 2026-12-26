@@ -6,7 +6,7 @@
 
 > *Living Document* — This README reflects the finalized core scope of **YourFriendlyTurio** and will continue to be updated as plans and features evolve.
 
-**Quick Links:** [Overview](#overview--refined-scope) · [Architecture](#system-architecture) · [Workflows](#detailed-workflows) · [Design](#design-philosophy) · [Evidence](#supporting-studies--evidence) · [Tech Stack](#current-tech-stack) · [Setup](#getting-started-local-development) · [Structure](#repository-structure)
+**Quick Links:** [Overview](#overview--refined-scope) · [Architecture](#system-architecture) · [Workflows](#detailed-workflows) · [Design](#design-philosophy) · [Evidence](#supporting-studies--evidence) · [SDGs](#supporting-un-sustainable-development-goals-sdgs) · [Tech Stack](#current-tech-stack) · [Setup](#getting-started-local-development) · [Structure](#repository-structure)
 
 ---
 
@@ -24,6 +24,7 @@
 - [Design Philosophy](#design-philosophy)
 - [Supporting Studies & Evidence](#supporting-studies--evidence)
   - [Balanced Considerations from the Research](#balanced-considerations-from-the-research)
+- [Supporting UN Sustainable Development Goals (SDGs)](#supporting-un-sustainable-development-goals-sdgs)
 - [Platform Strategy](#platform-strategy)
 - [Current Tech Stack](#current-tech-stack)
 - [Getting Started (Local Development)](#getting-started-local-development)
@@ -151,6 +152,24 @@ The concept behind **YourFriendlyTurio** is grounded in empirical education rese
 
 ---
 
+## Supporting UN Sustainable Development Goals (SDGs)
+
+YourFriendlyTurio aligns with specific targets in the **United Nations 2030 Agenda for Sustainable Development**, backed by official UN targets and published education research.
+
+| SDG & Official Target | How YourFriendlyTurio Aligns | Supporting Research / Official Source |
+| --- | --- | --- |
+| **SDG 4 — Quality Education** (`4.1`, `4.4`, `4.c`) | Strengthens pre-service teacher preparation with structured lesson templates, practical ICT workflows, editable slides, and classroom-ready visual scripts—supporting future qualified teachers and learner outcomes. | [UN SDG 4](https://sdgs.un.org/goals/goal4) · Roy et al. (2024) · Poet et al. (2026) · [Miao & Holmes / UNESCO (2023)](https://doi.org/10.54675/EWZM9535) |
+| **SDG 9 — Industry, Innovation & Infrastructure** (`9.c`) | Lightweight progressive web app with local offline storage (`IndexedDB`) and browser-side DOCX/PPTX/PDF exports keeps working reliably under limited, costly, or interrupted internet connections. | [UN SDG 9](https://sdgs.un.org/goals/goal9) · [UNESCO (2023)](https://doi.org/10.54676/UZQV8501) |
+| **SDG 10 — Reduced Inequalities** (`10.2`, `10.3`) | Lowers device barriers for provincial and lower-income Education students who rely primarily on smartphones rather than laptops, paired with WCAG 2.2 AA accessibility (captions, transcripts, high contrast). | [UN SDG 10](https://sdgs.un.org/goals/goal10) · [UNESCO (2023)](https://doi.org/10.54676/UZQV8501) |
+| **SDG 8 — Decent Work & Economic Growth** (`8.2`) | Reduces repetitive formatting and drafting time so future and practicing educators can focus on learner guidance and classroom delivery rather than unpaid after-hours prep work. | [UN SDG 8](https://sdgs.un.org/goals/goal8) · [Walton Family Foundation & Gallup (2025)](https://www.gallup.com/analytics/659819/k-12-teacher-research.aspx) · [EDCOM II (2025)](https://edcom2.gov.ph) |
+| **SDG 5 — Gender Equality** *(secondary)* | Because basic education teaching in the Philippines is predominantly female, cutting repetitive after-hours preparation burden supports healthier work-life balance and educator retention. | [UN SDG 5](https://sdgs.un.org/goals/goal5) · [EDCOM II (2025)](https://edcom2.gov.ph) |
+
+> Full capstone & startup research paper (Word / Google Docs compatible): [`docs/YourFriendlyTurio - An AI-powered academic and teaching preparation workspace for future educators.docx`](./docs/YourFriendlyTurio%20-%20An%20AI-powered%20academic%20and%20teaching%20preparation%20workspace%20for%20future%20educators.docx) · Markdown source: [`paper/research-document.md`](./paper/research-document.md)
+
+[↑ Back to top](#top)
+
+---
+
 ## Platform Strategy
 
 1. **Web-First (Current Focus):** Responsive Next.js web application and installable Progressive Web App (PWA) so students can use it immediately from phone and laptop browsers.
@@ -200,7 +219,9 @@ src/
   context/      # Local-first workspace state & sync queue
   lib/          # Shared types, templates, AI client & fallback, IndexedDB, Supabase, exporters, seed data
 public/         # App icon & offline service worker
-docs/           # Design system documentation
+docs/           # Design system documentation & capstone/startup Word (.docx) paper
+paper/          # Plain-writing markdown research document source
+research/       # Allowed domain terms list for writing checks
 supabase/       # Optional Postgres schema & RLS policies
 ```
 

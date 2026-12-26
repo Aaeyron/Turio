@@ -1,0 +1,61 @@
+# Official title requested by the project proponent
+AI-powered
+# Official UN SDG names and quoted target wording
+Least developed countries
+Sustainable Development Goals
+# Standard software and research terms
+ISO/IEC 25010
+Input-Process-Output
+quasi-experimental
+t-test
+p-value
+K-12
+DepEd
+CHED
+EDCOM II
+WCAG 2.2 AA
+Data Privacy Act of 2012
+RA 10173
+# Official framework and technical names
+Next.js
+Tailwind CSS
+IndexedDB
+Supabase
+PostgreSQL
+DOCX
+PPTX
+PDF
+MP4
+PWA
+OpenAlex
+CrossRef
+scite.ai
+# Terms from cited titles and authors
+Teacher Choices Trial
+Cognitive Theory of Multimedia Learning
+Aila
+YourFriendlyTurio
+BSEd
+BEEd
+BECEd
+BSNEd
+4As
+5Es
+UbD
+DLP
+DLL
+OBE
+SLM
+# Standard educational terms
+pre-service
+lesson plan
+non-teaching
+self-paced
+# Product descriptors retained in official scope quotes
+mobile-first
+local-first
+offline-first
+real-time
+well-structured
+human-centered
+user-centered
