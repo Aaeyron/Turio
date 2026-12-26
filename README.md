@@ -1,95 +1,66 @@
-# YourFriendlyTurio 🌱
+# YourFriendlyTurio
 
-**An AI-powered, mobile-first academic and teaching preparation workspace for future educators and teachers.**
+**An AI-powered, mobile-first academic and teaching preparation workspace designed for student teachers, future educators, and professional teachers.**
 
-> *Living Document* — This README reflects both our current **web-first MVP** and the evolving roadmap for **YourFriendlyTurio**. It will be updated as we build and refine each module.
-
----
-
-## Vision & Problem We Are Solving
-
-Education students—especially those relying primarily on smartphones or studying in provincial communities without easy access to laptops or editing software—spend significant time preparing fragmented teaching requirements across multiple apps:
-
-- Lesson plans
-- PowerPoint presentations (PPT/PPTX)
-- Teaching demonstration scripts and videos
-- Engaging visual and video examples for elementary and high school learners
-
-**YourFriendlyTurio** brings this workflow into **one cute, friendly, affordable, and mobile-first workspace**. Instead of bouncing between document editors, slide apps, and video editors, future educators can simply **prompt Turio with their topic and lesson details** and generate coordinated, classroom-ready materials—even without video editing skills.
+> *Living Document* — This README reflects the finalized core scope of **YourFriendlyTurio** and will continue to be updated as plans and features evolve.
 
 ---
 
-## Core Product Workflow (Target Experience)
+## Overview & Refined Scope
+
+**YourFriendlyTurio** goes beyond traditional LMS functionalities by focusing on the actual **preparation and delivery of classroom lessons**. Its primary purpose is to help educators prepare engaging, interactive, and well-structured classroom experiences by simplifying the creation of:
+
+1. **Structured Lesson Plans** — Generated and customized based on chosen subjects, topics, learning objectives, grade levels, and instructional templates (DepEd and CHED/general frameworks).
+2. **PowerPoint-Style Presentations** — Classroom-ready slides created directly from lesson plans, organizing key concepts, explanations, and learning activities cleanly with editable layouts and themes.
+3. **Educational & Teaching Demo Videos** — Entire lessons or selected topics transformed into entertaining, easy-to-understand videos designed to capture learners' attention and improve engagement.
+4. **AI-Powered Video Example Generation** — Teachers and student teachers stay in full control: instead of generating videos for everything automatically, users choose *which* written examples, exercises, scenarios, or explanations in their lesson materials to transform into short visual demonstrations showing real-life applications.
+
+Ultimately, YourFriendlyTurio aims to become an all-in-one AI teaching preparation companion that connects lesson planning, presentation creation, and educational video generation into one seamless workflow—helping educators deliver more engaging, understandable, creative, and enjoyable learning experiences.
+
+---
+
+## Core Workflow
 
 ```text
-Prompt Turio (Topic, Subject, Grade Level, Template, Details)
+Share Lesson Details (Topic, Subject, Grade Level, Objectives, Template)
         │
-        ├──► Structured Lesson Plan (DepEd 4As, DLP, DLL, 5Es, UbD, OBE, SLM)
-        ├──► Editable Presentation Deck (PPTX / PDF + Present Mode)
-        ├──► Teaching Demo Prep (Timed Script + Checklist + Overall Demo Video)
-        └──► Optional: AI Short Example Videos (per lesson example/concept —
-             designed to be entertaining & engaging for Elementary & High School
-             with zero video editing required)
+        ├──► Structured Lesson Plan (Editable • DepEd & CHED templates)
+        ├──► Classroom-Ready Slide Deck (Editable PPTX / PDF + Present Mode)
+        ├──► Teaching Demo Prep & Topic Video (Timed script + video preview)
+        └──► Selective Video Examples (Choose specific examples, exercises,
+             or scenarios to turn into short real-life educational clips)
 ```
 
-### The Optional AI Short Video Advantage
-Most students—especially from provincial communities—do not have laptops or experience with video editing tools to produce lively, age-appropriate clips. As a core planned upgrade, educators will be able to **choose** whether to generate:
-1. An **overall topic / demo video** to guide their teaching demonstration or introduce the full lesson.
-2. **Short AI-generated example videos** (one per example inside the lesson plan) tailored for **elementary and high school** attention spans—friendly narration, visual storytelling, captions, and pacing ready to show in class or on a phone.
+### User Control Over AI
+AI serves as a **supportive assistant** that sparks creativity and saves time while keeping educators in full control—every lesson plan, slide, script, and selected video example can be edited, customized, and personalized before use in class.
 
 ---
 
-## Feature Roadmap & Current Status
+## Design Philosophy
 
-**Status Legend:** `✅ Live in MVP` • `🚧 Planned / Next` • `📱 Future Phase`
+YourFriendlyTurio combines **Human-Centered Design**, **Minimalist Design**, **Learning-Centered Design**, and **Productivity-Oriented Design**:
 
-| Capability | Status | Details |
-| --- | --- | --- |
-| **Prompt-First Turio Bundle Flow** | ✅ Live in MVP | Conversational prompt studio (`/studio`) and Home composer that accept topic details and create linked Lesson Plan + PPT deck + Demo Script together, plus optional video storyboard plan. |
-| **AI-Assisted Lesson Plan Studio** | ✅ Live in MVP | Structured **DepEd** (`4As`, `DLP`, `DLL` 5-day matrix, `5Es`, `UbD`) and **CHED / General** (`OBE`, `Modular/SLM`) templates in English, Filipino, & Bilingual; Bloom's verb helper, inline editing, and section refinement (`/plans`). |
-| **AI Presentation Deck Studio (PPT)** | ✅ Live in MVP | Generate decks from a topic or linked lesson plan; 5 classroom themes, 7 layouts, slide reordering, speaker notes, Present Mode, and real `.PPTX` / `.PDF` downloads (`/slides`). |
-| **Teaching Demo Script & Rehearsal** | ✅ Live in MVP | Timed run-of-show pacing bar, teacher script cues, expected student responses, slide/board cues, materials checklist, rubric focus, and live **Rehearsal Teleprompter & Timer** (`/demos`). |
-| **Overall Topic / Demo Video Generator** | 🚧 UI Preview (`/videos`) | Interactive storyboard, style/voice/aspect controls, and animated scene player ready; AI MP4 rendering engine coming next. |
-| **Per-Example AI Short Video Generator** | 🚧 UI Preview (`/videos`) | Per-example toggle UI tailored for **elementary & high school** engagement (Playful vs. Dynamic vibes, 9:16 phone / 16:9 screen) — AI MP4 rendering coming next. |
-| **Centralized Academic Workspace** | ✅ Live in MVP | Organize plans, decks, scripts, (and future videos) with custom emoji folders, tags, search, filters, starring, duplicate, and starter samples (`/library`). |
-| **Mobile-First Responsive UI & PWA** | ✅ Live in MVP | Bottom navigation on smartphones, sidebar on tablets/desktops, installable on Android Chrome & iOS Safari via `manifest.ts` and `public/sw.js`. |
-| **Offline-Ready File Exports** | ✅ Live in MVP | Client-side **DOCX**, **PPTX**, and **PDF** downloads that work without internet. |
-| **Offline Drafts & Sync Queue** | ✅ Live in MVP | Local-first **IndexedDB** storage, sync queue, reconnect detection, Simulated Offline Mode toggle for demos, and optional **Supabase** schema (`/offline`, `supabase/schema.sql`). |
-| **ISO/IEC 25010 Evaluation Survey** | ✅ Live in MVP | Collect Education student ratings (Functional Suitability, Performance Efficiency, Usability, Reliability, Compatibility, Satisfaction) with live averages and CSV export (`/evaluate`). |
-| **Cloud Auth & Multi-Device Sync** | 🚧 Planned / Next | Connect Supabase Auth & Postgres sync across phone and laptop, plus cloud storage for generated video assets. |
-| **Native Android & Apple Apps** | 📱 Future Phase | Dedicated mobile apps (Google Play & Apple App Store) reusing `src/lib/types.ts`, API routes, and Supabase backend. |
+- Calm, approachable, nature-inspired palette (**Forest Green**, **Sage Green**, and **Warm Cream**) with consistent typography (`Inter`) and Light/Dark mode support.
+- Clean, mobile-first, responsive layout accessible on smartphones, tablets, laptops, and desktops.
+- Built with **WCAG 2.2 AA** accessibility in mind (clear contrast, keyboard focus rings, screen-reader labels, captions, and transcripts for video previews).
+- Offline-friendly drafts and client-side document exports for students working with limited bandwidth or relying on smartphones.
 
 ---
 
-## Alignment With Specific Objectives
+## Platform Strategy
 
-1. **AI-Assisted Lesson Plan Creation** — Structured templates, objectives, subject areas, grade levels, and instructional approaches (`/plans`, `/plans/new`, `/plans/[id]`).
-2. **AI-Powered Presentation Generation** — Transforms lesson topics and plans into organized, editable PowerPoint decks with customizable layouts and themes (`/slides`, `/slides/[id]`).
-3. **Teaching Demonstration Preparation** — Scripts, discussion flow, instructional activities, checklists, teleprompter timer (`/demos`, `/demos/[id]`), *plus planned overall demo video & optional per-example short videos*.
-4. **Centralized Academic Workspace** — Create, save, edit, manage, and organize all materials in one place (`/library`).
-5. **Mobile-First & Responsive Interface** — Designed for smartphones first, scaling smoothly to tablets, laptops, and desktops (PWA installable today).
-6. **Document Exporting & Downloading** — Export to **DOCX**, **PPTX**, and **PDF** directly in the browser (*plus planned MP4 video export*).
-7. **Offline Accessibility & Synchronization** — Access and edit saved drafts offline via IndexedDB with a sync queue when back online (`/offline`).
-8. **Evaluation & Feedback** — Built-in ISO/IEC 25010 student survey with CSV export (`/evaluate`).
-
----
-
-## Platform Strategy: Web-First → Mobile & Apple
-
-1. **Phase 1 — Web-First MVP (Current):** Responsive Next.js App Router app + installable PWA + offline IndexedDB + pluggable Gemini AI layer with Smart Offline Template fallback.
-2. **Phase 2 — Prompt-First Turio + AI Video Studio:** Unified prompt workspace, overall topic demo video generation, optional short example videos for elementary/high school, and Supabase cloud sync.
-3. **Phase 3 — Android & Apple Mobile Apps:** React Native / Expo (or Capacitor) apps powered by the same shared TypeScript domain types (`src/lib/types.ts`), API endpoints, and Supabase backend.
+1. **Web-First (Current Focus):** Responsive Next.js web application and installable Progressive Web App (PWA) so students can use it immediately from phone and laptop browsers.
+2. **Future Mobile Expansion (Android & Apple):** Shared TypeScript data models (`src/lib/types.ts`), API routes, and optional Supabase schema (`supabase/schema.sql`) ready for future Google Play and Apple App Store apps.
 
 ---
 
 ## Current Tech Stack
 
 - **Framework:** Next.js 15 (App Router, TypeScript)
-- **Styling & UI:** Tailwind CSS v4, Lucide icons, custom SVG mascot (`TurioMascot`), `Fredoka` + `Nunito` fonts
-- **AI Layer:** Pluggable `/api/generate` endpoint supporting **Google Gemini** (`gemini-2.5-flash` by default) + built-in Smart Offline Template fallback
+- **Styling:** Tailwind CSS v4 (CSS-first theme tokens, Light & Dark mode), `Inter` font, `lucide-react` icons
+- **AI Layer:** Pluggable `/api/generate` endpoint supporting **Google Gemini** (`gemini-2.5-flash` by default) with a built-in offline template fallback
 - **Offline Storage & Sync:** IndexedDB (`idb`) + Service Worker (`public/sw.js`) + optional **Supabase** (`@supabase/supabase-js`, `supabase/schema.sql`)
-- **Exporters (Client-Side, Offline-Ready):** `docx`, `pptxgenjs`, `jspdf` + `jspdf-autotable`
-- **Planned Video Pipeline:** To be finalized (script/storyboard generation → TTS narration → animated visual scenes/captions → MP4 rendering)
+- **Document Exports (Client-Side, Offline-Ready):** `docx`, `pptxgenjs`, `jspdf` + `jspdf-autotable`
 
 ---
 
@@ -108,15 +79,29 @@ Copy `.env.example` to `.env.local` and set:
 GEMINI_API_KEY=your_gemini_api_key_here
 GEMINI_MODEL=gemini-2.5-flash
 ```
-*(You can also paste a temporary key inside **Sync & Settings** in the app for quick classroom demos.)*
-When no key is configured or the user is offline, YourFriendlyTurio uses its built-in **Smart Offline Template Engine**.
+*(You can also enter a temporary key inside **Sync & settings** for quick demos. Without a key or internet connection, the built-in offline template engine is used.)*
 
 ### Optional: Enable Supabase Cloud Sync
 1. Run [`supabase/schema.sql`](./supabase/schema.sql) in your Supabase SQL Editor.
-2. Add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` to `.env.local` (or inside **Sync & Settings**).
+2. Add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` to `.env.local` (or inside **Sync & settings**).
+
+---
+
+## Repository Structure
+
+```text
+src/
+  app/          # Next.js routes (Home, Ask Turio, Plans, Slides, Demos, Videos, Library, Sync & settings, Survey, API)
+  components/   # Shared shell, UI primitives, export menu, slide canvas, theme provider
+  context/      # Local-first workspace state & sync queue
+  lib/          # Shared types, templates, AI client & fallback, IndexedDB, Supabase, exporters, seed data
+public/         # App icon & offline service worker
+docs/           # Design system documentation
+supabase/       # Optional Postgres schema & RLS policies
+```
 
 ---
 
 ## Notes
-- This MVP is pre-seeded with a Grade 7 Science *Photosynthesis* starter kit (4As Lesson Plan + 7-Slide Deck + 30-Min Demo Script) and a Bilingual Grade 4 Math *Similar Fractions* 5Es Plan so anyone testing can explore immediately.
-- We will keep updating this README as the **Prompt-First Turio** flow and **AI Short Video / Demo Video** modules are designed and implemented.
+- This workspace includes sample starter materials (Grade 7 Science *Photosynthesis* kit and Bilingual Grade 4 Math *Similar Fractions* plan) so testers can explore immediately.
+- We will keep updating this README whenever the scope, architecture, or modules evolve.
