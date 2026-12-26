@@ -94,6 +94,27 @@ YourFriendlyTurio combines **Human-Centered Design**, **Minimalist Design**, **L
 
 ---
 
+## Supporting Studies & Evidence
+
+The concept behind **YourFriendlyTurio** is grounded in empirical education research, randomized trials, and global policy reports.
+
+> *Verification note:* The summaries below are sourced from official reports and published papers via web search and have **not yet been verified with scite (`scite.ai`) Smart Citations**. For formal thesis or capstone submissions, read the original sources directly and verify all citations against your institution's standards.
+
+| Study / Report | Key Finding | How It Supports YourFriendlyTurio |
+| --- | --- | --- |
+| **Roy, P., Poet, H., Staunton, R., Aston, K., & Thomas, D. (2024/2025).** *ChatGPT in Lesson Preparation: A Teacher Choices Trial Evaluation Report.* National Foundation for Educational Research (NFER) / Education Endowment Foundation (EEF). | In a randomized trial of 259 secondary science teachers across 68 UK schools, teachers using ChatGPT with guidance spent **56.2 min/week** on targeted lesson prep vs. **81.5 min/week** for the control group (**~31% / 25 min/week saved**), with **no drop in resource quality** in blind review. | Validates that structured AI assistance meaningfully reduces lesson-prep time while preserving quality—provided educators remain editors in control of the final output. |
+| **Education Endowment Foundation / NFER — Oak National Academy `Aila` AI Assistant Trial (2025/2026).** | In a randomized trial across 108 primary schools evaluating a specialized AI lesson-planning assistant (`Aila`), prep time dropped from **3.3 to 2.5 hours/week** (**~48.6 min/week / 24% saved**) without compromising resource quality. | Directly supports building a **purpose-built teaching prep workspace** tailored for educators rather than forcing teachers to piece together general-purpose chatbots. |
+| **Walton Family Foundation & Gallup (2025).** *Teaching for Tomorrow: Unlocking Six Weeks a Year With AI.* | K–12 public school teachers using AI weekly estimated saving an average of **5.9 hours per week**, with lesson planning and adapting classroom materials cited among the top time savers. | Reinforces real-world educator demand for AI workflows centered on lesson creation, customization, and presentation prep. |
+| **Guo, P. J., Kim, J., & Rubin, R. (2014).** *How Video Production Affects Student Engagement: An Empirical Study of MOOC Videos.* Proceedings of ACM Learning@Scale (pp. 41–50). [doi:10.1145/2556325.2566239](https://doi.org/10.1145/2556325.2566239) | Large-scale empirical analysis found **shorter videos** sustain substantially higher student engagement than long lectures, favoring concise, segmented visual explanations. | Directly backs YourFriendlyTurio's **selective short example videos**—letting teachers turn individual examples or scenarios into bite-sized clips instead of long, passive videos. |
+| **Mayer, R. E. — Cognitive Theory of Multimedia Learning (CTML)** *(summarized across multimedia meta-analyses).* | Combining concise narration with relevant visual cues—while avoiding extraneous clutter (*Coherence*, *Modality*, *Segmenting*, and *Personalization* principles)—consistently improves learner understanding and transfer. | Guides our **Video Studio** design: warm conversational narration, focused visuals, captions/transcripts, and short concept-specific segments built for Elementary and High School learners. |
+| **UNESCO (2023).** *Global Education Monitoring Report: Technology in Education — A Tool on Whose Terms?* | Warns against replacing teachers with technology and stresses that EdTech must **complement human instruction**, address device/equity gaps, and empower teachers with practical, pedagogically grounded preparation tools. | Anchors Turio's **human-centered philosophy**: AI assists preparation while educators stay in full control of classroom delivery, with mobile-first and offline-friendly access for resource-constrained contexts. |
+
+### Balanced Considerations from the Research
+- **Keep educators in the loop:** Studies on pre-service teachers highlight that unreviewed AI outputs can miss localized learner context or misconceptions. YourFriendlyTurio addresses this by making **every plan, slide, script, and video example fully editable** rather than locked automation.
+- **Address the smartphone & bandwidth reality:** Regional studies on Filipino pre-service teachers document that many rely primarily on smartphones with limited access to laptops and editing software—reinforcing our **mobile-first, offline-draft, zero-video-editing** approach.
+
+---
+
 ## Platform Strategy
 
 1. **Web-First (Current Focus):** Responsive Next.js web application and installable Progressive Web App (PWA) so students can use it immediately from phone and laptop browsers.
