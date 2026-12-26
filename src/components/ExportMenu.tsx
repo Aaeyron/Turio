@@ -14,12 +14,7 @@ import type { WorkspaceDocument } from "@/lib/types";
 import { useToast } from "./ToastProvider";
 import { cn } from "@/lib/utils";
 
-interface ExportMenuProps {
-  doc: WorkspaceDocument;
-  className?: string;
-}
-
-export function ExportMenu({ doc, className }: ExportMenuProps) {
+export function ExportMenu({ doc, className }: { doc: WorkspaceDocument; className?: string }) {
   const { notify } = useToast();
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState<string | null>(null);
@@ -38,7 +33,7 @@ export function ExportMenu({ doc, className }: ExportMenuProps) {
         if (format === "docx") await exportDemoScriptDocx(doc);
         else if (format === "pdf") await exportDemoScriptPdf(doc);
       }
-      notify(`Downloaded ${format.toUpperCase()} file — works offline too.`, "success");
+      notify(`Downloaded ${format.toUpperCase()} file.`);
     } catch (err) {
       console.error(err);
       notify(`Could not export ${format.toUpperCase()}. Please try again.`, "warning");
@@ -53,13 +48,13 @@ export function ExportMenu({ doc, className }: ExportMenuProps) {
         type="button"
         onClick={() => setOpen((v) => !v)}
         disabled={Boolean(busy)}
-        className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-4.5 py-2.5 text-sm font-bold text-on-primary shadow-pill transition hover:bg-primary-hover active:scale-[0.98] disabled:opacity-55 cursor-pointer"
+        className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-primary px-4 text-sm font-medium text-on-primary hover:bg-primary-hover transition disabled:opacity-55 cursor-pointer"
         aria-expanded={open}
         aria-haspopup="menu"
       >
         {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
         <span>{busy ? "Exporting..." : "Export"}</span>
-        <ChevronDown className="w-4 h-4 opacity-80" />
+        <ChevronDown className="w-3.5 h-3.5 opacity-80" />
       </button>
 
       {open && (
@@ -67,25 +62,17 @@ export function ExportMenu({ doc, className }: ExportMenuProps) {
           <div className="fixed inset-0 z-30" onClick={() => setOpen(false)} />
           <div
             role="menu"
-            className="animate-turio-pop turio-glass absolute right-0 mt-2 w-60 rounded-2xl border p-2 shadow-float z-40"
+            className="animate-fade-in absolute right-0 mt-1.5 w-52 rounded-lg border border-border bg-surface p-1.5 shadow-sm z-40"
           >
-            <p className="px-3 py-1.5 text-[11px] font-bold text-on-surface-variant">
-              Offline-ready download
-            </p>
             {doc.type !== "presentation" && (
               <button
                 role="menuitem"
                 type="button"
                 onClick={() => runExport("docx")}
-                className="flex w-full min-h-12 items-center gap-3 rounded-xl px-3 py-2 text-left text-sm font-bold text-on-surface transition hover:bg-primary-container hover:text-on-primary-container cursor-pointer"
+                className="flex w-full items-center gap-2.5 rounded-md px-3 py-2 text-left text-sm font-medium text-ink hover:bg-surface-muted cursor-pointer"
               >
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary-container text-on-primary-container">
-                  <FileText className="w-4 h-4" />
-                </span>
-                <div>
-                  <div>Word (.DOCX)</div>
-                  <div className="text-[11px] font-medium opacity-75">Editable document</div>
-                </div>
+                <FileText className="w-4 h-4 text-primary" />
+                <span>Word (.DOCX)</span>
               </button>
             )}
             {doc.type === "presentation" && (
@@ -93,30 +80,20 @@ export function ExportMenu({ doc, className }: ExportMenuProps) {
                 role="menuitem"
                 type="button"
                 onClick={() => runExport("pptx")}
-                className="flex w-full min-h-12 items-center gap-3 rounded-xl px-3 py-2 text-left text-sm font-bold text-on-surface transition hover:bg-tertiary-container hover:text-on-tertiary-container cursor-pointer"
+                className="flex w-full items-center gap-2.5 rounded-md px-3 py-2 text-left text-sm font-medium text-ink hover:bg-surface-muted cursor-pointer"
               >
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-tertiary-container text-on-tertiary-container">
-                  <Presentation className="w-4 h-4" />
-                </span>
-                <div>
-                  <div>PowerPoint (.PPTX)</div>
-                  <div className="text-[11px] font-medium opacity-75">Editable slides + notes</div>
-                </div>
+                <Presentation className="w-4 h-4 text-primary" />
+                <span>PowerPoint (.PPTX)</span>
               </button>
             )}
             <button
               role="menuitem"
               type="button"
               onClick={() => runExport("pdf")}
-              className="flex w-full min-h-12 items-center gap-3 rounded-xl px-3 py-2 text-left text-sm font-bold text-on-surface transition hover:bg-coral-container hover:text-on-coral-container cursor-pointer"
+              className="flex w-full items-center gap-2.5 rounded-md px-3 py-2 text-left text-sm font-medium text-ink hover:bg-surface-muted cursor-pointer"
             >
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-coral-container text-on-coral-container">
-                <FileDown className="w-4 h-4" />
-              </span>
-              <div>
-                <div>PDF document (.PDF)</div>
-                <div className="text-[11px] font-medium opacity-75">Print & phone friendly</div>
-              </div>
+              <FileDown className="w-4 h-4 text-accent" />
+              <span>PDF (.PDF)</span>
             </button>
           </div>
         </>

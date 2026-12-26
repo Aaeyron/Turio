@@ -3,151 +3,65 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  /* Light — Warm Ivory Stationery (seed #2B7A69) */
-  --surface: #faf7f2;
-  --surface-container-lowest: #ffffff;
-  --surface-container-low: #f4efe7;
-  --surface-container: #ece6db;
-  --surface-container-high: #e4ddd0;
-  --on-surface: #1f2421;
-  --on-surface-variant: #565d58;
-  --outline: #79807b;
-  --outline-variant: #dfd8cb;
+  /* Light — Crisp Paper + Royal Cobalt + Warm Amber */
+  --surface: #ffffff;
+  --surface-muted: #f4f5f8;
+  --border: #e5e7eb;
+  --ink: #111827;
+  --ink-muted: #5b6472;
 
-  --primary: #246a5b;
-  --primary-hover: #1c5549;
+  /* Color 1: Royal Cobalt */
+  --primary: #2351f5;
+  --primary-hover: #1a40d1;
+  --primary-soft: #eef2ff;
   --on-primary: #ffffff;
-  --primary-container: #d7efe9;
-  --on-primary-container: #113e34;
 
-  --secondary: #9a6300;
-  --on-secondary: #ffffff;
-  --secondary-container: #fdf0ce;
-  --on-secondary-container: #583800;
-
-  --tertiary: #5848b8;
-  --on-tertiary: #ffffff;
-  --tertiary-container: #ece9fd;
-  --on-tertiary-container: #312576;
-
-  --coral: #b84534;
-  --on-coral: #ffffff;
-  --coral-container: #fde9e5;
-  --on-coral-container: #6b2217;
-
-  --berry: #a23468;
-  --on-berry: #ffffff;
-  --berry-container: #fcebf3;
-  --on-berry-container: #5e193a;
-
-  --danger: #ba2d2d;
-  --on-danger: #ffffff;
-  --danger-container: #fce8e8;
-  --on-danger-container: #681414;
-
-  /* Floating nav glass layer (Apple HIG: nav/controls only) */
-  --glass-bg: rgba(255, 253, 249, 0.82);
-  --glass-border: rgba(223, 216, 203, 0.85);
-  --shadow-float: 0 12px 32px -12px rgba(24, 31, 28, 0.2), 0 4px 10px -4px rgba(24, 31, 28, 0.08);
-  --shadow-card: 0 2px 10px -4px rgba(24, 31, 28, 0.06);
+  /* Color 2: Warm Amber */
+  --accent: #b45309;
+  --accent-soft: #fef3c7;
+  --on-accent: #78350f;
 }
 
 .dark {
-  /* Dark — Late-Night Study Chalkboard */
-  --surface: #121715;
-  --surface-container-lowest: #19201d;
-  --surface-container-low: #1e2623;
-  --surface-container: #252f2b;
-  --surface-container-high: #2e3a35;
-  --on-surface: #edf2ef;
-  --on-surface-variant: #aab6b0;
-  --outline: #6c7a74;
-  --outline-variant: #2c3833;
+  /* Dark — Clean Obsidian + Cobalt + Amber */
+  --surface: #0f1115;
+  --surface-muted: #171a21;
+  --border: #262b36;
+  --ink: #f3f4f6;
+  --ink-muted: #9aa3b2;
 
-  --primary: #6fd1b9;
-  --primary-hover: #89dec9;
-  --on-primary: #07261f;
-  --primary-container: #19443a;
-  --on-primary-container: #baf0e2;
+  /* Color 1: Soft Cobalt */
+  --primary: #6e91ff;
+  --primary-hover: #8aa6ff;
+  --primary-soft: #1a2447;
+  --on-primary: #0b1020;
 
-  --secondary: #f5c667;
-  --on-secondary: #2e1d00;
-  --secondary-container: #3d2e14;
-  --on-secondary-container: #fde4a8;
-
-  --tertiary: #b9afff;
-  --on-tertiary: #201363;
-  --tertiary-container: #2e2759;
-  --on-tertiary-container: #e3ddff;
-
-  --coral: #ff9d8d;
-  --on-coral: #45160e;
-  --coral-container: #49231d;
-  --on-coral-container: #ffd9d2;
-
-  --berry: #f79ac5;
-  --on-berry: #421229;
-  --berry-container: #461f33;
-  --on-berry-container: #ffd8eb;
-
-  --danger: #ff9a9a;
-  --on-danger: #471212;
-  --danger-container: #471e1e;
-  --on-danger-container: #ffdada;
-
-  --glass-bg: rgba(25, 32, 29, 0.82);
-  --glass-border: rgba(56, 70, 64, 0.85);
-  --shadow-float: 0 16px 36px -12px rgba(0, 0, 0, 0.55), 0 4px 12px -4px rgba(0, 0, 0, 0.35);
-  --shadow-card: 0 2px 12px -4px rgba(0, 0, 0, 0.3);
+  /* Color 2: Warm Amber */
+  --accent: #fbbf24;
+  --accent-soft: #2e2410;
+  --on-accent: #fde68a;
 }
 
 @theme inline {
-  --font-display: var(--font-fredoka), "Fredoka", ui-rounded, sans-serif;
-  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
 
   --color-surface: var(--surface);
-  --color-surface-container-lowest: var(--surface-container-lowest);
-  --color-surface-container-low: var(--surface-container-low);
-  --color-surface-container: var(--surface-container);
-  --color-surface-container-high: var(--surface-container-high);
-  --color-on-surface: var(--on-surface);
-  --color-on-surface-variant: var(--on-surface-variant);
-  --color-outline: var(--outline);
-  --color-outline-variant: var(--outline-variant);
+  --color-surface-muted: var(--surface-muted);
+  --color-border: var(--border);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
 
   --color-primary: var(--primary);
   --color-primary-hover: var(--primary-hover);
+  --color-primary-soft: var(--primary-soft);
   --color-on-primary: var(--on-primary);
-  --color-primary-container: var(--primary-container);
-  --color-on-primary-container: var(--on-primary-container);
 
-  --color-secondary: var(--secondary);
-  --color-on-secondary: var(--on-secondary);
-  --color-secondary-container: var(--secondary-container);
-  --color-on-secondary-container: var(--on-secondary-container);
-
-  --color-tertiary: var(--tertiary);
-  --color-on-tertiary: var(--on-tertiary);
-  --color-tertiary-container: var(--tertiary-container);
-  --color-on-tertiary-container: var(--on-tertiary-container);
-
-  --color-coral: var(--coral);
-  --color-on-coral: var(--on-coral);
-  --color-coral-container: var(--coral-container);
-  --color-on-coral-container: var(--on-coral-container);
-
-  --color-berry: var(--berry);
-  --color-on-berry: var(--on-berry);
-  --color-berry-container: var(--berry-container);
-  --color-on-berry-container: var(--on-berry-container);
-
-  --color-danger: var(--danger);
-  --color-on-danger: var(--on-danger);
-  --color-danger-container: var(--danger-container);
-  --color-on-danger-container: var(--on-danger-container);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
 }
 
-/* Base defaults */
 * {
   box-sizing: border-box;
 }
@@ -155,139 +69,38 @@
 html,
 body {
   background-color: var(--surface);
-  color: var(--on-surface);
-  font-family: var(--font-jakarta), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  color: var(--ink);
+  font-family: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
-  transition: background-color 220ms ease, color 220ms ease;
+  transition: background-color 180ms ease, color 180ms ease;
 }
 
-h1,
-h2,
-h3,
-h4,
-.font-display {
-  font-family: var(--font-fredoka), "Fredoka", ui-rounded, sans-serif;
-  letter-spacing: -0.01em;
-}
-
-/* Visible accessible keyboard focus ring (WCAG 2.2 AA) */
 :focus-visible {
-  outline: 2.5px solid var(--primary);
+  outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
 
-/* Subtle expressive hero gradient using tokens */
-.bg-turio-hero {
-  background-color: var(--surface-container-lowest);
-  background-image:
-    radial-gradient(circle at 8% 12%, color-mix(in srgb, var(--primary-container) 78%, transparent) 0%, transparent 48%),
-    radial-gradient(circle at 92% 8%, color-mix(in srgb, var(--secondary-container) 82%, transparent) 0%, transparent 46%),
-    radial-gradient(circle at 82% 96%, color-mix(in srgb, var(--tertiary-container) 55%, transparent) 0%, transparent 44%);
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-/* Floating glass control layer (Apple HIG: ONLY nav/sheets, never stacked on cards) */
-.turio-glass {
-  background-color: var(--glass-bg);
-  border-color: var(--glass-border);
-  backdrop-filter: blur(18px) saturate(145%);
-  -webkit-backdrop-filter: blur(18px) saturate(145%);
-}
-
-@media (prefers-reduced-transparency: reduce) {
-  .turio-glass {
-    background-color: var(--surface-container-lowest);
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-  }
-}
-
-.shadow-card {
-  box-shadow: var(--shadow-card);
-}
-
-.shadow-float {
-  box-shadow: var(--shadow-float);
-}
-
-/* Compatibility aliases while screens migrate */
-.shadow-cozy {
-  box-shadow: var(--shadow-card);
-}
-.shadow-cozy-lg {
-  box-shadow: var(--shadow-float);
-}
-.shadow-pill {
-  box-shadow: 0 2px 6px -2px color-mix(in srgb, var(--on-surface) 16%, transparent);
-}
-.bg-turio-dots {
-  background-color: var(--surface-container-lowest);
-  background-image:
-    radial-gradient(circle at 12% 18%, color-mix(in srgb, var(--primary-container) 62%, transparent) 0%, transparent 48%),
-    radial-gradient(circle at 90% 14%, color-mix(in srgb, var(--secondary-container) 65%, transparent) 0%, transparent 44%);
-}
-
-/* Expressive spring-like micro animations */
-@keyframes turio-bob {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-4px); }
-}
-
-@keyframes turio-pop {
-  0% { transform: scale(0.96); opacity: 0; }
-  100% { transform: scale(1); opacity: 1; }
-}
-
-@keyframes turio-slide-up {
-  0% { transform: translateY(16px); opacity: 0; }
-  100% { transform: translateY(0); opacity: 1; }
-}
-
-.animate-turio-bob {
-  animation: turio-bob 3.6s ease-in-out infinite;
-}
-
-.animate-turio-pop {
-  animation: turio-pop 220ms cubic-bezier(0.2, 0.85, 0.3, 1) forwards;
-}
-
-.animate-turio-slide-up {
-  animation: turio-slide-up 260ms cubic-bezier(0.2, 0.85, 0.3, 1) forwards;
+.animate-fade-in {
+  animation: fade-in 200ms ease-out forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-turio-bob,
-  .animate-turio-pop,
-  .animate-turio-slide-up {
-    animation: none !important;
-  }
-  *,
-  *::before,
-  *::after {
+  .animate-fade-in { animation: none !important; }
+  *, *::before, *::after {
     transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
   }
 }
 
-/* Safe area padding for iOS notch / home indicator */
 .pb-safe {
-  padding-bottom: max(0.7rem, env(safe-area-inset-bottom));
-}
-
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  background: var(--outline-variant);
-  border-radius: 999px;
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
 }
 
 @media print {
-  .no-print {
-    display: none !important;
-  }
+  .no-print { display: none !important; }
 }

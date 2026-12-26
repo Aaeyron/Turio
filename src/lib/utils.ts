@@ -57,23 +57,23 @@ export function docTypeMeta(type: "lesson_plan" | "presentation" | "demo_script"
         shortLabel: "Plan",
         href: "/plans",
         badgeTone: "primary" as const,
-        badgeClass: "bg-primary-container text-on-primary-container",
+        badgeClass: "bg-primary-soft text-primary",
       };
     case "presentation":
       return {
         label: "Slide deck",
         shortLabel: "Slides",
         href: "/slides",
-        badgeTone: "tertiary" as const,
-        badgeClass: "bg-tertiary-container text-on-tertiary-container",
+        badgeTone: "neutral" as const,
+        badgeClass: "bg-surface-muted text-ink-muted",
       };
     case "demo_script":
       return {
         label: "Demo script",
         shortLabel: "Demo",
         href: "/demos",
-        badgeTone: "coral" as const,
-        badgeClass: "bg-coral-container text-on-coral-container",
+        badgeTone: "accent" as const,
+        badgeClass: "bg-accent-soft text-on-accent",
       };
   }
 }

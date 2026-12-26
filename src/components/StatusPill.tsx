@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { Wifi, WifiOff, RefreshCw, CloudUpload } from "lucide-react";
+import { RefreshCw, WifiOff } from "lucide-react";
 import { useWorkspace } from "@/context/WorkspaceContext";
 
 export function StatusPill({ compact = false }: { compact?: boolean }) {
@@ -12,7 +12,7 @@ export function StatusPill({ compact = false }: { compact?: boolean }) {
     return (
       <Link
         href="/offline"
-        className="inline-flex min-h-8 items-center gap-1.5 rounded-full bg-tertiary-container px-3 py-1 text-xs font-bold text-on-tertiary-container transition hover:brightness-95"
+        className="inline-flex items-center gap-1.5 text-xs font-medium text-primary hover:underline"
       >
         <RefreshCw className="w-3.5 h-3.5 animate-spin" />
         {!compact && <span>Syncing</span>}
@@ -24,10 +24,10 @@ export function StatusPill({ compact = false }: { compact?: boolean }) {
     return (
       <Link
         href="/offline"
-        className="inline-flex min-h-8 items-center gap-1.5 rounded-full bg-secondary-container px-3 py-1 text-xs font-bold text-on-secondary-container transition hover:brightness-95"
+        className="inline-flex items-center gap-1.5 rounded-md bg-accent-soft px-2 py-1 text-xs font-medium text-on-accent"
       >
         <WifiOff className="w-3.5 h-3.5" />
-        <span>{compact ? "Offline" : `Offline • ${syncQueue.length} queued`}</span>
+        <span>{compact ? "Offline" : `Offline (${syncQueue.length} queued)`}</span>
       </Link>
     );
   }
@@ -36,10 +36,10 @@ export function StatusPill({ compact = false }: { compact?: boolean }) {
     return (
       <Link
         href="/offline"
-        className="inline-flex min-h-8 items-center gap-1.5 rounded-full bg-coral-container px-3 py-1 text-xs font-bold text-on-coral-container transition hover:brightness-95"
+        className="inline-flex items-center gap-1.5 text-xs font-medium text-accent hover:underline"
       >
-        <CloudUpload className="w-3.5 h-3.5" />
-        <span>{compact ? `${syncQueue.length}` : `${syncQueue.length} pending`}</span>
+        <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+        <span>{compact ? syncQueue.length : `${syncQueue.length} pending`}</span>
       </Link>
     );
   }
@@ -47,10 +47,10 @@ export function StatusPill({ compact = false }: { compact?: boolean }) {
   return (
     <Link
       href="/offline"
-      className="inline-flex min-h-8 items-center gap-1.5 rounded-full bg-primary-container px-3 py-1 text-xs font-bold text-on-primary-container transition hover:brightness-95"
+      className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted hover:text-ink transition"
     >
-      <Wifi className="w-3.5 h-3.5" />
-      {!compact && <span>Offline ready</span>}
+      <span className="h-1.5 w-1.5 rounded-full bg-primary" />
+      {!compact && <span>Saved offline</span>}
     </Link>
   );
 }

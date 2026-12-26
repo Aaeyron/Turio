@@ -1,20 +1,19 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { ClipboardCheck, Download, Star, Heart } from "lucide-react";
-import { TurioMascot } from "@/components/TurioMascot";
-import { Badge, Button, Card, FieldLabel, fieldBaseClass } from "@/components/ui";
+import { Download, Star } from "lucide-react";
+import { Button, FieldLabel, PageHeader, fieldBaseClass } from "@/components/ui";
 import { useWorkspace } from "@/context/WorkspaceContext";
 import type { EvaluationResponse } from "@/lib/types";
 import { cn, createId, triggerBlobDownload } from "@/lib/utils";
 
 const CRITERIA = [
   { key: "functionalSuitability", label: "Functional suitability", desc: "Lesson plans, slides, demos & exports meet student needs" },
-  { key: "performanceEfficiency", label: "Performance efficiency", desc: "Fast loading and responsive generation on my device" },
-  { key: "usability", label: "Usability", desc: "Easy to navigate, friendly, and comfortable to edit" },
-  { key: "reliability", label: "Reliability", desc: "Offline drafts save safely without losing work" },
-  { key: "compatibility", label: "Compatibility", desc: "Works smoothly on phone, tablet, laptop & exported files" },
-  { key: "userSatisfaction", label: "Overall satisfaction", desc: "I would recommend YourFriendlyTurio to fellow students" },
+  { key: "performanceEfficiency", label: "Performance efficiency", desc: "Fast loading and responsive generation" },
+  { key: "usability", label: "Usability", desc: "Simple, clear, and easy to edit" },
+  { key: "reliability", label: "Reliability", desc: "Offline drafts save safely without data loss" },
+  { key: "compatibility", label: "Compatibility", desc: "Works smoothly across phone, tablet, and desktop" },
+  { key: "userSatisfaction", label: "Overall satisfaction", desc: "Likely to recommend to fellow Education students" },
 ] as const;
 
 export default function EvaluatePage() {
@@ -36,8 +35,7 @@ export default function EvaluatePage() {
     if (evaluations.length === 0) return null;
     const out: Record<string, string> = {};
     for (const c of CRITERIA) {
-      const avg = evaluations.reduce((sum, ev) => sum + ev.ratings[c.key], 0) / evaluations.length;
-      out[c.key] = avg.toFixed(2);
+      out[c.key] = (evaluations.reduce((s, e) => s + e.ratings[c.key], 0) / evaluations.length).toFixed(2);
     }
     return out;
   }, [evaluations]);
@@ -47,173 +45,114 @@ export default function EvaluatePage() {
     await saveEvaluation({
       id: createId("eval"),
       createdAt: new Date().toISOString(),
-      studentLevel,
-      primaryDevice,
-      ratings: { ...ratings },
-      favoriteFeature,
-      comments: comments.trim(),
+      studentLevel, primaryDevice, ratings: { ...ratings }, favoriteFeature, comments: comments.trim(),
     });
     setComments("");
   };
 
   const exportCsv = () => {
-    const headers = [
-      "id",
-      "createdAt",
-      "studentLevel",
-      "primaryDevice",
-      ...CRITERIA.map((c) => c.key),
-      "favoriteFeature",
-      "comments",
-    ];
+    const headers = ["id", "createdAt", "studentLevel", "primaryDevice", ...CRITERIA.map((c) => c.key), "favoriteFeature", "comments"];
     const rows = evaluations.map((ev) => [
-      ev.id,
-      ev.createdAt,
-      ev.studentLevel,
-      ev.primaryDevice,
-      ...CRITERIA.map((c) => ev.ratings[c.key]),
-      ev.favoriteFeature,
+      ev.id, ev.createdAt, ev.studentLevel, ev.primaryDevice,
+      ...CRITERIA.map((c) => ev.ratings[c.key]), ev.favoriteFeature,
       `"${ev.comments.replace(/"/g, '""')}"`,
     ]);
-    const csv = [headers.join(","), ...rows.map((r) => r.join(","))].join("\n");
-    triggerBlobDownload(new Blob([csv], { type: "text/csv" }), "turio-evaluations.csv");
+    triggerBlobDownload(new Blob([[headers.join(","), ...rows.map((r) => r.join(","))].join("\n")], { type: "text/csv" }), "turio-evaluations.csv");
   };
 
   return (
-    <div className="max-w-3xl mx-auto space-y-6">
-      <div className="flex items-center gap-4 rounded-[28px] border border-outline-variant/80 bg-turio-hero p-5 sm:p-6 shadow-card">
-        <TurioMascot mood="cheering" size={64} animate />
-        <div>
-          <Badge tone="primary">
-            <ClipboardCheck className="w-3.5 h-3.5" />
-            <span>ISO/IEC 25010 evaluation</span>
-          </Badge>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold text-on-surface mt-1">
-            Help Turio improve
-          </h1>
-          <p className="text-sm text-on-surface-variant">
-            Collect student ratings directly and export CSV for your evaluation chapter.
-          </p>
-        </div>
-      </div>
+    <div className="max-w-3xl space-y-10">
+      <PageHeader
+        title="Feedback survey"
+        subtitle="ISO/IEC 25010 evaluation form for Education students. Responses store locally and export as CSV."
+      />
 
-      <Card className="p-5 sm:p-6">
-        <form onSubmit={handleSubmit} className="space-y-5">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            <div>
-              <FieldLabel htmlFor="eval-level">Year or program</FieldLabel>
-              <select id="eval-level" value={studentLevel} onChange={(e) => setStudentLevel(e.target.value)} className={fieldBaseClass}>
-                <option>1st year Education</option>
-                <option>2nd year Education</option>
-                <option>3rd year BSED / BEED</option>
-                <option>4th year practice teacher</option>
-                <option>Faculty / cooperating teacher</option>
-              </select>
-            </div>
-            <div>
-              <FieldLabel htmlFor="eval-device">Primary device</FieldLabel>
-              <select id="eval-device" value={primaryDevice} onChange={(e) => setPrimaryDevice(e.target.value)} className={fieldBaseClass}>
-                <option>Android smartphone</option>
-                <option>iPhone / iPad</option>
-                <option>Laptop / desktop</option>
-                <option>Tablet</option>
-              </select>
-            </div>
-          </div>
-
-          <div className="space-y-2.5">
-            {CRITERIA.map((item) => (
-              <div
-                key={item.key}
-                className="rounded-2xl border border-outline-variant/70 bg-surface-container-low p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
-              >
-                <div>
-                  <div className="text-sm font-bold text-on-surface">{item.label}</div>
-                  <div className="text-xs text-on-surface-variant">{item.desc}</div>
-                </div>
-                <div className="flex items-center gap-1" role="group" aria-label={`Rate ${item.label}`}>
-                  {[1, 2, 3, 4, 5].map((score) => (
-                    <button
-                      type="button"
-                      key={score}
-                      onClick={() => setRatings((prev) => ({ ...prev, [item.key]: score }))}
-                      className={cn(
-                        "flex h-11 w-11 items-center justify-center rounded-xl border transition cursor-pointer",
-                        ratings[item.key] >= score
-                          ? "bg-secondary-container border-secondary/50 text-secondary"
-                          : "bg-surface-container-lowest border-outline-variant text-on-surface-variant/40"
-                      )}
-                      aria-label={`${item.label} ${score} out of 5`}
-                      aria-pressed={ratings[item.key] >= score}
-                    >
-                      <Star className={cn("w-4 h-4", ratings[item.key] >= score && "fill-current")} />
-                    </button>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-
+      <form onSubmit={handleSubmit} className="space-y-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <FieldLabel htmlFor="eval-fav">Favorite feature</FieldLabel>
-            <select id="eval-fav" value={favoriteFeature} onChange={(e) => setFavoriteFeature(e.target.value)} className={fieldBaseClass}>
-              <option>Ask Turio prompt studio</option>
-              <option>Lesson plan builder</option>
-              <option>Slide deck generator & PPTX export</option>
-              <option>Demo script & live timer</option>
-              <option>Video studio preview</option>
-              <option>Offline drafts & sync</option>
+            <FieldLabel htmlFor="ev-level">Year or program</FieldLabel>
+            <select id="ev-level" value={studentLevel} onChange={(e) => setStudentLevel(e.target.value)} className={fieldBaseClass}>
+              <option>1st year Education</option>
+              <option>2nd year Education</option>
+              <option>3rd year BSED / BEED</option>
+              <option>4th year practice teacher</option>
+              <option>Faculty / cooperating teacher</option>
             </select>
           </div>
-
           <div>
-            <FieldLabel htmlFor="eval-comments" hint="Optional">Suggestions or notes</FieldLabel>
-            <textarea
-              id="eval-comments"
-              rows={3}
-              value={comments}
-              onChange={(e) => setComments(e.target.value)}
-              placeholder="What would make Turio even more helpful for your classes?"
-              className={fieldBaseClass}
-            />
+            <FieldLabel htmlFor="ev-device">Primary device</FieldLabel>
+            <select id="ev-device" value={primaryDevice} onChange={(e) => setPrimaryDevice(e.target.value)} className={fieldBaseClass}>
+              <option>Android smartphone</option>
+              <option>iPhone / iPad</option>
+              <option>Laptop / desktop</option>
+              <option>Tablet</option>
+            </select>
           </div>
+        </div>
 
-          <Button type="submit" size="lg" className="w-full">
-            <Heart className="w-4 h-4 fill-current" />
-            <span>Submit feedback</span>
-          </Button>
-        </form>
-      </Card>
+        <div className="divide-y divide-border border-y border-border">
+          {CRITERIA.map((item) => (
+            <div key={item.key} className="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <div className="text-sm font-medium text-ink">{item.label}</div>
+                <div className="text-xs text-ink-muted">{item.desc}</div>
+              </div>
+              <div className="flex items-center gap-1" role="group" aria-label={`Rate ${item.label}`}>
+                {[1, 2, 3, 4, 5].map((score) => (
+                  <button
+                    key={score}
+                    type="button"
+                    onClick={() => setRatings((prev) => ({ ...prev, [item.key]: score }))}
+                    className="h-9 w-9 flex items-center justify-center rounded-md hover:bg-surface-muted cursor-pointer"
+                    aria-label={`${item.label} ${score} out of 5`}
+                    aria-pressed={ratings[item.key] >= score}
+                  >
+                    <Star className={cn("w-4 h-4", ratings[item.key] >= score ? "fill-accent text-accent" : "text-border")} />
+                  </button>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div>
+          <FieldLabel htmlFor="ev-fav">Favorite feature</FieldLabel>
+          <select id="ev-fav" value={favoriteFeature} onChange={(e) => setFavoriteFeature(e.target.value)} className={fieldBaseClass}>
+            <option>Ask Turio prompt studio</option>
+            <option>Lesson plan builder</option>
+            <option>Slide deck generator & PPTX export</option>
+            <option>Demo script & live timer</option>
+            <option>Video studio preview</option>
+            <option>Offline drafts & sync</option>
+          </select>
+        </div>
+
+        <div>
+          <FieldLabel htmlFor="ev-notes" hint="Optional">Comments or suggestions</FieldLabel>
+          <textarea id="ev-notes" rows={3} value={comments} onChange={(e) => setComments(e.target.value)} placeholder="Share what worked well or what we should improve." className={fieldBaseClass} />
+        </div>
+
+        <Button type="submit" size="lg">Submit feedback</Button>
+      </form>
 
       {evaluations.length > 0 && averages && (
-        <Card className="p-5 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h2 className="font-display text-lg font-bold text-on-surface">
-                Saved responses ({evaluations.length})
-              </h2>
-              <p className="text-xs text-on-surface-variant">
-                Ready to export for your evaluation tables
-              </p>
-            </div>
-            <Button variant="tonal" size="sm" onClick={exportCsv}>
-              <Download className="w-4 h-4" />
+        <section className="space-y-4 pt-6 border-t border-border">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="text-base font-semibold text-ink">Responses ({evaluations.length})</h2>
+            <Button variant="secondary" size="sm" onClick={exportCsv}>
+              <Download className="w-3.5 h-3.5" />
               <span>Export CSV</span>
             </Button>
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-4">
             {CRITERIA.map((c) => (
-              <div key={c.key} className="rounded-2xl bg-surface-container-low p-3.5 text-center">
-                <div className="font-display text-2xl font-bold text-primary">
-                  {averages[c.key]}
-                </div>
-                <div className="text-xs font-semibold text-on-surface-variant leading-tight mt-0.5">
-                  {c.label}
-                </div>
+              <div key={c.key} className="border-b border-border pb-3">
+                <div className="text-2xl font-bold text-primary">{averages[c.key]}</div>
+                <div className="text-xs text-ink-muted">{c.label}</div>
               </div>
             ))}
           </div>
-        </Card>
+        </section>
       )}
     </div>
   );

@@ -8,7 +8,7 @@ import { useTheme } from "./ThemeProvider";
 
 /* ─────────────────────────────── Button ─────────────────────────────── */
 
-type ButtonVariant = "primary" | "tonal" | "outline" | "ghost" | "danger";
+type ButtonVariant = "primary" | "secondary" | "ghost" | "danger";
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;
@@ -17,21 +17,19 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 
 const BUTTON_VARIANTS: Record<ButtonVariant, string> = {
   primary:
-    "bg-primary text-on-primary hover:bg-primary-hover shadow-pill active:scale-[0.98]",
-  tonal:
-    "bg-primary-container text-on-primary-container hover:brightness-95 dark:hover:brightness-110 active:scale-[0.98]",
-  outline:
-    "bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low active:scale-[0.98]",
+    "bg-primary text-on-primary hover:bg-primary-hover",
+  secondary:
+    "bg-surface text-ink border border-border hover:bg-surface-muted",
   ghost:
-    "bg-transparent text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface",
+    "bg-transparent text-ink-muted hover:bg-surface-muted hover:text-ink",
   danger:
-    "bg-danger-container text-on-danger-container hover:brightness-95 active:scale-[0.98]",
+    "bg-accent-soft text-on-accent hover:brightness-95",
 };
 
 const BUTTON_SIZES = {
-  sm: "min-h-10 px-3.5 py-2 text-xs rounded-full gap-1.5",
-  md: "min-h-11 px-4.5 py-2.5 text-sm rounded-full gap-2",
-  lg: "min-h-12 px-6 py-3 text-sm sm:text-base rounded-full gap-2",
+  sm: "h-9 px-3.5 text-xs rounded-lg gap-1.5",
+  md: "h-10 px-4 text-sm rounded-lg gap-2",
+  lg: "h-11 px-5 text-sm rounded-lg gap-2",
 };
 
 export function Button({
@@ -43,7 +41,7 @@ export function Button({
   return (
     <button
       className={cn(
-        "inline-flex items-center justify-center font-bold transition cursor-pointer disabled:opacity-45 disabled:pointer-events-none",
+        "inline-flex items-center justify-center font-medium transition cursor-pointer disabled:opacity-45 disabled:pointer-events-none whitespace-nowrap",
         BUTTON_VARIANTS[variant],
         BUTTON_SIZES[size],
         className
@@ -53,40 +51,9 @@ export function Button({
   );
 }
 
-/* ─────────────────────────────── Card ─────────────────────────────── */
-
-export function Card({
-  className,
-  tone = "lowest",
-  ...props
-}: React.HTMLAttributes<HTMLDivElement> & {
-  tone?: "lowest" | "low" | "default" | "primary" | "secondary" | "tertiary" | "coral" | "berry";
-}) {
-  const tones = {
-    lowest: "bg-surface-container-lowest border-outline-variant/80",
-    low: "bg-surface-container-low border-outline-variant/60",
-    default: "bg-surface-container border-outline-variant/60",
-    primary: "bg-primary-container text-on-primary-container border-primary/20",
-    secondary: "bg-secondary-container text-on-secondary-container border-secondary/20",
-    tertiary: "bg-tertiary-container text-on-tertiary-container border-tertiary/20",
-    coral: "bg-coral-container text-on-coral-container border-coral/20",
-    berry: "bg-berry-container text-on-berry-container border-berry/20",
-  };
-  return (
-    <div
-      className={cn(
-        "rounded-3xl border shadow-card",
-        tones[tone],
-        className
-      )}
-      {...props}
-    />
-  );
-}
-
 /* ─────────────────────────────── Badge ─────────────────────────────── */
 
-export type BadgeTone = "neutral" | "primary" | "secondary" | "tertiary" | "coral" | "berry" | "danger";
+export type BadgeTone = "neutral" | "primary" | "accent";
 
 export function Badge({
   tone = "neutral",
@@ -98,36 +65,31 @@ export function Badge({
   children: React.ReactNode;
 }) {
   const tones: Record<BadgeTone, string> = {
-    neutral: "bg-surface-container text-on-surface-variant",
-    primary: "bg-primary-container text-on-primary-container",
-    secondary: "bg-secondary-container text-on-secondary-container",
-    tertiary: "bg-tertiary-container text-on-tertiary-container",
-    coral: "bg-coral-container text-on-coral-container",
-    berry: "bg-berry-container text-on-berry-container",
-    danger: "bg-danger-container text-on-danger-container",
+    neutral: "bg-surface-muted text-ink-muted",
+    primary: "bg-primary-soft text-primary",
+    accent: "bg-accent-soft text-on-accent",
   };
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold leading-none",
+        "inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-medium leading-5",
         tones[tone],
         className
       )}
-      children={children}
-    />
+    >
+      {children}
+    </span>
   );
 }
 
 /* ─────────────────────────────── PageHeader ─────────────────────────────── */
 
 export function PageHeader({
-  eyebrow,
   title,
   subtitle,
   action,
   className,
 }: {
-  eyebrow?: React.ReactNode;
   title: string;
   subtitle?: string;
   action?: React.ReactNode;
@@ -136,26 +98,21 @@ export function PageHeader({
   return (
     <header
       className={cn(
-        "flex flex-col sm:flex-row sm:items-end justify-between gap-4",
+        "flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-border",
         className
       )}
     >
       <div className="space-y-1 max-w-2xl">
-        {eyebrow && (
-          <div className="inline-flex items-center gap-1.5 text-xs font-bold text-primary">
-            {eyebrow}
-          </div>
-        )}
-        <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-on-surface leading-tight">
+        <h1 className="text-[26px] sm:text-[30px] font-bold tracking-[-0.025em] text-ink leading-tight">
           {title}
         </h1>
         {subtitle && (
-          <p className="text-sm text-on-surface-variant leading-relaxed">
+          <p className="text-sm text-ink-muted leading-relaxed">
             {subtitle}
           </p>
         )}
       </div>
-      {action && <div className="shrink-0 flex flex-wrap gap-2">{action}</div>}
+      {action && <div className="shrink-0 flex flex-wrap items-center gap-2">{action}</div>}
     </header>
   );
 }
@@ -169,18 +126,18 @@ export function ThemeToggle({ compact = false }: { compact?: boolean }) {
       type="button"
       onClick={toggleTheme}
       className={cn(
-        "inline-flex items-center justify-center rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition cursor-pointer",
-        compact ? "h-10 w-10" : "min-h-10 px-3.5 py-2 gap-2 text-xs font-bold"
+        "inline-flex items-center justify-center rounded-lg text-ink-muted hover:bg-surface-muted hover:text-ink transition cursor-pointer",
+        compact ? "h-9 w-9" : "h-9 px-3 gap-2 text-xs font-medium border border-border"
       )}
       aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
       title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
     >
       {theme === "dark" ? (
-        <Sun className="w-4 h-4 text-secondary" />
+        <Sun className="w-4 h-4 text-accent" />
       ) : (
-        <Moon className="w-4 h-4 text-tertiary" />
+        <Moon className="w-4 h-4" />
       )}
-      {!compact && <span>{theme === "dark" ? "Light mode" : "Dark mode"}</span>}
+      {!compact && <span>{theme === "dark" ? "Light" : "Dark"}</span>}
     </button>
   );
 }
@@ -188,32 +145,31 @@ export function ThemeToggle({ compact = false }: { compact?: boolean }) {
 /* ─────────────────────────────── EmptyState ─────────────────────────────── */
 
 export function EmptyState({
-  icon,
   title,
   description,
   actionHref,
   actionLabel,
 }: {
-  icon: React.ReactNode;
   title: string;
   description: string;
   actionHref?: string;
   actionLabel?: string;
 }) {
   return (
-    <div className="rounded-3xl border border-dashed border-outline-variant bg-surface-container-lowest p-10 text-center flex flex-col items-center gap-3">
-      {icon}
-      <h3 className="font-display text-lg font-bold text-on-surface">{title}</h3>
-      <p className="text-sm text-on-surface-variant max-w-sm leading-relaxed">
+    <div className="py-14 text-center space-y-2 border-b border-border">
+      <h3 className="text-base font-semibold text-ink">{title}</h3>
+      <p className="text-sm text-ink-muted max-w-md mx-auto leading-relaxed">
         {description}
       </p>
       {actionHref && actionLabel && (
-        <Link
-          href={actionHref}
-          className="mt-1 inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-on-primary hover:bg-primary-hover transition"
-        >
-          {actionLabel}
-        </Link>
+        <div className="pt-2">
+          <Link
+            href={actionHref}
+            className="inline-flex h-10 items-center justify-center rounded-lg bg-primary px-4 text-sm font-medium text-on-primary hover:bg-primary-hover transition"
+          >
+            {actionLabel}
+          </Link>
+        </div>
       )}
     </div>
   );
@@ -222,7 +178,7 @@ export function EmptyState({
 /* ─────────────────────────────── Form Fields ─────────────────────────────── */
 
 export const fieldBaseClass =
-  "w-full min-h-11 rounded-2xl border border-outline-variant bg-surface-container-low px-4 py-2.5 text-sm font-medium text-on-surface placeholder:text-on-surface-variant/70 focus:border-primary focus:bg-surface-container-lowest focus:outline-none transition";
+  "w-full min-h-10 rounded-lg border border-border bg-surface px-3.5 py-2 text-sm text-ink placeholder:text-ink-muted/70 focus:border-primary focus:outline-none transition";
 
 export function FieldLabel({
   children,
@@ -235,13 +191,10 @@ export function FieldLabel({
 }) {
   return (
     <div className="flex items-baseline justify-between gap-2 mb-1.5">
-      <label
-        htmlFor={htmlFor}
-        className="text-xs font-bold text-on-surface-variant"
-      >
+      <label htmlFor={htmlFor} className="text-xs font-medium text-ink">
         {children}
       </label>
-      {hint && <span className="text-[11px] font-semibold text-primary">{hint}</span>}
+      {hint && <span className="text-xs text-ink-muted">{hint}</span>}
     </div>
   );
 }

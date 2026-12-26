@@ -2,24 +2,11 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
-import {
-  Search,
-  FolderPlus,
-  Star,
-  Copy,
-  Trash2,
-  Folder,
-  X,
-  RotateCcw,
-} from "lucide-react";
+import { Search, FolderPlus, Star, Copy, Trash2, RotateCcw, X } from "lucide-react";
 import { useWorkspace } from "@/context/WorkspaceContext";
 import type { DocumentType } from "@/lib/types";
 import { cn, docTypeMeta, formatRelativeDate } from "@/lib/utils";
-import { TurioMascot } from "@/components/TurioMascot";
-import { Badge, Button, Card, EmptyState, PageHeader, fieldBaseClass } from "@/components/ui";
-
-const EMOJIS = ["📚", "🌱", "🎤", "⭐", "🧪", "📐", "🎨", "🌏"];
-const COLORS = ["#246A5B", "#5848B8", "#B84534", "#9A6300", "#A23468"];
+import { Badge, Button, EmptyState, PageHeader, fieldBaseClass } from "@/components/ui";
 
 export default function LibraryPage() {
   const {
@@ -37,8 +24,6 @@ export default function LibraryPage() {
   const [folderFilter, setFolderFilter] = useState<string>("all");
   const [showFolderForm, setShowFolderForm] = useState(false);
   const [newFolderName, setNewFolderName] = useState("");
-  const [newFolderEmoji, setNewFolderEmoji] = useState("📚");
-  const [newFolderColor, setNewFolderColor] = useState(COLORS[0]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -58,7 +43,7 @@ export default function LibraryPage() {
   const handleAddFolder = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!newFolderName.trim()) return;
-    await createFolder(newFolderName, newFolderEmoji, newFolderColor);
+    await createFolder(newFolderName, "Folder", "#2351F5");
     setNewFolderName("");
     setShowFolderForm(false);
   };
@@ -67,11 +52,11 @@ export default function LibraryPage() {
     <div className="space-y-6">
       <PageHeader
         title="Library"
-        subtitle="All your lesson plans, slide decks, and demo scripts organized in one place."
+        subtitle="Search, organize, and manage your saved lesson plans, slides, and demo scripts."
         action={
           <>
-            <Button variant="outline" size="sm" onClick={() => setShowFolderForm((v) => !v)}>
-              <FolderPlus className="w-4 h-4 text-primary" />
+            <Button variant="secondary" size="sm" onClick={() => setShowFolderForm((v) => !v)}>
+              <FolderPlus className="w-4 h-4" />
               <span>New folder</span>
             </Button>
             <Button
@@ -91,229 +76,136 @@ export default function LibraryPage() {
       />
 
       {showFolderForm && (
-        <Card tone="primary" className="animate-turio-pop p-4 sm:p-5">
-          <form onSubmit={handleAddFolder} className="space-y-3">
-            <div className="flex items-center justify-between">
-              <span className="text-sm font-bold">Create a folder</span>
-              <button
-                type="button"
-                onClick={() => setShowFolderForm(false)}
-                className="flex h-8 w-8 items-center justify-center rounded-full hover:bg-surface/30 cursor-pointer"
-                aria-label="Close folder form"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-            <div className="flex flex-col sm:flex-row gap-2.5">
-              <label htmlFor="new-folder-name" className="sr-only">Folder name</label>
-              <input
-                id="new-folder-name"
-                value={newFolderName}
-                onChange={(e) => setNewFolderName(e.target.value)}
-                placeholder="e.g., Practice Teaching 2"
-                className={cn(fieldBaseClass, "bg-surface-container-lowest flex-1")}
-              />
-              <Button type="submit">Save folder</Button>
-            </div>
-            <div className="flex flex-wrap items-center gap-4">
-              <div className="flex items-center gap-1">
-                {EMOJIS.map((em) => (
-                  <button
-                    type="button"
-                    key={em}
-                    onClick={() => setNewFolderEmoji(em)}
-                    className={cn(
-                      "h-9 w-9 rounded-full text-base transition cursor-pointer",
-                      newFolderEmoji === em ? "bg-surface-container-lowest ring-2 ring-primary" : "hover:bg-surface/40"
-                    )}
-                    aria-label={`Use emoji ${em}`}
-                  >
-                    {em}
-                  </button>
-                ))}
-              </div>
-              <div className="flex items-center gap-2">
-                {COLORS.map((col) => (
-                  <button
-                    type="button"
-                    key={col}
-                    onClick={() => setNewFolderColor(col)}
-                    style={{ backgroundColor: col }}
-                    className={cn(
-                      "h-6 w-6 rounded-full cursor-pointer transition",
-                      newFolderColor === col && "ring-2 ring-offset-2 ring-primary"
-                    )}
-                    aria-label={`Select color ${col}`}
-                  />
-                ))}
-              </div>
-            </div>
-          </form>
-        </Card>
+        <form onSubmit={handleAddFolder} className="animate-fade-in flex flex-col sm:flex-row gap-2 pb-4 border-b border-border">
+          <label htmlFor="folder-name" className="sr-only">Folder name</label>
+          <input
+            id="folder-name"
+            value={newFolderName}
+            onChange={(e) => setNewFolderName(e.target.value)}
+            placeholder="Folder name (e.g., Practice Teaching 2)"
+            className={cn(fieldBaseClass, "flex-1")}
+          />
+          <Button type="submit">Create folder</Button>
+          <Button type="button" variant="ghost" onClick={() => setShowFolderForm(false)} aria-label="Cancel">
+            <X className="w-4 h-4" />
+          </Button>
+        </form>
       )}
 
-      {/* Folder Pills */}
-      <div className="flex gap-2 overflow-x-auto pb-1">
-        <button
-          type="button"
-          onClick={() => setFolderFilter("all")}
-          className={cn(
-            "inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-bold transition cursor-pointer",
-            folderFilter === "all"
-              ? "bg-on-surface text-surface border-on-surface"
-              : "bg-surface-container-lowest text-on-surface-variant border-outline-variant hover:bg-surface-container-low"
-          )}
-        >
-          <Folder className="w-3.5 h-3.5" />
-          <span>All folders ({documents.length})</span>
-        </button>
-        {folders.map((folder) => {
-          const count = documents.filter((d) => d.folderId === folder.id).length;
-          return (
-            <button
-              type="button"
-              key={folder.id}
-              onClick={() => setFolderFilter(folder.id)}
-              className={cn(
-                "inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-bold transition cursor-pointer",
-                folderFilter === folder.id
-                  ? "bg-primary-container text-on-primary-container border-primary/40"
-                  : "bg-surface-container-lowest text-on-surface-variant border-outline-variant hover:bg-surface-container-low"
-              )}
-            >
-              <span>{folder.emoji}</span>
-              <span>{folder.name}</span>
-              <span className="opacity-70">({count})</span>
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Search & Type Filter */}
+      {/* Search & Simple Filters */}
       <div className="flex flex-col sm:flex-row gap-3">
         <div className="relative flex-1">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-on-surface-variant" />
-          <label htmlFor="library-search" className="sr-only">Search materials</label>
+          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-muted" />
+          <label htmlFor="lib-search" className="sr-only">Search library</label>
           <input
-            id="library-search"
+            id="lib-search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search plans, decks, demo scripts, tags..."
-            className={cn(fieldBaseClass, "pl-11 rounded-full bg-surface-container-lowest")}
+            placeholder="Search by title, topic, or tag..."
+            className={cn(fieldBaseClass, "pl-10")}
           />
         </div>
-        <div className="flex gap-1.5 overflow-x-auto pb-1">
-          {[
-            { id: "all", label: "All" },
-            { id: "lesson_plan", label: "Plans" },
-            { id: "presentation", label: "Slides" },
-            { id: "demo_script", label: "Demos" },
-            { id: "fav", label: "Starred" },
-          ].map((tab) => (
-            <button
-              type="button"
-              key={tab.id}
-              onClick={() => setTypeFilter(tab.id as typeof typeFilter)}
-              className={cn(
-                "min-h-10 shrink-0 rounded-full px-4 py-2 text-xs font-bold border transition cursor-pointer",
-                typeFilter === tab.id
-                  ? "bg-primary text-on-primary border-primary"
-                  : "bg-surface-container-lowest text-on-surface-variant border-outline-variant hover:bg-surface-container-low"
-              )}
-            >
-              {tab.label}
-            </button>
+        <select
+          aria-label="Filter by folder"
+          value={folderFilter}
+          onChange={(e) => setFolderFilter(e.target.value)}
+          className={cn(fieldBaseClass, "sm:w-48")}
+        >
+          <option value="all">All folders ({documents.length})</option>
+          {folders.map((f) => (
+            <option key={f.id} value={f.id}>
+              {f.name} ({documents.filter((d) => d.folderId === f.id).length})
+            </option>
           ))}
-        </div>
+        </select>
+      </div>
+
+      {/* Underline Type Tabs */}
+      <div className="flex gap-5 border-b border-border overflow-x-auto">
+        {[
+          { id: "all", label: "All" },
+          { id: "lesson_plan", label: "Lesson plans" },
+          { id: "presentation", label: "Slide decks" },
+          { id: "demo_script", label: "Demo scripts" },
+          { id: "fav", label: "Starred" },
+        ].map((tab) => (
+          <button
+            key={tab.id}
+            type="button"
+            onClick={() => setTypeFilter(tab.id as typeof typeFilter)}
+            className={cn(
+              "pb-2.5 text-sm font-medium border-b-2 -mb-px whitespace-nowrap transition cursor-pointer",
+              typeFilter === tab.id ? "border-primary text-primary" : "border-transparent text-ink-muted hover:text-ink"
+            )}
+          >
+            {tab.label}
+          </button>
+        ))}
       </div>
 
       {filtered.length === 0 ? (
         <EmptyState
-          icon={<TurioMascot mood="thinking" size={72} />}
-          title="Nothing matched your filter"
-          description="Try clearing your search or start a fresh lesson plan, deck, or demo script."
+          title="No items match your filter"
+          description="Try clearing your search or start a fresh lesson plan with Ask Turio."
           actionHref="/studio"
           actionLabel="Ask Turio"
         />
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="divide-y divide-border border-b border-border">
           {filtered.map((doc) => {
             const meta = docTypeMeta(doc.type);
             const folder = folders.find((f) => f.id === doc.folderId);
             return (
-              <Card key={doc.id} className="p-5 flex flex-col justify-between hover:bg-surface-container-low transition">
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <Badge tone={meta.badgeTone}>{meta.label}</Badge>
-                    <button
-                      type="button"
-                      onClick={() => toggleFavorite(doc.id)}
-                      className="flex h-9 w-9 items-center justify-center rounded-full hover:bg-secondary-container cursor-pointer"
-                      aria-label={doc.favorite ? "Remove star" : "Star item"}
+              <div
+                key={doc.id}
+                className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 py-4 hover:bg-surface-muted/50 -mx-3 px-3 rounded-lg transition"
+              >
+                <div className="min-w-0 flex-1 space-y-0.5">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Link
+                      href={`${meta.href}/${doc.id}`}
+                      className="text-[15px] font-semibold text-ink hover:text-primary transition truncate"
                     >
-                      <Star
-                        className={cn(
-                          "w-4 h-4",
-                          doc.favorite ? "fill-secondary text-secondary" : "text-on-surface-variant"
-                        )}
-                      />
-                    </button>
-                  </div>
-
-                  <Link href={`${meta.href}/${doc.id}`} className="block group">
-                    <h3 className="font-display text-base font-bold text-on-surface group-hover:text-primary line-clamp-2">
                       {doc.title}
-                    </h3>
-                    <p className="mt-1.5 text-xs text-on-surface-variant line-clamp-2 leading-relaxed">
-                      {doc.description}
-                    </p>
-                  </Link>
-
-                  <div className="mt-3 flex flex-wrap gap-1.5">
-                    {folder && (
-                      <Badge tone="neutral">
-                        {folder.emoji} {folder.name}
-                      </Badge>
-                    )}
-                    {doc.tags.slice(0, 2).map((tag) => (
-                      <span
-                        key={tag}
-                        className="rounded-full bg-surface-container-low px-2 py-0.5 text-[11px] font-semibold text-on-surface-variant"
-                      >
-                        #{tag}
-                      </span>
-                    ))}
+                    </Link>
+                    <Badge tone={meta.badgeTone}>{meta.shortLabel}</Badge>
+                    {folder && <span className="text-xs text-ink-muted">{folder.name}</span>}
                   </div>
+                  <p className="text-xs text-ink-muted truncate">{doc.description}</p>
                 </div>
 
-                <div className="mt-4 pt-3 border-t border-outline-variant/60 flex items-center justify-between gap-2">
-                  <span className="text-xs font-semibold text-on-surface-variant">
+                <div className="flex items-center gap-2 shrink-0">
+                  <span className="text-xs text-ink-muted mr-2">
                     {formatRelativeDate(doc.updatedAt)}
                   </span>
-                  <div className="flex items-center gap-1">
-                    <button
-                      type="button"
-                      onClick={() => duplicateDocument(doc.id)}
-                      className="flex h-9 w-9 items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container hover:text-on-surface cursor-pointer"
-                      aria-label={`Duplicate ${doc.title}`}
-                    >
-                      <Copy className="w-4 h-4" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        if (confirm(`Delete "${doc.title}"?`)) {
-                          deleteDocumentById(doc.id);
-                        }
-                      }}
-                      className="flex h-9 w-9 items-center justify-center rounded-full text-on-surface-variant hover:bg-danger-container hover:text-on-danger-container cursor-pointer"
-                      aria-label={`Delete ${doc.title}`}
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </button>
-                  </div>
+                  <button
+                    type="button"
+                    onClick={() => toggleFavorite(doc.id)}
+                    className="h-8 w-8 flex items-center justify-center rounded-md hover:bg-surface-muted cursor-pointer"
+                    aria-label={doc.favorite ? "Remove star" : "Star item"}
+                  >
+                    <Star className={cn("w-4 h-4", doc.favorite ? "fill-accent text-accent" : "text-ink-muted")} />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => duplicateDocument(doc.id)}
+                    className="h-8 w-8 flex items-center justify-center rounded-md text-ink-muted hover:bg-surface-muted hover:text-ink cursor-pointer"
+                    aria-label={`Duplicate ${doc.title}`}
+                  >
+                    <Copy className="w-4 h-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (confirm(`Delete "${doc.title}"?`)) deleteDocumentById(doc.id);
+                    }}
+                    className="h-8 w-8 flex items-center justify-center rounded-md text-ink-muted hover:bg-accent-soft hover:text-on-accent cursor-pointer"
+                    aria-label={`Delete ${doc.title}`}
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </button>
                 </div>
-              </Card>
+              </div>
             );
           })}
         </div>
