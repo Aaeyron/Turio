@@ -175,6 +175,59 @@ export function EmptyState({
   );
 }
 
+/* ─────────────────────────────── ProgressBar ─────────────────────────────── */
+
+export function ProgressBar({
+  value,
+  max = 100,
+  label,
+  tone = "primary",
+  className,
+}: {
+  value: number;
+  max?: number;
+  label: string;
+  tone?: "primary" | "accent";
+  className?: string;
+}) {
+  const pct = Math.min(100, Math.max(0, Math.round((value / Math.max(1, max)) * 100)));
+  return (
+    <div
+      role="progressbar"
+      aria-label={label}
+      aria-valuenow={pct}
+      aria-valuemin={0}
+      aria-valuemax={100}
+      className={cn("h-2 w-full overflow-hidden rounded-full bg-surface-muted", className)}
+    >
+      <div
+        className={cn(
+          "h-full rounded-full transition-all duration-300",
+          tone === "accent" ? "bg-accent" : "bg-primary"
+        )}
+        style={{ width: `${pct}%` }}
+      />
+    </div>
+  );
+}
+
+/* ─────────────────────────────── SurfacePanel ─────────────────────────────── */
+
+export function SurfacePanel({
+  className,
+  ...props
+}: React.HTMLAttributes<HTMLDivElement>) {
+  return (
+    <div
+      className={cn(
+        "rounded-xl border border-border bg-surface-card p-5 sm:p-6",
+        className
+      )}
+      {...props}
+    />
+  );
+}
+
 /* ─────────────────────────────── Form Fields ─────────────────────────────── */
 
 export const fieldBaseClass =

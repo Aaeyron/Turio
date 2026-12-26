@@ -98,6 +98,8 @@ export default function VideosPage() {
   const [activeVideo, setActiveVideo] = useState<VideoCardSpec | null>(null);
   const [sceneIdx, setSceneIdx] = useState(0);
   const [playing, setPlaying] = useState(false);
+  const [captionsOn, setCaptionsOn] = useState(true);
+  const [showTranscript, setShowTranscript] = useState(false);
 
   useEffect(() => {
     if (!playing || !activeVideo) return;
@@ -256,19 +258,75 @@ export default function VideosPage() {
               </button>
             </div>
 
-            <div className="rounded-xl bg-surface-muted aspect-[16/9] p-6 flex flex-col items-center justify-center text-center space-y-2">
-              <span className="text-xs font-medium text-primary">
+            <div className="rounded-xl bg-surface-muted aspect-[16/9] p-6 flex flex-col items-center justify-center text-center space-y-3 relative">
+              <span className="text-xs font-semibold text-primary">
                 Scene {sceneIdx + 1} of {activeVideo.scenes.length} — {activeVideo.scenes[sceneIdx].label}
               </span>
               <p className="text-xl font-semibold text-ink max-w-md leading-snug">
                 {activeVideo.scenes[sceneIdx].caption}
               </p>
+              {captionsOn && (
+                <div
+                  aria-live="polite"
+                  className="absolute inset-x-4 bottom-3 rounded-md bg-black/80 px-3 py-1.5 text-xs font-medium text-white"
+                >
+                  {activeVideo.scenes[sceneIdx].narration}
+                </div>
+              )}
             </div>
 
-            <div className="space-y-1">
-              <div className="text-xs font-medium text-ink-muted">Narration</div>
-              <p className="text-sm text-ink leading-relaxed">{activeVideo.scenes[sceneIdx].narration}</p>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  aria-pressed={captionsOn}
+                  onClick={() => setCaptionsOn((v) => !v)}
+                  className={cn(
+                    "h-8 rounded-md border px-2.5 text-xs font-semibold transition cursor-pointer",
+                    captionsOn
+                      ? "border-primary bg-primary-soft text-primary"
+                      : "border-border text-ink-muted hover:text-ink"
+                  )}
+                >
+                  CC {captionsOn ? "On" : "Off"}
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={showTranscript}
+                  onClick={() => setShowTranscript((v) => !v)}
+                  className={cn(
+                    "h-8 rounded-md border px-2.5 text-xs font-semibold transition cursor-pointer",
+                    showTranscript
+                      ? "border-primary bg-primary-soft text-primary"
+                      : "border-border text-ink-muted hover:text-ink"
+                  )}
+                >
+                  {showTranscript ? "Hide transcript" : "Show transcript"}
+                </button>
+              </div>
+              <span className="text-xs text-ink-muted">WCAG captions & transcript</span>
             </div>
+
+            {showTranscript && (
+              <div className="max-h-36 overflow-y-auto rounded-lg border border-border bg-surface p-3 space-y-2 text-xs">
+                {activeVideo.scenes.map((sc, i) => (
+                  <button
+                    key={sc.id}
+                    type="button"
+                    onClick={() => setSceneIdx(i)}
+                    className={cn(
+                      "block w-full rounded-md p-2 text-left transition cursor-pointer",
+                      i === sceneIdx ? "bg-primary-soft text-ink" : "text-ink-muted hover:bg-surface-muted"
+                    )}
+                  >
+                    <strong className="text-primary">
+                      {i + 1}. {sc.label} ({sc.durationSec}s):
+                    </strong>{" "}
+                    {sc.narration}
+                  </button>
+                ))}
+              </div>
+            )}
 
             <div className="flex gap-1.5">
               {activeVideo.scenes.map((sc, i) => (

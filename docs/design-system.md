@@ -1,41 +1,31 @@
-# YourFriendlyTurio Design System (v3 — Calm Paper & Cobalt)
+# YourFriendlyTurio Design System (v4 — Purposeful LMS)
 
-A simple, open, and easy-to-scan design system built on **two brand colors**, **one font (`Inter`)**, generous whitespace, and hairline dividers instead of heavy boxes.
+Built around learner-centric LMS usability, **WCAG 2.2 AA** accessibility, bite-sized modular structure, active learning feedback, role-based dashboards, and long-term interoperability (`SCORM`, `xAPI`, `LTI`).
 
-## Standards checked
-- **Date:** 2026-12-26
-- **Sources:** Material 3 color roles & spacing (`m3.material.io`), Apple HIG navigation clarity (`developer.apple.com/design`), WCAG 2.2 AA (`w3.org/WAI`), Tailwind CSS v4 (`tailwindcss.com`).
-- **Direction (D-003):** Replaced the multi-color sage/pastel container-heavy look with a crisp monochrome + **Royal Cobalt** + **Warm Amber** system using `Inter` exclusively.
+## 1. Two-Color Palette (+ Balanced Neutrals)
 
-## 1. Two-Color Palette (+ Clean Neutrals)
-
-| Token | Light | Dark | Use |
+| Token | Light | Dark | Role |
 |---|---|---|---|
-| `surface` | `#FFFFFF` | `#0F1115` | Main open page background |
-| `surface-muted` | `#F4F5F8` | `#171A21` | Subtle input fills & hover states only |
-| `border` | `#E5E7EB` | `#262B36` | Crisp `1px` hairline dividers |
-| `ink` | `#111827` | `#F3F4F6` | Primary text & headings |
-| `ink-muted` | `#64748B` | `#94A3B8` | Descriptions, metadata, inactive links |
-| **`primary` (Color 1)** | `#2351F5` | `#6E91FF` | Main CTA, active links, key focus |
-| `primary-soft` | `#EEF2FF` | `#1A2447` | Active subtle tint / highlights |
-| `on-primary` | `#FFFFFF` | `#0B1020` | Text on primary button |
-| **`accent` (Color 2)** | `#B45309` | `#FBBF24` | Stars, offline alert, preview marker |
-| `accent-soft` | `#FEF3C7` | `#2E2410` | Subtle accent tag background |
+| `surface` | `#F7F8FA` | `#0E1113` | Soft calm page canvas |
+| `surface-card` | `#FFFFFF` | `#161B1F` | Focal content surface (max 1 layer) |
+| `surface-muted` | `#EEF1F4` | `#1E252A` | Subtle hover / bar track |
+| `border` | `#E2E7EC` | `#283138` | Crisp `1px` hairline divider |
+| `ink` | `#131A1F` | `#EEF2F5` | Primary text |
+| `ink-muted` | `#52606A` | `#96A5B0` | Secondary copy & meta |
+| **`primary` (Color 1)** | `#0F766E` | `#2DD4BF` | Academic Teal — main actions, active progress, nav state |
+| `primary-soft` | `#E6F4F2` | `#123431` | Active tint & completed steps |
+| `on-primary` | `#FFFFFF` | `#062421` | Text on primary |
+| **`accent` (Color 2)** | `#B45309` | `#FBBF24` | Warm Gold — streaks, milestones, quiz feedback, offline alert |
+| `accent-soft` | `#FEF3C7` | `#33260F` | Subtle highlight badge |
 
-No mint, lavender, peach, or berry accents anywhere in the UI shell.
+## 2. Single Consistent Font: `Inter`
+- Headings, modules, body, inputs, labels, and tabular numeric metrics (`tabular-nums`) all use `Inter`.
+- Strict hierarchy: Page title `26–30px / 700` → Section `17px / 600` → Module title `15px / 600` → Body `14px / 400` → Meta `12px / 500`.
 
-## 2. Single Font Family: `Inter`
-Used consistently for **every** element:
-- **Page title:** `text-[28px] sm:text-[32px] font-bold tracking-[-0.025em] leading-tight`
-- **Section heading:** `text-lg font-semibold tracking-[-0.015em]`
-- **Row / item title:** `text-[15px] font-semibold leading-snug`
-- **Body copy:** `text-sm font-normal leading-relaxed` (max ~68ch)
-- **Labels / meta:** `text-xs font-medium`
-
-## 3. Open Layout (Anti-Container-Soup Rules)
-- **Top horizontal navigation bar** (`h-14`, single `1px` bottom border) on desktop — no left sidebar.
-- **Flat clean bottom tab bar** on mobile (`Home`, `Ask`, `Plans`, `Slides`, `More`).
-- **Whitespace and `border-b` hairline rows** separate content instead of nested boxes.
-- **Maximum 1 level of container** (only when an interactive input group or editor truly needs framing).
-- **One primary filled button per screen.** Secondary actions are plain bordered or text links.
-- **WCAG 2.2 AA:** 4.5:1+ contrast, visible `focus-visible` ring, `44px+` touch targets, `prefers-reduced-motion`.
+## 3. Core LMS Experience Elements
+- **Navigation:** Calm `w-60` grouped LMS sidebar on desktop (`Dashboard`, `Ask Turio`, `Learning Modules`, `Workspace`), flat bottom tab bar on mobile (`Home`, `Ask`, `Plans`, `Slides`, `More`).
+- **Role-Based Dashboards (`/`):** Interactive switcher for `Learner` (student teacher), `Instructor` (adviser review), and `Admin` (workspace health & standards).
+- **Modular Progress & Gamification:** Visual 4-step readiness bar (`Plan → Slides → Demo → Video`), daily prep streak, and milestone badges.
+- **Active Learning:** Interactive quick self-check quiz on Home with instant explanatory feedback and live score tracking.
+- **WCAG Accessibility:** Skip-to-content link, `role="progressbar"` with ARIA values, `aria-live="polite"` notifications, visible focus rings, light/dark mode, reduced motion, and **Video Studio Captions + Synced Transcripts**.
+- **Interoperability (`/offline`):** `SCORM 1.2/2004`, `xAPI`, and `LTI 1.3` readiness panel with live **xAPI-shaped JSON export**.

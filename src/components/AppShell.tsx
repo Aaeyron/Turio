@@ -4,14 +4,14 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  Home,
+  LayoutDashboard,
   Sparkles,
   BookOpenCheck,
   Presentation,
   Mic,
   Clapperboard,
   FolderKanban,
-  CloudOff,
+  SlidersHorizontal,
   ClipboardCheck,
   Plus,
   Menu,
@@ -21,114 +21,177 @@ import { TurioMascot } from "./TurioMascot";
 import { StatusPill } from "./StatusPill";
 import { CreateModal } from "./CreateModal";
 import { ThemeToggle } from "./ui";
+import { useWorkspace } from "@/context/WorkspaceContext";
 import { cn } from "@/lib/utils";
 
-const TOP_NAV = [
-  { href: "/", label: "Home" },
-  { href: "/studio", label: "Ask Turio" },
-  { href: "/plans", label: "Plans" },
-  { href: "/slides", label: "Slides" },
-  { href: "/demos", label: "Demos" },
-  { href: "/videos", label: "Videos" },
-  { href: "/library", label: "Library" },
+const MAIN_NAV = [
+  { href: "/", label: "Dashboard", icon: LayoutDashboard },
+  { href: "/studio", label: "Ask Turio", icon: Sparkles },
+];
+
+const MODULE_NAV = [
+  { href: "/plans", label: "Lesson plans", icon: BookOpenCheck },
+  { href: "/slides", label: "Slide decks", icon: Presentation },
+  { href: "/demos", label: "Demo scripts", icon: Mic },
+  { href: "/videos", label: "Video studio", icon: Clapperboard },
+];
+
+const WORKSPACE_NAV = [
+  { href: "/library", label: "Library", icon: FolderKanban },
+  { href: "/evaluate", label: "Feedback survey", icon: ClipboardCheck },
+  { href: "/offline", label: "Sync & standards", icon: SlidersHorizontal },
 ];
 
 const MOBILE_TABS = [
-  { href: "/", label: "Home", icon: Home },
+  { href: "/", label: "Home", icon: LayoutDashboard },
   { href: "/studio", label: "Ask", icon: Sparkles },
   { href: "/plans", label: "Plans", icon: BookOpenCheck },
   { href: "/slides", label: "Slides", icon: Presentation },
 ];
 
-const MORE_LINKS = [
-  { href: "/demos", label: "Demo scripts", icon: Mic },
-  { href: "/videos", label: "Video studio", icon: Clapperboard },
-  { href: "/library", label: "Library", icon: FolderKanban },
-  { href: "/offline", label: "Sync & settings", icon: CloudOff },
-  { href: "/evaluate", label: "Feedback survey", icon: ClipboardCheck },
-];
-
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const { settings, syncQueue } = useWorkspace();
   const [createOpen, setCreateOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
 
-  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
+  const isActive = (href: string) =>
+    href === "/" ? pathname === "/" : pathname.startsWith(href);
+
+  const renderNavLink = (item: { href: string; label: string; icon: React.ComponentType<{ className?: string }> }) => {
+    const Icon = item.icon;
+    const active = isActive(item.href);
+    return (
+      <Link
+        key={item.href}
+        href={item.href}
+        aria-current={active ? "page" : undefined}
+        className={cn(
+          "flex h-9 items-center justify-between gap-2 rounded-lg px-3 text-sm font-medium transition",
+          active
+            ? "bg-primary-soft text-primary font-semibold"
+            : "text-ink-muted hover:bg-surface-muted hover:text-ink"
+        )}
+      >
+        <span className="flex items-center gap-2.5 min-w-0">
+          <Icon className="w-4 h-4 shrink-0" />
+          <span className="truncate">{item.label}</span>
+        </span>
+        {item.href === "/offline" && syncQueue.length > 0 && (
+          <span className="rounded-md bg-accent-soft px-1.5 py-0.5 text-[10px] font-semibold text-on-accent tabular-nums">
+            {syncQueue.length}
+          </span>
+        )}
+      </Link>
+    );
+  };
 
   return (
     <div className="min-h-screen bg-surface text-ink">
-      {/* Clean Slim Horizontal Top Navigation (Desktop & Tablet) */}
-      <header className="no-print sticky top-0 z-30 border-b border-border bg-surface/95 backdrop-blur-sm">
-        <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-4 px-4 sm:px-6">
-          <div className="flex items-center gap-6 min-w-0">
-            <Link href="/" className="flex items-center gap-2 shrink-0">
-              <TurioMascot size={26} />
-              <span className="text-sm font-bold tracking-tight text-ink">
-                YourFriendlyTurio
-              </span>
-            </Link>
+      {/* WCAG Skip Link for keyboard & screen-reader users */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-on-primary"
+      >
+        Skip to main content
+      </a>
 
-            <nav className="hidden md:flex items-center gap-1" aria-label="Primary navigation">
-              {TOP_NAV.map((item) => {
-                const active = isActive(item.href);
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    aria-current={active ? "page" : undefined}
-                    className={cn(
-                      "relative inline-flex h-14 items-center px-2.5 text-sm font-medium transition",
-                      active ? "text-primary font-semibold" : "text-ink-muted hover:text-ink"
-                    )}
-                  >
-                    <span>{item.label}</span>
-                    {active && (
-                      <span className="absolute inset-x-2.5 bottom-0 h-0.5 bg-primary rounded-full" />
-                    )}
-                  </Link>
-                );
-              })}
-            </nav>
+      {/* Calm Grouped LMS Sidebar (Desktop & Tablet) */}
+      <aside
+        className="no-print hidden md:fixed md:inset-y-0 md:left-0 md:flex md:w-60 md:flex-col border-r border-border bg-surface-card z-30"
+        aria-label="Sidebar navigation"
+      >
+        <div className="flex items-center gap-2.5 px-4 h-14 border-b border-border shrink-0">
+          <Link href="/" className="flex items-center gap-2.5 min-w-0">
+            <TurioMascot size={26} />
+            <span className="text-sm font-bold tracking-tight text-ink truncate">
+              YourFriendlyTurio
+            </span>
+          </Link>
+        </div>
+
+        <div className="p-3">
+          <button
+            type="button"
+            onClick={() => setCreateOpen(true)}
+            className="flex h-9 w-full items-center justify-center gap-1.5 rounded-lg bg-primary text-xs font-semibold text-on-primary hover:bg-primary-hover transition cursor-pointer"
+          >
+            <Plus className="w-3.5 h-3.5" />
+            <span>Create material</span>
+          </button>
+        </div>
+
+        <nav className="flex-1 overflow-y-auto px-3 pb-4 space-y-5" aria-label="Main navigation">
+          <div className="space-y-0.5">{MAIN_NAV.map(renderNavLink)}</div>
+
+          <div className="space-y-0.5">
+            <p className="px-3 pb-1 text-[11px] font-semibold text-ink-muted uppercase tracking-wider">
+              Modules
+            </p>
+            {MODULE_NAV.map(renderNavLink)}
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
-            <div className="hidden sm:block">
-              <StatusPill />
+          <div className="space-y-0.5">
+            <p className="px-3 pb-1 text-[11px] font-semibold text-ink-muted uppercase tracking-wider">
+              Workspace
+            </p>
+            {WORKSPACE_NAV.map(renderNavLink)}
+          </div>
+        </nav>
+
+        <div className="border-t border-border p-3 space-y-2.5">
+          <div className="flex items-center justify-between gap-2 px-1">
+            <div className="min-w-0">
+              <div className="text-xs font-semibold text-ink truncate">
+                {settings.studentName}
+              </div>
+              <div className="text-[11px] text-ink-muted tabular-nums">
+                {settings.streakDays}-day streak
+              </div>
             </div>
             <ThemeToggle compact />
-            <button
-              type="button"
-              onClick={() => setCreateOpen(true)}
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-primary px-3.5 text-xs font-medium text-on-primary hover:bg-primary-hover transition cursor-pointer"
-            >
-              <Plus className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">New</span>
-            </button>
           </div>
+          <div className="px-1">
+            <StatusPill />
+          </div>
+        </div>
+      </aside>
+
+      {/* Mobile Slim Sticky Header */}
+      <header className="no-print sticky top-0 z-20 flex md:hidden h-14 items-center justify-between gap-2 border-b border-border bg-surface-card/95 px-4 backdrop-blur-sm">
+        <Link href="/" className="flex items-center gap-2 min-w-0">
+          <TurioMascot size={24} />
+          <span className="text-sm font-bold tracking-tight text-ink truncate">
+            YourFriendlyTurio
+          </span>
+        </Link>
+        <div className="flex items-center gap-1.5">
+          <StatusPill compact />
+          <ThemeToggle compact />
+          <button
+            type="button"
+            onClick={() => setCreateOpen(true)}
+            className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-on-primary cursor-pointer"
+            aria-label="Create material"
+          >
+            <Plus className="w-4 h-4" />
+          </button>
         </div>
       </header>
 
-      {/* Open Spacious Main Content */}
-      <main className="pb-24 md:pb-16 min-h-[calc(100vh-3.5rem)]">
-        <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
+      {/* Main Content */}
+      <main
+        id="main-content"
+        className="md:pl-60 pb-24 md:pb-14 min-h-screen"
+      >
+        <div className="mx-auto max-w-5xl px-4 py-6 sm:px-8 sm:py-8">
           {children}
         </div>
       </main>
 
-      {/* Clean Subtle Desktop Footer Links */}
-      <footer className="no-print hidden md:block border-t border-border">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-5 text-xs text-ink-muted">
-          <span>YourFriendlyTurio — Web-first teaching workspace</span>
-          <div className="flex items-center gap-5">
-            <Link href="/offline" className="hover:text-ink transition">Sync & settings</Link>
-            <Link href="/evaluate" className="hover:text-ink transition">Feedback survey</Link>
-          </div>
-        </div>
-      </footer>
-
-      {/* Flat Clean Mobile Bottom Tab Bar */}
+      {/* Flat Mobile Bottom Tab Bar */}
       <nav
-        className="no-print fixed inset-x-0 bottom-0 z-30 border-t border-border bg-surface md:hidden pb-safe"
+        className="no-print fixed inset-x-0 bottom-0 z-30 border-t border-border bg-surface-card md:hidden pb-safe"
         aria-label="Mobile navigation"
       >
         <div className="grid grid-cols-5 px-1 py-1">
@@ -142,7 +205,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 aria-current={active ? "page" : undefined}
                 className={cn(
                   "flex min-h-12 flex-col items-center justify-center gap-1 rounded-lg text-[11px] font-medium transition",
-                  active ? "text-primary" : "text-ink-muted"
+                  active ? "text-primary font-semibold" : "text-ink-muted"
                 )}
               >
                 <Icon className="w-[18px] h-[18px]" />
@@ -154,7 +217,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             type="button"
             onClick={() => setMoreOpen(true)}
             className="flex min-h-12 flex-col items-center justify-center gap-1 rounded-lg text-[11px] font-medium text-ink-muted cursor-pointer"
-            aria-label="More options"
+            aria-label="More pages"
           >
             <Menu className="w-[18px] h-[18px]" />
             <span className="leading-none">More</span>
@@ -162,11 +225,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </div>
       </nav>
 
-      {/* Clean Mobile More Sheet */}
+      {/* Mobile More Sheet */}
       {moreOpen && (
-        <div className="fixed inset-0 z-50 flex items-end md:hidden" role="dialog" aria-modal="true" aria-label="More pages">
-          <div className="absolute inset-0 bg-black/40" onClick={() => setMoreOpen(false)} />
-          <div className="animate-fade-in relative w-full rounded-t-2xl border-t border-border bg-surface p-5 pb-safe">
+        <div className="fixed inset-0 z-50 flex items-end md:hidden" role="dialog" aria-modal="true" aria-label="More navigation">
+          <div className="absolute inset-0 bg-black/45" onClick={() => setMoreOpen(false)} />
+          <div className="animate-fade-in relative w-full rounded-t-2xl border-t border-border bg-surface-card p-5 pb-safe">
             <div className="flex items-center justify-between mb-3">
               <span className="text-sm font-semibold text-ink">More</span>
               <button
@@ -179,7 +242,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               </button>
             </div>
             <div className="divide-y divide-border">
-              {MORE_LINKS.map((item) => {
+              {[...MODULE_NAV.slice(2), ...WORKSPACE_NAV].map((item) => {
                 const Icon = item.icon;
                 return (
                   <Link

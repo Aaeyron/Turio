@@ -36,19 +36,30 @@ mark the old one as replaced.
 
 ### D-003: Calm Paper & Royal Cobalt — 2-Color Palette, Single Font (`Inter`), Open Layout
 - **Date:** 2026-12-26
-- **Chosen:** Strictly 2 brand colors (**Royal Cobalt `#2351F5`** primary + **Warm Amber `#D97706`** secondary accent, with dark-mode equivalents `#6E91FF` / `#FBBF24`) on clean monochrome paper surfaces (`#FFFFFF` / `#0F1115`). Single font family **`Inter`** across all headings, body, forms, and labels. Slim horizontal **top navigation bar** on desktop (`h-14`), clean flat bottom tab bar on mobile. Open vertical layouts separated by whitespace and `1px` hairline dividers instead of nested cards/containers.
-- **Simpler option rejected:** Keeping the previous multi-accent sage/honey/lavender/coral/berry pill-heavy sidebar layout.
-- **Why:** Directly fulfills the user's feedback: simple, easy to understand, consistent font styling, 2-color palette, no container clutter, and balanced detail.
-- **Evidence:** Contrast exceeds WCAG 2.2 AA (primary cobalt on white = ~6.1:1, ink on white = ~17.9:1, dark ink on dark = ~16.8:1).
-- **Revisit when:** User tests live and requests refinements.
+- **Chosen:** Royal Cobalt `#2351F5` + Warm Amber `#B45309`, `Inter`, flat hairline top-nav layout.
+- **Simpler option rejected:** Multi-color boxed layout.
+- **Why:** Simplified containers and font styling.
+- **Evidence:** User reviewed and shared LMS design goals: learner-centric usability, modular organization, WCAG accessibility (screen readers, captions, transcripts), active learning (quizzes, instant feedback, visual progress bars, thoughtful gamification), role-based dashboards (learner, instructor, admin), and SCORM/xAPI/LTI interoperability.
+- **Revisit when:** N/A
+- **Status:** replaced by D-004
+
+### D-004: Purposeful LMS Design — Academic Teal + Warm Gold, Inter, Modular Progress & Role Dashboards
+- **Date:** 2026-12-27
+- **Chosen:** Strictly 2 brand colors (**Deep Academic Teal `#0F766E`** primary + **Warm Gold `#D97706`** milestone/progress accent, dark mode `#2DD4BF` / `#FBBF24`) on soft neutral canvas (`#F7F8FA` / `#0E1113`) with crisp `#FFFFFF` / `#161B1F` focal surfaces (max 1 container level, generous whitespace). Single font **`Inter`** with `tabular-nums`. Skip-to-content link, `role="progressbar"`, captions & transcripts in Video Studio, interactive pedagogy self-check quiz with instant feedback, role-based Dashboard tabs (`Learner`, `Instructor`, `Admin`), modular 4-step teaching-kit progress, and an interoperability panel (`xAPI`, `SCORM`, `LTI`) with real xAPI-shaped JSON export.
+- **Simpler option rejected:** Flat bare link lists (too sterile) or multi-color boxed cards (too cluttered).
+- **Why:** Aligns every visual and UX choice with real LMS principles while honoring the 2-color palette, single consistent font, and balanced clutter-free detail.
+- **Evidence:** WCAG 2.2 AA contrast (`#0F766E` on white = 5.47:1; `#111827` on white = 17.9:1; `#14191D` dark text tokens verified).
+- **Revisit when:** Connecting real multi-user backend auth/roles and live LMS SCORM/LTI integrations.
 - **Status:** active
 
 ## Gate log
 
 | Date | Task | Gate | Result |
 |---|---|---|---|
-| 2026-12-26 | First token redesign (D-002) | ui-ux-design (Design + Review) | replaced by D-003 after user visual feedback |
-| 2026-12-26 | Calm Paper & Cobalt redesign (D-003) | ui-ux-design (Design) | pass — 2-color tokens, single Inter font, open layout |
+| 2026-12-26 | First token redesign (D-002) | ui-ux-design (Design + Review) | replaced by D-003 |
+| 2026-12-26 | Calm Paper & Cobalt redesign (D-003) | ui-ux-design (Design + Review) | replaced by D-004 per user LMS brief |
+| 2026-12-27 | Purposeful LMS redesign (D-004) | ui-ux-design (Design) | pass — 2-color Teal+Gold, Inter, LMS modules, WCAG, role views |
+| 2026-12-27 | Purposeful LMS redesign (D-004) | ui-ux-design (Review) | pass — skip link, progressbar ARIA, CC & transcripts, role tabs, xAPI export, 2 colors, Inter only |
 | 2026-12-26 | Calm Paper & Cobalt redesign (D-003) | ui-ux-design (Review) | pass — 2 brand colors (Cobalt + Amber), Inter only, zero container soup, top-nav + flat mobile tabs, accessible contrast & focus |
 
 ## Scope-guard exceptions

@@ -3,42 +3,44 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  /* Light — Crisp Paper + Royal Cobalt + Warm Amber */
-  --surface: #ffffff;
-  --surface-muted: #f4f5f8;
-  --border: #e5e7eb;
-  --ink: #111827;
-  --ink-muted: #5b6472;
+  /* Light — Academic Teal + Warm Gold on Soft Neutral Canvas */
+  --surface: #f7f8fa;
+  --surface-card: #ffffff;
+  --surface-muted: #edf1f4;
+  --border: #e1e6eb;
+  --ink: #131a1f;
+  --ink-muted: #52606a;
 
-  /* Color 1: Royal Cobalt */
-  --primary: #2351f5;
-  --primary-hover: #1a40d1;
-  --primary-soft: #eef2ff;
+  /* Color 1: Deep Academic Teal */
+  --primary: #0f766e;
+  --primary-hover: #0b5d57;
+  --primary-soft: #e6f4f2;
   --on-primary: #ffffff;
 
-  /* Color 2: Warm Amber */
+  /* Color 2: Warm Gold / Amber */
   --accent: #b45309;
   --accent-soft: #fef3c7;
   --on-accent: #78350f;
 }
 
 .dark {
-  /* Dark — Clean Obsidian + Cobalt + Amber */
-  --surface: #0f1115;
-  --surface-muted: #171a21;
-  --border: #262b36;
-  --ink: #f3f4f6;
-  --ink-muted: #9aa3b2;
+  /* Dark — Calm Slate + Bright Teal + Warm Gold */
+  --surface: #0e1113;
+  --surface-card: #161b1f;
+  --surface-muted: #1e252a;
+  --border: #283138;
+  --ink: #eef2f5;
+  --ink-muted: #96a5b0;
 
-  /* Color 1: Soft Cobalt */
-  --primary: #6e91ff;
-  --primary-hover: #8aa6ff;
-  --primary-soft: #1a2447;
-  --on-primary: #0b1020;
+  /* Color 1: Bright Teal */
+  --primary: #2dd4bf;
+  --primary-hover: #5eead4;
+  --primary-soft: #123431;
+  --on-primary: #05221f;
 
-  /* Color 2: Warm Amber */
+  /* Color 2: Warm Gold */
   --accent: #fbbf24;
-  --accent-soft: #2e2410;
+  --accent-soft: #33260f;
   --on-accent: #fde68a;
 }
 
@@ -47,6 +49,7 @@
   --font-display: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
 
   --color-surface: var(--surface);
+  --color-surface-card: var(--surface-card);
   --color-surface-muted: var(--surface-muted);
   --color-border: var(--border);
   --color-ink: var(--ink);
@@ -77,12 +80,16 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--primary);
+  outline: 2.5px solid var(--primary);
   outline-offset: 2px;
 }
 
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
 @keyframes fade-in {
-  from { opacity: 0; transform: translateY(6px); }
+  from { opacity: 0; transform: translateY(5px); }
   to { opacity: 1; transform: translateY(0); }
 }
 

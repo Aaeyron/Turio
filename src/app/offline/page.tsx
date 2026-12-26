@@ -1,11 +1,11 @@
 "use client";
 
 import React, { useState } from "react";
-import { RefreshCw } from "lucide-react";
-import { Badge, Button, FieldLabel, PageHeader, ThemeToggle, fieldBaseClass } from "@/components/ui";
+import { Download, RefreshCw } from "lucide-react";
+import { Badge, Button, FieldLabel, PageHeader, ProgressBar, SurfacePanel, ThemeToggle, fieldBaseClass } from "@/components/ui";
 import { useWorkspace } from "@/context/WorkspaceContext";
 import { useToast } from "@/components/ToastProvider";
-import { cn, formatRelativeDate } from "@/lib/utils";
+import { cn, formatRelativeDate, triggerBlobDownload } from "@/lib/utils";
 
 export default function OfflineSyncPage() {
   const {
@@ -158,6 +158,69 @@ export default function OfflineSyncPage() {
 
         <Button type="submit">Save settings</Button>
       </form>
+
+      {/* LMS Interoperability Standards (xAPI / SCORM / LTI) */}
+      <SurfacePanel className="space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="text-base font-semibold text-ink">
+              LMS interoperability standards
+            </h2>
+            <p className="text-xs text-ink-muted mt-0.5">
+              Built to scale across school and university learning management systems.
+            </p>
+          </div>
+          <Button
+            type="button"
+            variant="secondary"
+            size="sm"
+            onClick={() => {
+              const statements = documents.map((doc) => ({
+                actor: { name: settings.studentName, objectType: "Agent" },
+                verb: {
+                  id: "http://adlnet.gov/expapi/verbs/authored",
+                  display: { "en-US": "authored" },
+                },
+                object: {
+                  id: `urn:yourfriendlyturio:${doc.type}:${doc.id}`,
+                  definition: {
+                    name: { "en-US": doc.title },
+                    type: `https://yourfriendlyturio.app/types/${doc.type}`,
+                  },
+                },
+                timestamp: doc.updatedAt,
+              }));
+              triggerBlobDownload(
+                new Blob([JSON.stringify({ version: "1.0.3", statements }, null, 2)], {
+                  type: "application/json",
+                }),
+                "turio-xapi-statements.json"
+              );
+              notify(`Exported ${statements.length} xAPI learning statement(s).`);
+            }}
+          >
+            <Download className="w-3.5 h-3.5" />
+            <span>Export xAPI JSON</span>
+          </Button>
+        </div>
+
+        <div className="space-y-3 pt-2 border-t border-border">
+          {[
+            { name: "xAPI (Experience API)", pct: 75, status: "Export ready", note: "Download xAPI 1.0.3 statement JSON for authored plans, slides & demo scripts." },
+            { name: "SCORM 1.2 / 2004", pct: 30, status: "Roadmap", note: "Planned export packaging for DepEd / Moodle / Canvas module uploads." },
+            { name: "LTI 1.3 Advantage", pct: 25, status: "Roadmap", note: "Planned single sign-on & grade passback hook for university LMS platforms." },
+          ].map((std) => (
+            <div key={std.name} className="space-y-1.5">
+              <div className="flex items-center justify-between gap-2 text-xs">
+                <span className="font-semibold text-ink">{std.name}</span>
+                <Badge tone={std.pct >= 75 ? "primary" : "neutral"}>{std.status}</Badge>
+              </div>
+              <ProgressBar value={std.pct} max={100} label={std.name} tone={std.pct >= 75 ? "primary" : "accent"} />
+              <p className="text-[11px] text-ink-muted">{std.note}</p>
+            </div>
+          ))}
+        </div>
+      </SurfacePanel>
     </div>
   );
 }
