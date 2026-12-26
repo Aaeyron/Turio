@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 280" width="900" height="280" fill="none">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M1 1.5L8.5 5L1 8.5" stroke="#1E4D3B" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect width="900" height="280" fill="#FFFFFF"/>
+
+  <text x="450" y="34" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700" fill="#1D2A24">YourFriendlyTurio — Core Teaching Preparation Workflow</text>
+
+  <!-- Central Input -->
+  <rect x="44" y="106" width="248" height="84" rx="12" fill="#E7F0EA" stroke="#1E4D3B" stroke-width="1.6"/>
+  <text x="168" y="135" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#1E4D3B">EDUCATOR INPUT</text>
+  <text x="168" y="156" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#1D2A24">Share Lesson Details</text>
+  <text x="168" y="174" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#2A4C3E">Topic · Subject · Grade · Objectives</text>
+
+  <!-- Branches -->
+  <path d="M292 148 L354 148 L354 80 L402 80" stroke="#1E4D3B" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M292 148 L354 148 L354 134 L402 134" stroke="#1E4D3B" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M292 148 L354 148 L354 188 L402 188" stroke="#1E4D3B" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M292 148 L354 148 L354 242 L402 242" stroke="#1E4D3B" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- 4 Outputs -->
+  <rect x="404" y="58" width="444" height="44" rx="9" fill="#FFFFFF" stroke="#1D2A24" stroke-width="1.3"/>
+  <text x="424" y="85" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#1D2A24">Structured Lesson Plan</text>
+  <text x="828" y="84" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#55645C">Editable · DepEd &amp; CHED · DOCX / PDF</text>
+
+  <rect x="404" y="112" width="444" height="44" rx="9" fill="#FFFFFF" stroke="#1D2A24" stroke-width="1.3"/>
+  <text x="424" y="139" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#1D2A24">PowerPoint Slide Deck</text>
+  <text x="828" y="138" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#55645C">Present Mode · PPTX / PDF</text>
+
+  <rect x="404" y="166" width="444" height="44" rx="9" fill="#FFFFFF" stroke="#1D2A24" stroke-width="1.3"/>
+  <text x="424" y="193" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#1D2A24">Teaching Demo Prep &amp; Topic Video</text>
+  <text x="828" y="192" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#55645C">Timed script + overall video preview</text>
+
+  <rect x="404" y="220" width="444" height="44" rx="9" fill="#FFFFFF" stroke="#1E4D3B" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text x="424" y="247" font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="#1E4D3B">Selective Video Examples</text>
+  <text x="828" y="246" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#55645C">User picks specific examples → short clips</text>
+</svg>

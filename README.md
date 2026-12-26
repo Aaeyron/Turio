@@ -21,15 +21,7 @@ Ultimately, YourFriendlyTurio aims to become an all-in-one AI teaching preparati
 
 ## Core Workflow
 
-```text
-Share Lesson Details (Topic, Subject, Grade Level, Objectives, Template)
-        │
-        ├──► Structured Lesson Plan (Editable • DepEd & CHED templates)
-        ├──► Classroom-Ready Slide Deck (Editable PPTX / PDF + Present Mode)
-        ├──► Teaching Demo Prep & Topic Video (Timed script + video preview)
-        └──► Selective Video Examples (Choose specific examples, exercises,
-             or scenarios to turn into short real-life educational clips)
-```
+![YourFriendlyTurio Core Teaching Preparation Workflow](./public/diagrams/core-workflow.svg)
 
 ### User Control Over AI
 AI serves as a **supportive assistant** that sparks creativity and saves time while keeping educators in full control—every lesson plan, slide, script, and selected video example can be edited, customized, and personalized before use in class.
@@ -40,28 +32,7 @@ AI serves as a **supportive assistant** that sparks creativity and saves time wh
 
 YourFriendlyTurio uses a **web-first, offline-capable modular architecture** designed so future Android and Apple mobile apps can reuse the same domain models, API layer, and cloud schema.
 
-```mermaid
-flowchart TD
-  U["Educator / Student Teacher (Phone, Tablet, Laptop)"] --> UI["Web-First PWA Interface (Next.js 15 + Tailwind v4)"]
-
-  subgraph Client["Client Layer (Offline-Ready)"]
-    UI --> State["Workspace State (WorkspaceContext)"]
-    State --> IDB["Local Storage (IndexedDB via idb + Sync Queue)"]
-    UI --> SW["Service Worker (public/sw.js)"]
-    UI --> Exp["Client-Side Exporters (DOCX, PPTX, PDF)"]
-  end
-
-  subgraph Server["API & AI Layer"]
-    UI --> API["Next.js Route Handlers (/api/generate, /api/health)"]
-    API --> Gemini["Google Gemini API (gemini-2.5-flash)"]
-    API -. "Offline / No Key Fallback" .-> Fallback["Smart Offline Template Engine"]
-  end
-
-  subgraph OptionalCloud["Optional Cloud & Future Media Services"]
-    IDB -. "When configured" .-> Supa["Supabase (Auth, Postgres & Storage)"]
-    API -. "Planned Video Pipeline" .-> Vid["AI Video Assembly (TTS + Visual Scenes + Captions -> MP4)"]
-  end
-```
+![YourFriendlyTurio System Architecture](./public/diagrams/system-architecture.svg)
 
 ### Architecture Layers at a Glance
 
@@ -80,18 +51,7 @@ flowchart TD
 
 ### 1. Lesson Plan Generation Workflow
 
-```mermaid
-flowchart LR
-  A["Enter Topic or Prompt (/studio or /plans/new)"] --> B["Pick Template (4As, DLP, DLL, 5Es, UbD, OBE, SLM)"]
-  B --> C["Set Subject, Grade, Duration, Language & Objectives"]
-  C --> D["/api/generate (Gemini or Offline Template)"]
-  D --> E["Structured Lesson Plan (Objectives, Pacing, Procedures, Materials)"]
-  E --> F["Edit, Refine & Personalize (/plans/[id])"]
-  F --> G["Auto-Save to IndexedDB"]
-  G --> H1["Export DOCX / PDF"]
-  G --> H2["Send to Slide Deck"]
-  G --> H3["Send to Demo & Video"]
-```
+![Lesson Plan Generation Workflow](./public/diagrams/workflow-lesson-plan.svg)
 
 1. Educators provide lesson details through **Ask Turio** (`/studio`) or the guided builder (`/plans/new`), including template, grade level, subject, duration, language (English, Filipino, or Bilingual), and optional competencies or Bloom's objectives.
 2. The AI layer returns structured JSON containing objectives, materials, timed sections, teacher notes, assessment notes, assignments, and (for DLL) a 5-day weekly matrix.
@@ -101,16 +61,7 @@ flowchart LR
 
 ### 2. PowerPoint (PPT) Presentation Generator Workflow
 
-```mermaid
-flowchart LR
-  A["Start from Linked Lesson Plan OR New Topic"] --> B["Choose Slide Count (5-12), Language & Theme"]
-  B --> C["Generate Structured Slides + Speaker Notes"]
-  C --> D["Visual Editor (/slides/[id]): Layouts, Reorder & Edit"]
-  D --> E["Save Offline to IndexedDB"]
-  E --> F1["Fullscreen Present Mode"]
-  E --> F2["Export Editable .PPTX (with Speaker Notes)"]
-  E --> F3["Export Handout .PDF"]
-```
+![PowerPoint Presentation Generator Workflow](./public/diagrams/workflow-presentation.svg)
 
 1. Users either convert an existing lesson plan in one click (**Slides**) or generate a fresh deck from a topic in `/slides`.
 2. Each slide receives a classroom-ready layout (`Title`, `Objectives`, `Bullets`, `Two Column`, `Activity`, `Quiz`, `Summary`), concise text, and student-teacher **speaker notes**.
@@ -122,17 +73,7 @@ flowchart LR
 
 This is the **flagship differentiating feature** of YourFriendlyTurio—helping educators (especially those without laptops or video editing experience) turn classroom ideas into engaging, child-friendly visual explanations while staying **100% in control**.
 
-```mermaid
-flowchart TD
-  A["Lesson Plan & Written Examples"] --> B{"Choose Video Scope"}
-  B --> C["Option A: Overall Topic / Demo Video"]
-  B --> D["Option B: Selected Specific Examples / Scenarios Only"]
-  C --> E["Generate Script, Scenes, Captions & Transcript"]
-  D --> E
-  E --> F["Customize Audience (Elementary / High School), Style, Voice & Ratio (9:16 or 16:9)"]
-  F --> G["Preview Storyboard with CC Captions & Clickable Transcript (/videos)"]
-  G --> H["Queue / Render Final Video (Planned: TTS + Animated Scenes + Subtitles -> MP4)"]
-```
+![Product Demo Video and Selective Example Video Workflow](./public/diagrams/workflow-video.svg)
 
 1. **Full user choice (no forced auto-generation):** Instead of generating videos for every paragraph, the educator chooses:
    - An **overall topic / demo video** summarizing the lesson flow, and/or

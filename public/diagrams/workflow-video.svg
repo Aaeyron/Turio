@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 340" width="960" height="340" fill="none">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1 1.5L8.5 5L1 8.5" stroke="#1E4D3B" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1 1.5L8.5 5L1 8.5" stroke="#6B7F75" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="340" fill="#FFFFFF"/>
+
+  <text x="480" y="34" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700" fill="#1D2A24">3. Product / Demo Video &amp; Selective Example Video Workflow</text>
+  <text x="480" y="52" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#55645C">Educators choose exactly which topic or lesson examples become short, engaging videos</text>
+
+  <!-- Step 1: Lesson Plan & Examples -->
+  <rect x="24" y="136" width="136" height="72" rx="10" fill="#FFFFFF" stroke="#1D2A24" stroke-width="1.4"/>
+  <text x="92" y="158" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#1E4D3B">INPUT</text>
+  <text x="92" y="176" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#1D2A24">Lesson Plan &amp;</text>
+  <text x="92" y="193" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#55645C">Written Examples</text>
+
+  <!-- Branch to Choice -->
+  <path d="M160 172 L192 172 L192 122 L218 122" stroke="#1E4D3B" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M160 172 L192 172 L192 222 L218 222" stroke="#1E4D3B" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <text x="192" y="102" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#1E4D3B">USER</text>
+  <text x="192" y="113" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#1E4D3B">CHOICE</text>
+
+  <!-- Option A -->
+  <rect x="220" y="88" width="170" height="68" rx="10" fill="#E7F0EA" stroke="#1E4D3B" stroke-width="1.5"/>
+  <text x="305" y="110" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#1E4D3B">OPTION A</text>
+  <text x="305" y="128" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#1E4D3B">Overall Demo Video</text>
+  <text x="305" y="144" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#2A4C3E">Full lesson walkthrough</text>
+
+  <!-- Option B -->
+  <rect x="220" y="188" width="170" height="68" rx="10" fill="#E7F0EA" stroke="#1E4D3B" stroke-width="1.5"/>
+  <text x="305" y="210" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#1E4D3B">OPTION B</text>
+  <text x="305" y="228" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#1E4D3B">Selected Examples</text>
+  <text x="305" y="244" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#2A4C3E">Short clips per chosen item</text>
+
+  <!-- Converge to Storyboard -->
+  <path d="M390 122 L418 122 L418 172 L442 172" stroke="#1E4D3B" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M390 222 L418 222 L418 172 L442 172" stroke="#1E4D3B" stroke-width="1.5"/>
+
+  <!-- Step: Script & Customize -->
+  <rect x="444" y="132" width="154" height="80" rx="10" fill="#FFFFFF" stroke="#1D2A24" stroke-width="1.4"/>
+  <text x="521" y="154" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#1E4D3B">CUSTOMIZE</text>
+  <text x="521" y="172" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#1D2A24">Script &amp; Style</text>
+  <text x="521" y="189" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#55645C">Elem / HS · Voice · Style</text>
+  <text x="521" y="203" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#55645C">9:16 Phone · 16:9 Screen</text>
+
+  <line x1="598" y1="172" x2="624" y2="172" stroke="#1E4D3B" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Step: Preview Studio (Live) -->
+  <rect x="626" y="132" width="148" height="80" rx="10" fill="#FFFFFF" stroke="#1D2A24" stroke-width="1.4"/>
+  <text x="700" y="154" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#1E4D3B">PREVIEW (LIVE UI)</text>
+  <text x="700" y="172" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#1D2A24">Storyboard Player</text>
+  <text x="700" y="189" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#55645C">Animated Scenes</text>
+  <text x="700" y="203" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#55645C">CC Captions &amp; Transcript</text>
+
+  <line x1="774" y1="172" x2="800" y2="172" stroke="#6B7F75" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow-muted)"/>
+
+  <!-- Step: Planned Rendering -->
+  <rect x="802" y="132" width="134" height="80" rx="10" fill="#FFFFFF" stroke="#6B7F75" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <text x="869" y="154" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#55645C">PLANNED OUTPUT</text>
+  <text x="869" y="172" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#1D2A24">Render MP4</text>
+  <text x="869" y="189" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#55645C">TTS + Visuals + CC</text>
+  <text x="869" y="203" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#55645C">Ready for class</text>
+
+  <text x="480" y="298" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#6B7F75">No video editing software required — designed to keep Elementary and High School learners engaged.</text>
+</svg>
