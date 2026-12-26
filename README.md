@@ -1,8 +1,36 @@
+<a id="top"></a>
+
 # YourFriendlyTurio
 
 **An AI-powered, mobile-first academic and teaching preparation workspace designed for student teachers, future educators, and professional teachers.**
 
 > *Living Document* — This README reflects the finalized core scope of **YourFriendlyTurio** and will continue to be updated as plans and features evolve.
+
+**Quick Links:** [Overview](#overview--refined-scope) · [Architecture](#system-architecture) · [Workflows](#detailed-workflows) · [Design](#design-philosophy) · [Evidence](#supporting-studies--evidence) · [Tech Stack](#current-tech-stack) · [Setup](#getting-started-local-development) · [Structure](#repository-structure)
+
+---
+
+## Table of Contents
+
+- [Overview & Refined Scope](#overview--refined-scope)
+- [Core Workflow](#core-workflow)
+  - [User Control Over AI](#user-control-over-ai)
+- [System Architecture](#system-architecture)
+  - [Architecture Layers at a Glance](#architecture-layers-at-a-glance)
+- [Detailed Workflows](#detailed-workflows)
+  - [1. Lesson Plan Generation Workflow](#1-lesson-plan-generation-workflow)
+  - [2. PowerPoint (PPT) Presentation Generator Workflow](#2-powerpoint-ppt-presentation-generator-workflow)
+  - [3. Product / Teaching Demo Video & Selective Example Video Workflow](#3-product--teaching-demo-video--selective-example-video-workflow)
+- [Design Philosophy](#design-philosophy)
+- [Supporting Studies & Evidence](#supporting-studies--evidence)
+  - [Balanced Considerations from the Research](#balanced-considerations-from-the-research)
+- [Platform Strategy](#platform-strategy)
+- [Current Tech Stack](#current-tech-stack)
+- [Getting Started (Local Development)](#getting-started-local-development)
+  - [Optional: Enable Live Google Gemini AI](#optional-enable-live-google-gemini-ai)
+  - [Optional: Enable Supabase Cloud Sync](#optional-enable-supabase-cloud-sync)
+- [Repository Structure](#repository-structure)
+- [Notes](#notes)
 
 ---
 
@@ -26,6 +54,8 @@ Ultimately, YourFriendlyTurio aims to become an all-in-one AI teaching preparati
 ### User Control Over AI
 AI serves as a **supportive assistant** that sparks creativity and saves time while keeping educators in full control—every lesson plan, slide, script, and selected video example can be edited, customized, and personalized before use in class.
 
+[↑ Back to top](#top)
+
 ---
 
 ## System Architecture
@@ -44,6 +74,8 @@ YourFriendlyTurio uses a **web-first, offline-capable modular architecture** des
 | **Document Export Engine** | Generates formatted **DOCX** (`docx`), **PPTX** (`pptxgenjs`), and **PDF** (`jspdf` + `jspdf-autotable`) directly in the browser so exports work offline. |
 | **Cloud Sync (Optional)** | Connects to **Supabase** (`supabase/schema.sql`) when credentials are provided, enabling accounts and multi-device sync across web and future mobile apps. |
 | **Video Generation Pipeline** *(planned rendering backend)* | Currently delivers an interactive **Storyboard & Scene Preview Studio** (`/videos`) with captions and transcripts; future backend connects TTS narration, visual scene rendering, and MP4 export. |
+
+[↑ Back to top](#top)
 
 ---
 
@@ -81,6 +113,8 @@ This is the **flagship differentiating feature** of YourFriendlyTurio—helping 
 2. **Age-appropriate & accessible:** Videos are tuned for **Elementary** or **High School** engagement, support **9:16 (phone)** or **16:9 (classroom screen)** formats, and include **closed captions (`CC`) and synced transcripts** for diverse learners and noisy or low-bandwidth classrooms.
 3. **Zero editing required:** Right now, `/videos` lets educators configure styles, select specific clips, preview animated scenes, and inspect narration scripts/transcripts. When the rendering backend is connected, queued storyboards will assemble voiced, captioned **MP4** videos ready for class playback or sharing.
 
+[↑ Back to top](#top)
+
 ---
 
 ## Design Philosophy
@@ -112,6 +146,8 @@ The concept behind **YourFriendlyTurio** is grounded in empirical education rese
 ### Balanced Considerations from the Research
 - **Keep educators in the loop:** Studies on pre-service teachers highlight that unreviewed AI outputs can miss localized learner context or misconceptions. YourFriendlyTurio addresses this by making **every plan, slide, script, and video example fully editable** rather than locked automation.
 - **Address the smartphone & bandwidth reality:** Regional studies on Filipino pre-service teachers document that many rely primarily on smartphones with limited access to laptops and editing software—reinforcing our **mobile-first, offline-draft, zero-video-editing** approach.
+
+[↑ Back to top](#top)
 
 ---
 
@@ -173,3 +209,5 @@ supabase/       # Optional Postgres schema & RLS policies
 ## Notes
 - This workspace includes sample starter materials (Grade 7 Science *Photosynthesis* kit and Bilingual Grade 4 Math *Similar Fractions* plan) so testers can explore immediately.
 - We will keep updating this README whenever the scope, architecture, or modules evolve.
+
+[↑ Back to top](#top)
