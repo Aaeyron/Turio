@@ -38,7 +38,7 @@ export function ExportMenu({ doc, className }: ExportMenuProps) {
         if (format === "docx") await exportDemoScriptDocx(doc);
         else if (format === "pdf") await exportDemoScriptPdf(doc);
       }
-      notify(`Downloaded ${format.toUpperCase()} file! Works offline too 🎉`, "success");
+      notify(`Downloaded ${format.toUpperCase()} file — works offline too.`, "success");
     } catch (err) {
       console.error(err);
       notify(`Could not export ${format.toUpperCase()}. Please try again.`, "warning");
@@ -53,65 +53,69 @@ export function ExportMenu({ doc, className }: ExportMenuProps) {
         type="button"
         onClick={() => setOpen((v) => !v)}
         disabled={Boolean(busy)}
-        className="inline-flex items-center gap-2 rounded-2xl bg-[#2F7D6D] px-4 py-2.5 text-sm font-bold text-white shadow-pill transition hover:bg-[#236154] active:translate-y-0.5 disabled:opacity-60 cursor-pointer"
+        className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-4.5 py-2.5 text-sm font-bold text-on-primary shadow-pill transition hover:bg-primary-hover active:scale-[0.98] disabled:opacity-55 cursor-pointer"
+        aria-expanded={open}
+        aria-haspopup="menu"
       >
-        {busy ? (
-          <Loader2 className="w-4 h-4 animate-spin" />
-        ) : (
-          <Download className="w-4 h-4" />
-        )}
-        <span>{busy ? `Exporting...` : "Export"}</span>
-        <ChevronDown className="w-3.5 h-3.5 opacity-80" />
+        {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
+        <span>{busy ? "Exporting..." : "Export"}</span>
+        <ChevronDown className="w-4 h-4 opacity-80" />
       </button>
 
       {open && (
         <>
           <div className="fixed inset-0 z-30" onClick={() => setOpen(false)} />
-          <div className="animate-turio-pop absolute right-0 mt-2 w-56 rounded-2xl border border-[#EFE6DA] bg-white p-2 shadow-cozy-lg z-40">
-            <p className="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-[#8C7E73]">
-              Download offline-ready
+          <div
+            role="menu"
+            className="animate-turio-pop turio-glass absolute right-0 mt-2 w-60 rounded-2xl border p-2 shadow-float z-40"
+          >
+            <p className="px-3 py-1.5 text-[11px] font-bold text-on-surface-variant">
+              Offline-ready download
             </p>
             {doc.type !== "presentation" && (
               <button
+                role="menuitem"
                 type="button"
                 onClick={() => runExport("docx")}
-                className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-bold text-[#2A2522] transition hover:bg-[#E7F4F0] cursor-pointer"
+                className="flex w-full min-h-12 items-center gap-3 rounded-xl px-3 py-2 text-left text-sm font-bold text-on-surface transition hover:bg-primary-container hover:text-on-primary-container cursor-pointer"
               >
-                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#E7F4F0] text-[#2F7D6D]">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary-container text-on-primary-container">
                   <FileText className="w-4 h-4" />
                 </span>
                 <div>
                   <div>Word (.DOCX)</div>
-                  <div className="text-[11px] font-medium text-[#6D625A]">Editable document</div>
+                  <div className="text-[11px] font-medium opacity-75">Editable document</div>
                 </div>
               </button>
             )}
             {doc.type === "presentation" && (
               <button
+                role="menuitem"
                 type="button"
                 onClick={() => runExport("pptx")}
-                className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-bold text-[#2A2522] transition hover:bg-[#EFEFFD] cursor-pointer"
+                className="flex w-full min-h-12 items-center gap-3 rounded-xl px-3 py-2 text-left text-sm font-bold text-on-surface transition hover:bg-tertiary-container hover:text-on-tertiary-container cursor-pointer"
               >
-                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#EFEFFD] text-[#6355C7]">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-tertiary-container text-on-tertiary-container">
                   <Presentation className="w-4 h-4" />
                 </span>
                 <div>
                   <div>PowerPoint (.PPTX)</div>
-                  <div className="text-[11px] font-medium text-[#6D625A]">Editable slides + notes</div>
+                  <div className="text-[11px] font-medium opacity-75">Editable slides + notes</div>
                 </div>
               </button>
             )}
             <button
+              role="menuitem"
               type="button"
               onClick={() => runExport("pdf")}
-              className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-bold text-[#2A2522] transition hover:bg-[#FFECE8] cursor-pointer"
+              className="flex w-full min-h-12 items-center gap-3 rounded-xl px-3 py-2 text-left text-sm font-bold text-on-surface transition hover:bg-coral-container hover:text-on-coral-container cursor-pointer"
             >
-              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#FFECE8] text-[#D15B47]">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-coral-container text-on-coral-container">
                 <FileDown className="w-4 h-4" />
               </span>
               <div>
-                <div>PDF Document (.PDF)</div>
-                <div className="text-[11px] font-medium text-[#6D625A]">Print & phone friendly</div>
+                <div>PDF document (.PDF)</div>
+                <div className="text-[11px] font-medium opacity-75">Print & phone friendly</div>
               </div>
             </button>
           </div>

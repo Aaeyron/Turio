@@ -15,10 +15,10 @@ import {
   Smartphone,
   WifiOff,
   FileDown,
-  ClipboardCheck,
   Send,
 } from "lucide-react";
 import { TurioMascot } from "@/components/TurioMascot";
+import { Badge, Button, Card } from "@/components/ui";
 import { useWorkspace } from "@/context/WorkspaceContext";
 import { LESSON_TEMPLATES } from "@/lib/templates";
 import { cn, docTypeMeta, formatRelativeDate } from "@/lib/utils";
@@ -44,97 +44,91 @@ export default function HomePage() {
   };
 
   return (
-    <div className="space-y-6 sm:space-y-8">
-      {/* Cozy Prompt-First Hero */}
-      <section className="relative overflow-hidden rounded-[2rem] border-2 border-[#EFE6DA] bg-turio-hero p-5 sm:p-8 shadow-cozy">
-        <div className="relative flex flex-col-reverse lg:flex-row lg:items-center justify-between gap-6">
+    <div className="space-y-8">
+      {/* Expressive Tonal Hero + Prompt Bar */}
+      <section className="rounded-[28px] border border-outline-variant/80 bg-turio-hero p-5 sm:p-8 shadow-card">
+        <div className="flex flex-col-reverse lg:flex-row lg:items-center justify-between gap-6">
           <div className="flex-1 max-w-2xl space-y-4">
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-white border border-[#EFE6DA] px-3 py-1 text-xs font-extrabold text-[#2F7D6D] shadow-xs">
-              <Sparkles className="w-3.5 h-3.5 text-[#F4B942]" />
+            <Badge tone={isEffectivelyOffline ? "secondary" : "primary"}>
+              <Sparkles className="w-3.5 h-3.5" />
               <span>
                 {isEffectivelyOffline
-                  ? "Cozy Offline Mode • Drafts stay safe on your device"
-                  : "Web-first today • Android & Apple roadmap"}
+                  ? "Offline mode • drafts save safely on this device"
+                  : "Web-first today • mobile & Apple next"}
               </span>
-            </div>
+            </Badge>
 
-            <div className="space-y-1.5">
-              <h1 className="font-display text-3xl sm:text-4xl font-bold leading-tight text-[#2A2522]">
-                Hi, {settings.studentName}!{" "}
-                <span className="text-[#2F7D6D]">What are we teaching next?</span>
+            <div className="space-y-2">
+              <h1 className="font-display text-3xl sm:text-4xl font-bold leading-tight text-on-surface">
+                Hi, {settings.studentName}.{" "}
+                <span className="text-primary">What are we teaching next?</span>
               </h1>
-              <p className="text-sm sm:text-base font-medium text-[#6D625A] leading-relaxed">
-                Send Turio your lesson topic once to craft your{" "}
-                <strong className="text-[#2A2522]">Lesson Plan</strong>,{" "}
-                <strong className="text-[#2A2522]">PPT Slides</strong>,{" "}
-                <strong className="text-[#2A2522]">Demo Script</strong>, and optional{" "}
-                <strong className="text-[#A63D6D]">Short Example Videos</strong>.
+              <p className="text-sm sm:text-base text-on-surface-variant leading-relaxed max-w-[60ch]">
+                Tell Turio your lesson topic once to prepare your lesson plan, slide deck,
+                demo script, and optional short example videos.
               </p>
             </div>
 
-            {/* Interactive Prompt-First Bar */}
             <form
               onSubmit={handleAskTurio}
-              className="rounded-3xl border-2 border-[#EFE6DA] bg-white p-2 shadow-cozy focus-within:border-[#2F7D6D] transition"
+              className="rounded-3xl border border-outline-variant bg-surface-container-lowest p-2 shadow-card focus-within:border-primary transition"
             >
               <div className="flex flex-col sm:flex-row gap-2">
+                <label htmlFor="home-quick-prompt" className="sr-only">
+                  Describe the lesson you want Turio to prepare
+                </label>
                 <input
+                  id="home-quick-prompt"
                   value={quickPrompt}
                   onChange={(e) => setQuickPrompt(e.target.value)}
-                  placeholder="e.g., Grade 7 Science lesson on Photosynthesis with fun short clips..."
-                  className="flex-1 bg-transparent px-4 py-3 text-sm font-semibold text-[#2A2522] placeholder:text-[#A69A90] focus:outline-none"
+                  placeholder="Example: Grade 7 Science lesson on Photosynthesis with fun short clips..."
+                  className="flex-1 min-h-12 bg-transparent px-4 py-2 text-sm font-medium text-on-surface placeholder:text-on-surface-variant/70 focus:outline-none"
                 />
-                <button
-                  type="submit"
-                  className="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#2F7D6D] px-5 py-3 text-sm font-bold text-white shadow-pill transition hover:bg-[#236154] active:translate-y-0.5 shrink-0 cursor-pointer"
-                >
+                <Button type="submit" size="lg" className="shrink-0">
                   <Send className="w-4 h-4" />
                   <span>Ask Turio</span>
-                </button>
+                </Button>
               </div>
-              <div className="flex flex-wrap items-center justify-between gap-2 px-3 pb-1.5 pt-1 text-[11px] font-bold text-[#7A6F66]">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded-full bg-[#E7F4F0] px-2.5 py-0.5 text-[#246658]">
-                    ✓ Lesson Plan
-                  </span>
-                  <span className="rounded-full bg-[#EFEFFD] px-2.5 py-0.5 text-[#5547B8]">
-                    ✓ PPT Slides
-                  </span>
-                  <span className="rounded-full bg-[#FFECE8] px-2.5 py-0.5 text-[#B94C38]">
-                    ✓ Demo Script
-                  </span>
+              <div className="flex flex-wrap items-center justify-between gap-2 px-3 pb-1.5 pt-2">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <Badge tone="primary">Plan</Badge>
+                  <Badge tone="tertiary">Slides</Badge>
+                  <Badge tone="coral">Demo script</Badge>
                   <button
                     type="button"
                     onClick={() => setIncludeVideos((v) => !v)}
+                    aria-pressed={includeVideos}
                     className={cn(
-                      "rounded-full border px-2.5 py-0.5 transition cursor-pointer",
+                      "inline-flex min-h-7 items-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold transition cursor-pointer",
                       includeVideos
-                        ? "bg-[#FDF0F6] border-[#DF6C9F] text-[#9A2F61]"
-                        : "bg-white border-[#EFE6DA] text-[#9A8C81]"
+                        ? "bg-berry-container text-on-berry-container"
+                        : "bg-surface-container text-on-surface-variant"
                     )}
                   >
-                    {includeVideos ? "✓ Short Videos" : "+ Short Videos"}
+                    <span>{includeVideos ? "✓ Short videos" : "+ Short videos"}</span>
                   </button>
                 </div>
-                <Link href="/studio" className="text-[#2F7D6D] hover:underline">
-                  Full prompt options →
+                <Link
+                  href="/studio"
+                  className="text-xs font-bold text-primary hover:underline"
+                >
+                  More options →
                 </Link>
               </div>
             </form>
           </div>
 
-          <div className="flex items-center gap-3 lg:flex-col lg:items-center shrink-0">
+          <div className="flex items-center gap-4 lg:flex-col lg:items-center shrink-0">
             <TurioMascot
               mood={isEffectivelyOffline ? "offline" : "waving"}
-              size={108}
+              size={104}
               animate
-              className="drop-shadow-sm"
             />
-            <div className="rounded-2xl bg-white/95 border border-[#EFE6DA] px-3.5 py-1.5 text-center shadow-xs">
-              <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#8C7E73]">
-                {syncQueue.length > 0 ? "Queued Safely" : "Offline Ready"}
+            <div className="rounded-2xl bg-surface-container-lowest border border-outline-variant/80 px-4 py-2 text-left lg:text-center">
+              <div className="text-[11px] font-bold text-on-surface-variant">
+                {syncQueue.length > 0 ? "Pending sync" : "Ready offline"}
               </div>
-              <div className="font-display text-sm font-bold text-[#2F7D6D]">
+              <div className="font-display text-sm font-bold text-primary">
                 {documents.length} saved items
               </div>
             </div>
@@ -142,105 +136,84 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4 Studio Quick Cards */}
-      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <Link
-          href="/plans"
-          className="group rounded-3xl border-2 border-[#EFE6DA] bg-white p-5 shadow-cozy transition hover:-translate-y-0.5 hover:border-[#2F7D6D]"
-        >
-          <div className="flex items-center justify-between mb-3">
-            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#E7F4F0] text-[#2F7D6D]">
-              <BookOpenCheck className="w-5 h-5" />
-            </span>
-            <span className="rounded-full bg-[#E7F4F0] px-2.5 py-0.5 text-[11px] font-extrabold text-[#246658]">
-              {planCount} plans
-            </span>
-          </div>
-          <h2 className="font-display text-base font-bold text-[#2A2522] group-hover:text-[#2F7D6D] transition">
-            Lesson Plans
-          </h2>
-          <p className="mt-1 text-xs font-medium text-[#6D625A] leading-snug">
-            4As, DLP, DLL, 5Es, UbD, OBE & Modular guides.
-          </p>
-        </Link>
-
-        <Link
-          href="/slides"
-          className="group rounded-3xl border-2 border-[#EFE6DA] bg-white p-5 shadow-cozy transition hover:-translate-y-0.5 hover:border-[#7C6EE6]"
-        >
-          <div className="flex items-center justify-between mb-3">
-            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#EFEFFD] text-[#6355C7]">
-              <Presentation className="w-5 h-5" />
-            </span>
-            <span className="rounded-full bg-[#EFEFFD] px-2.5 py-0.5 text-[11px] font-extrabold text-[#5547B8]">
-              {slideCount} decks
-            </span>
-          </div>
-          <h2 className="font-display text-base font-bold text-[#2A2522] group-hover:text-[#6355C7] transition">
-            Slide Decks (PPT)
-          </h2>
-          <p className="mt-1 text-xs font-medium text-[#6D625A] leading-snug">
-            Cute themes, Present Mode & editable .PPTX export.
-          </p>
-        </Link>
-
-        <Link
-          href="/demos"
-          className="group rounded-3xl border-2 border-[#EFE6DA] bg-white p-5 shadow-cozy transition hover:-translate-y-0.5 hover:border-[#F07F6B]"
-        >
-          <div className="flex items-center justify-between mb-3">
-            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#FFECE8] text-[#D15B47]">
-              <Mic className="w-5 h-5" />
-            </span>
-            <span className="rounded-full bg-[#FFECE8] px-2.5 py-0.5 text-[11px] font-extrabold text-[#B94C38]">
-              {demoCount} scripts
-            </span>
-          </div>
-          <h2 className="font-display text-base font-bold text-[#2A2522] group-hover:text-[#D15B47] transition">
-            Demo Scripts
-          </h2>
-          <p className="mt-1 text-xs font-medium text-[#6D625A] leading-snug">
-            Timed cues, checklists & live teleprompter timer.
-          </p>
-        </Link>
-
-        <Link
-          href="/videos"
-          className="group rounded-3xl border-2 border-[#EFE6DA] bg-white p-5 shadow-cozy transition hover:-translate-y-0.5 hover:border-[#DF6C9F]"
-        >
-          <div className="flex items-center justify-between mb-3">
-            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#FDF0F6] text-[#A63D6D]">
-              <Clapperboard className="w-5 h-5" />
-            </span>
-            <span className="rounded-full bg-[#FDF0F6] border border-[#F5CBE0] px-2.5 py-0.5 text-[10px] font-extrabold text-[#9A2F61]">
-              UI Preview
-            </span>
-          </div>
-          <h2 className="font-display text-base font-bold text-[#2A2522] group-hover:text-[#A63D6D] transition">
-            Video Studio
-          </h2>
-          <p className="mt-1 text-xs font-medium text-[#6D625A] leading-snug">
-            Overall demo & short example clips — zero editing!
-          </p>
-        </Link>
+      {/* Four Studios Bento Row */}
+      <section className="space-y-3" aria-label="Workspace studios">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          {[
+            {
+              href: "/plans",
+              title: "Lesson plans",
+              desc: "4As, DLP, DLL, 5Es, UbD, OBE & Modular guides.",
+              meta: `${planCount} saved`,
+              icon: BookOpenCheck,
+              iconCls: "bg-primary-container text-on-primary-container",
+            },
+            {
+              href: "/slides",
+              title: "Slide decks (PPT)",
+              desc: "Editable themes, Present mode & .PPTX export.",
+              meta: `${slideCount} decks`,
+              icon: Presentation,
+              iconCls: "bg-tertiary-container text-on-tertiary-container",
+            },
+            {
+              href: "/demos",
+              title: "Demo scripts",
+              desc: "Timed cues, checklists & teleprompter timer.",
+              meta: `${demoCount} scripts`,
+              icon: Mic,
+              iconCls: "bg-coral-container text-on-coral-container",
+            },
+            {
+              href: "/videos",
+              title: "Video studio",
+              desc: "Overall demo & short example clips — zero editing.",
+              meta: "UI preview",
+              icon: Clapperboard,
+              iconCls: "bg-berry-container text-on-berry-container",
+            },
+          ].map((studio) => {
+            const Icon = studio.icon;
+            return (
+              <Link
+                key={studio.href}
+                href={studio.href}
+                className="group rounded-3xl border border-outline-variant/80 bg-surface-container-lowest p-5 shadow-card transition hover:bg-surface-container-low"
+              >
+                <div className="flex items-center justify-between gap-2 mb-3.5">
+                  <span className={cn("flex h-11 w-11 items-center justify-center rounded-2xl", studio.iconCls)}>
+                    <Icon className="w-5 h-5" />
+                  </span>
+                  <Badge tone="neutral">{studio.meta}</Badge>
+                </div>
+                <h2 className="font-display text-base font-bold text-on-surface group-hover:text-primary transition">
+                  {studio.title}
+                </h2>
+                <p className="mt-1 text-xs text-on-surface-variant leading-relaxed">
+                  {studio.desc}
+                </p>
+              </Link>
+            );
+          })}
+        </div>
       </section>
 
       {/* Recent Materials */}
-      <section className="space-y-3.5">
-        <div className="flex items-center justify-between">
+      <section className="space-y-4">
+        <div className="flex items-end justify-between gap-2">
           <div>
-            <h2 className="font-display text-xl font-bold text-[#2A2522]">
+            <h2 className="font-display text-xl font-bold text-on-surface">
               Jump back in
             </h2>
-            <p className="text-xs font-medium text-[#6D625A]">
-              Saved locally across {folders.length} folders in your workspace
+            <p className="text-xs text-on-surface-variant">
+              Organized across {folders.length} folders on this device
             </p>
           </div>
           <Link
             href="/library"
-            className="inline-flex items-center gap-1 rounded-full bg-white border border-[#EFE6DA] px-3.5 py-1.5 text-xs font-extrabold text-[#2F7D6D] hover:bg-[#E7F4F0] transition"
+            className="inline-flex min-h-9 items-center gap-1 rounded-full bg-surface-container-low px-3.5 py-1.5 text-xs font-bold text-primary hover:bg-primary-container transition"
           >
-            <span>View library</span>
+            <span>Open library</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
@@ -248,7 +221,7 @@ export default function HomePage() {
         {!ready ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
             {[1, 2, 3].map((n) => (
-              <div key={n} className="h-32 animate-pulse rounded-3xl bg-[#F3EBE0]" />
+              <div key={n} className="h-36 animate-pulse rounded-3xl bg-surface-container-low" />
             ))}
           </div>
         ) : (
@@ -259,45 +232,31 @@ export default function HomePage() {
                 <Link
                   key={doc.id}
                   href={`${meta.href}/${doc.id}`}
-                  className="group flex flex-col justify-between rounded-3xl border border-[#EFE6DA] bg-white p-4 shadow-cozy transition hover:border-[#2F7D6D]/50 hover:-translate-y-0.5"
+                  className="group flex flex-col justify-between rounded-3xl border border-outline-variant/80 bg-surface-container-lowest p-5 shadow-card transition hover:bg-surface-container-low"
                 >
                   <div>
-                    <div className="flex items-center justify-between gap-2 mb-2.5">
-                      <span
-                        className={cn(
-                          "inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-extrabold",
-                          meta.badgeClass
-                        )}
-                      >
-                        {meta.label}
-                      </span>
+                    <div className="flex items-center justify-between gap-2 mb-3">
+                      <Badge tone={meta.badgeTone}>{meta.label}</Badge>
                       {doc.favorite && (
-                        <Star className="w-4 h-4 fill-[#F4B942] text-[#F4B942]" />
+                        <Star className="w-4 h-4 fill-secondary text-secondary" aria-label="Starred" />
                       )}
                     </div>
-                    <h3 className="font-display text-base font-bold leading-snug text-[#2A2522] group-hover:text-[#2F7D6D] line-clamp-2">
+                    <h3 className="font-display text-base font-bold leading-snug text-on-surface group-hover:text-primary line-clamp-2">
                       {doc.title}
                     </h3>
-                    <p className="mt-1 text-xs font-medium text-[#6D625A] line-clamp-2">
+                    <p className="mt-1.5 text-xs text-on-surface-variant line-clamp-2 leading-relaxed">
                       {doc.description}
                     </p>
                   </div>
 
-                  <div className="mt-3 pt-2.5 border-t border-[#F6EFE6] flex items-center justify-between text-[11px] font-bold text-[#8C7E73]">
+                  <div className="mt-4 pt-3 border-t border-outline-variant/60 flex items-center justify-between text-xs font-semibold text-on-surface-variant">
                     <span className="inline-flex items-center gap-1">
-                      <Clock className="w-3 h-3" />
+                      <Clock className="w-3.5 h-3.5" />
                       {formatRelativeDate(doc.updatedAt)}
                     </span>
-                    <span
-                      className={cn(
-                        "rounded-full px-2 py-0.5",
-                        doc.syncStatus === "pending"
-                          ? "bg-[#FFF6DF] text-[#8A5D0A]"
-                          : "bg-[#E7F4F0] text-[#246658]"
-                      )}
-                    >
+                    <Badge tone={doc.syncStatus === "pending" ? "secondary" : "primary"}>
                       {doc.syncStatus === "pending" ? "Queued" : "Saved"}
-                    </span>
+                    </Badge>
                   </div>
                 </Link>
               );
@@ -306,13 +265,13 @@ export default function HomePage() {
         )}
       </section>
 
-      {/* Quick Template Strip */}
+      {/* Template Strip */}
       <section className="space-y-3">
-        <div className="flex items-center justify-between">
-          <h2 className="font-display text-xl font-bold text-[#2A2522]">
+        <div className="flex items-baseline justify-between gap-2">
+          <h2 className="font-display text-xl font-bold text-on-surface">
             Start from a template
           </h2>
-          <span className="text-xs font-bold text-[#8C7E73]">
+          <span className="text-xs font-semibold text-on-surface-variant">
             DepEd & CHED ready
           </span>
         </div>
@@ -321,20 +280,18 @@ export default function HomePage() {
             <Link
               key={tpl.id}
               href={`/plans/new?template=${tpl.id}`}
-              className="min-w-[195px] shrink-0 rounded-2xl border border-[#EFE6DA] bg-white p-4 shadow-xs transition hover:border-[#2F7D6D] hover:shadow-cozy"
+              className="min-w-[200px] shrink-0 rounded-2xl border border-outline-variant/80 bg-surface-container-lowest p-4 shadow-card transition hover:bg-surface-container-low"
             >
-              <div className="flex items-center justify-between gap-2 mb-1.5">
-                <span className="rounded-xl bg-[#FFF6DF] px-2.5 py-1 text-xs font-extrabold text-[#7D5708]">
-                  {tpl.shortName}
-                </span>
-                <span className="text-[10px] font-extrabold uppercase text-[#9A8C81]">
-                  {tpl.category === "DepEd" ? "DepEd" : "CHED/Gen"}
+              <div className="flex items-center justify-between gap-2 mb-2">
+                <Badge tone="secondary">{tpl.shortName}</Badge>
+                <span className="text-[11px] font-semibold text-on-surface-variant">
+                  {tpl.category === "DepEd" ? "DepEd" : "CHED / Gen"}
                 </span>
               </div>
-              <div className="font-display text-sm font-bold text-[#2A2522] leading-snug">
+              <div className="font-display text-sm font-bold text-on-surface leading-snug">
                 {tpl.name}
               </div>
-              <p className="mt-1 text-[11px] font-medium text-[#6D625A] line-clamp-2">
+              <p className="mt-1 text-xs text-on-surface-variant line-clamp-2">
                 {tpl.bestFor}
               </p>
             </Link>
@@ -344,43 +301,40 @@ export default function HomePage() {
 
       {/* Bottom Highlights */}
       <section className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-        <div className="flex items-start gap-3 rounded-2xl bg-[#E7F4F0]/70 border border-[#C7E5DC] p-4">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-[#2F7D6D]">
+        <Card tone="low" className="p-4 flex items-start gap-3">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-primary-container text-on-primary-container">
             <WifiOff className="w-4 h-4" />
           </span>
           <div>
-            <div className="text-sm font-extrabold text-[#1F5E50]">Offline-first drafts</div>
-            <p className="text-xs font-medium text-[#356C5F] mt-0.5">
-              Edit safely on weak signal—changes queue and sync when online.
+            <div className="text-sm font-bold text-on-surface">Offline-first drafts</div>
+            <p className="text-xs text-on-surface-variant mt-0.5 leading-relaxed">
+              Edit safely on weak signal. Changes queue and sync when back online.
             </p>
           </div>
-        </div>
-        <div className="flex items-start gap-3 rounded-2xl bg-[#EFEFFD]/75 border border-[#D6D2FA] p-4">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-[#6355C7]">
+        </Card>
+        <Card tone="low" className="p-4 flex items-start gap-3">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-tertiary-container text-on-tertiary-container">
             <FileDown className="w-4 h-4" />
           </span>
           <div>
-            <div className="text-sm font-extrabold text-[#4539A5]">DOCX, PPTX & PDF</div>
-            <p className="text-xs font-medium text-[#5A50A8] mt-0.5">
-              Download formatted files right from your phone or laptop browser.
+            <div className="text-sm font-bold text-on-surface">DOCX, PPTX & PDF</div>
+            <p className="text-xs text-on-surface-variant mt-0.5 leading-relaxed">
+              Download formatted files directly from your phone or laptop browser.
             </p>
           </div>
-        </div>
-        <Link
-          href="/evaluate"
-          className="flex items-start gap-3 rounded-2xl bg-[#FFF6DF] border border-[#F5DF9E] p-4 transition hover:brightness-98"
-        >
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-[#C96A2E]">
-            <Smartphone className="w-4 h-4" />
-          </span>
-          <div>
-            <div className="text-sm font-extrabold text-[#7D5708] inline-flex items-center gap-1">
-              Mobile-first + Survey <ClipboardCheck className="w-3.5 h-3.5" />
+        </Card>
+        <Link href="/evaluate" className="block">
+          <Card tone="low" className="p-4 h-full flex items-start gap-3 hover:bg-surface-container transition">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-secondary-container text-on-secondary-container">
+              <Smartphone className="w-4 h-4" />
+            </span>
+            <div>
+              <div className="text-sm font-bold text-on-surface">Mobile-first & survey</div>
+              <p className="text-xs text-on-surface-variant mt-0.5 leading-relaxed">
+                Installable on phones today. Share feedback to help improve Turio.
+              </p>
             </div>
-            <p className="text-xs font-medium text-[#8C6818] mt-0.5">
-              Built for phones today & native apps next. Share feedback!
-            </p>
-          </div>
+          </Card>
         </Link>
       </section>
     </div>

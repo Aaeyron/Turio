@@ -7,6 +7,7 @@ import { useWorkspace } from "@/context/WorkspaceContext";
 import { LESSON_TEMPLATES, getTemplateSpec } from "@/lib/templates";
 import type { LessonPlanDoc } from "@/lib/types";
 import { cn, formatRelativeDate } from "@/lib/utils";
+import { Badge, Card, PageHeader } from "@/components/ui";
 
 export default function PlansPage() {
   const { documents } = useWorkspace();
@@ -16,31 +17,26 @@ export default function PlansPage() {
   const visibleTemplates = LESSON_TEMPLATES.filter((t) => cat === "All" || t.category === cat);
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#2A2522]">
-            Lesson Plan Studio
-          </h1>
-          <p className="text-sm font-medium text-[#6D625A]">
-            Build DepEd & CHED-aligned plans in minutes — editable offline anytime.
-          </p>
-        </div>
-        <Link
-          href="/plans/new"
-          className="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#2F7D6D] px-5 py-3 text-sm font-bold text-white shadow-pill transition hover:bg-[#236154]"
-        >
-          <Plus className="w-4 h-4 stroke-[2.6]" />
-          <span>Generate Lesson Plan</span>
-        </Link>
-      </div>
+    <div className="space-y-7">
+      <PageHeader
+        title="Lesson plans"
+        subtitle="DepEd and CHED-aligned structures ready to customize, export, and edit offline."
+        action={
+          <Link
+            href="/plans/new"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-on-primary shadow-pill hover:bg-primary-hover transition"
+          >
+            <Plus className="w-4 h-4" />
+            <span>New lesson plan</span>
+          </Link>
+        }
+      />
 
-      {/* Template Picker */}
       <section className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="inline-flex items-center gap-1.5 text-sm font-extrabold text-[#2A2522]">
-            <Sparkles className="w-4 h-4 text-[#F4B942]" />
-            <span>Structured Templates</span>
+          <div className="inline-flex items-center gap-1.5 text-sm font-bold text-on-surface">
+            <Sparkles className="w-4 h-4 text-secondary" />
+            <span>Templates</span>
           </div>
           <div className="flex gap-1.5">
             {(["All", "DepEd", "CHED / General"] as const).map((c) => (
@@ -49,10 +45,10 @@ export default function PlansPage() {
                 key={c}
                 onClick={() => setCat(c)}
                 className={cn(
-                  "rounded-full px-3 py-1 text-xs font-extrabold border transition cursor-pointer",
+                  "min-h-9 rounded-full px-3.5 py-1.5 text-xs font-bold border transition cursor-pointer",
                   cat === c
-                    ? "bg-[#2F7D6D] text-white border-[#2F7D6D]"
-                    : "bg-white text-[#5C524A] border-[#EFE6DA]"
+                    ? "bg-primary text-on-primary border-primary"
+                    : "bg-surface-container-lowest text-on-surface-variant border-outline-variant"
                 )}
               >
                 {c}
@@ -66,23 +62,19 @@ export default function PlansPage() {
             <Link
               key={tpl.id}
               href={`/plans/new?template=${tpl.id}`}
-              className="group rounded-3xl border-2 border-[#EFE6DA] bg-white p-4 shadow-cozy transition hover:border-[#2F7D6D] hover:-translate-y-0.5"
+              className="group rounded-3xl border border-outline-variant/80 bg-surface-container-lowest p-5 shadow-card transition hover:bg-surface-container-low"
             >
-              <div className="flex items-center justify-between mb-2">
-                <span className="rounded-xl bg-[#E7F4F0] px-2.5 py-1 text-xs font-extrabold text-[#246658]">
-                  {tpl.shortName}
-                </span>
-                <span className="rounded-full bg-[#FFF6DF] px-2.5 py-0.5 text-[10px] font-extrabold text-[#7D5708]">
-                  {tpl.category}
-                </span>
+              <div className="flex items-center justify-between mb-3">
+                <Badge tone="primary">{tpl.shortName}</Badge>
+                <Badge tone="secondary">{tpl.category}</Badge>
               </div>
-              <h3 className="font-display text-base font-bold text-[#2A2522] group-hover:text-[#2F7D6D]">
+              <h3 className="font-display text-base font-bold text-on-surface group-hover:text-primary transition">
                 {tpl.name}
               </h3>
-              <p className="mt-1 text-xs font-medium text-[#6D625A] leading-snug">
+              <p className="mt-1 text-xs text-on-surface-variant leading-relaxed">
                 {tpl.description}
               </p>
-              <div className="mt-2.5 text-[11px] font-bold text-[#2F7D6D]">
+              <div className="mt-3 text-xs font-bold text-primary">
                 Best for: {tpl.bestFor} →
               </div>
             </Link>
@@ -90,50 +82,43 @@ export default function PlansPage() {
         </div>
       </section>
 
-      {/* Saved Lesson Plans */}
       <section className="space-y-3">
-        <h2 className="font-display text-xl font-bold text-[#2A2522]">
-          My Saved Lesson Plans ({plans.length})
+        <h2 className="font-display text-xl font-bold text-on-surface">
+          Saved lesson plans ({plans.length})
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           {plans.map((plan) => {
             const tpl = getTemplateSpec(plan.content.templateId);
             return (
-              <Link
-                key={plan.id}
-                href={`/plans/${plan.id}`}
-                className="group rounded-3xl border border-[#EFE6DA] bg-white p-5 shadow-cozy transition hover:border-[#2F7D6D]"
-              >
-                <div className="flex items-center justify-between gap-2 mb-2">
-                  <div className="flex items-center gap-2">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#E7F4F0] text-[#2F7D6D]">
-                      <BookOpenCheck className="w-4 h-4" />
+              <Link key={plan.id} href={`/plans/${plan.id}`} className="group block">
+                <Card className="p-5 h-full transition hover:bg-surface-container-low">
+                  <div className="flex items-center justify-between gap-2 mb-3">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary-container text-on-primary-container">
+                        <BookOpenCheck className="w-4 h-4" />
+                      </span>
+                      <Badge tone="secondary">{tpl.shortName}</Badge>
+                      <Badge tone="neutral">{plan.content.gradeLevel}</Badge>
+                    </div>
+                    {plan.favorite && (
+                      <Star className="w-4 h-4 fill-secondary text-secondary" />
+                    )}
+                  </div>
+                  <h3 className="font-display text-lg font-bold text-on-surface group-hover:text-primary transition">
+                    {plan.title}
+                  </h3>
+                  <p className="mt-1 text-xs text-on-surface-variant line-clamp-2 leading-relaxed">
+                    {plan.content.learningCompetency}
+                  </p>
+                  <div className="mt-4 pt-3 border-t border-outline-variant/60 flex items-center justify-between text-xs font-semibold text-on-surface-variant">
+                    <span>
+                      {plan.content.subject} • {plan.content.durationMinutes} min • {plan.content.language}
                     </span>
-                    <span className="rounded-full bg-[#FFF6DF] px-2.5 py-0.5 text-[11px] font-extrabold text-[#7D5708]">
-                      {tpl.shortName}
-                    </span>
-                    <span className="rounded-full bg-[#F7F0E6] px-2.5 py-0.5 text-[11px] font-bold text-[#5C524A]">
-                      {plan.content.gradeLevel}
+                    <span className="inline-flex items-center gap-1">
+                      <Clock className="w-3.5 h-3.5" /> {formatRelativeDate(plan.updatedAt)}
                     </span>
                   </div>
-                  {plan.favorite && (
-                    <Star className="w-4 h-4 fill-[#F4B942] text-[#F4B942]" />
-                  )}
-                </div>
-                <h3 className="font-display text-lg font-bold text-[#2A2522] group-hover:text-[#2F7D6D]">
-                  {plan.title}
-                </h3>
-                <p className="mt-1 text-xs font-medium text-[#6D625A] line-clamp-2">
-                  {plan.content.learningCompetency}
-                </p>
-                <div className="mt-3 pt-2.5 border-t border-[#F6EFE6] flex items-center justify-between text-[11px] font-bold text-[#8C7E73]">
-                  <span>
-                    {plan.content.subject} • {plan.content.durationMinutes} min • {plan.content.language}
-                  </span>
-                  <span className="inline-flex items-center gap-1">
-                    <Clock className="w-3 h-3" /> {formatRelativeDate(plan.updatedAt)}
-                  </span>
-                </div>
+                </Card>
               </Link>
             );
           })}

@@ -18,6 +18,7 @@ import {
   Info,
 } from "lucide-react";
 import { TurioMascot } from "@/components/TurioMascot";
+import { Badge, Button, Card, FieldLabel, fieldBaseClass } from "@/components/ui";
 import { useWorkspace } from "@/context/WorkspaceContext";
 import { useToast } from "@/components/ToastProvider";
 import type { LessonPlanDoc } from "@/lib/types";
@@ -29,8 +30,7 @@ interface SceneItem {
   durationSec: number;
   caption: string;
   narration: string;
-  bg: string;
-  accent: string;
+  toneClass: string;
   emoji: string;
 }
 
@@ -49,50 +49,46 @@ const SAMPLE_VIDEOS: VideoCardSpec[] = [
   {
     id: "vid_overall",
     kind: "overall",
-    title: "Overall Topic Demo Video — Photosynthesis",
-    subtitle: "Full 2-minute walkthrough summarizing the lesson hook, leaf recipe & exit ticket",
+    title: "Overall topic demo video — Photosynthesis",
+    subtitle: "Full 2-minute walkthrough covering the hook, leaf recipe, and exit ticket.",
     audience: "High School",
     totalSec: 120,
     selected: true,
     scenes: [
       {
         id: "sc_o1",
-        label: "Hook & Greeting",
+        label: "Hook & greeting",
         durationSec: 25,
-        caption: "Wait… does a mango tree line up at the canteen for lunch? 🌱",
+        caption: "Wait… does a mango tree line up at the canteen for lunch?",
         narration: "\"Good day, Grade 7! Ever wondered how trees eat and grow tall without visiting a canteen? Let's peek inside a green leaf!\"",
-        bg: "#E7F4F0",
-        accent: "#2F7D6D",
+        toneClass: "bg-primary-container text-on-primary-container",
         emoji: "🌳",
       },
       {
         id: "sc_o2",
-        label: "Inputs Going IN",
+        label: "Inputs going in",
         durationSec: 35,
-        caption: "Sunlight + Water + Carbon Dioxide enter the Leaf Kitchen!",
+        caption: "Sunlight + water + carbon dioxide enter the leaf kitchen.",
         narration: "\"Three simple ingredients power the leaf kitchen: bright sunlight, water from the roots, and carbon dioxide from the air.\"",
-        bg: "#FFF6DF",
-        accent: "#C9880C",
+        toneClass: "bg-secondary-container text-on-secondary-container",
         emoji: "☀️",
       },
       {
         id: "sc_o3",
-        label: "Outputs Coming OUT",
+        label: "Outputs coming out",
         durationSec: 35,
-        caption: "Glucose (plant food!) + Fresh Oxygen we breathe!",
+        caption: "Glucose (plant food) + fresh oxygen we breathe.",
         narration: "\"Inside chlorophyll, plants turn those ingredients into sweet glucose energy and release oxygen—our fresh air!\"",
-        bg: "#EFEFFD",
-        accent: "#6355C7",
+        toneClass: "bg-tertiary-container text-on-tertiary-container",
         emoji: "💨",
       },
       {
         id: "sc_o4",
-        label: "Wrap-Up Chant",
+        label: "Wrap-up chant",
         durationSec: 25,
-        caption: "Sun, Water, Air go IN — Sugar & Oxygen WIN! ✨",
+        caption: "Sun, water, air go in — sugar and oxygen win!",
         narration: "\"Repeat with me! Sun, water, air go in—sugar and oxygen win! Awesome job, future scientists!\"",
-        bg: "#FFECE8",
-        accent: "#D15B47",
+        toneClass: "bg-coral-container text-on-coral-container",
         emoji: "🎉",
       },
     ],
@@ -100,8 +96,8 @@ const SAMPLE_VIDEOS: VideoCardSpec[] = [
   {
     id: "vid_ex_1",
     kind: "example",
-    title: "Example 1: The Mango Tree's Secret Kitchen",
-    subtitle: "Playful animated story explaining chlorophyll like a cozy chef inside a leaf",
+    title: "Example 1: The mango tree's secret kitchen",
+    subtitle: "Playful story explaining chlorophyll like a friendly chef inside a leaf.",
     audience: "Elementary",
     totalSec: 40,
     selected: true,
@@ -110,20 +106,18 @@ const SAMPLE_VIDEOS: VideoCardSpec[] = [
         id: "sc_e1a",
         label: "Meet Chef Leaf",
         durationSec: 20,
-        caption: "Hi! I'm Chef Leaf — I cook using SUNLIGHT! 🍃",
+        caption: "Hi! I'm Chef Leaf — I cook using sunlight!",
         narration: "\"Meet Chef Chlorophyll! No gas stove needed—just friendly sunshine pouring through the green kitchen window.\"",
-        bg: "#E7F4F0",
-        accent: "#2F7D6D",
+        toneClass: "bg-primary-container text-on-primary-container",
         emoji: "👨‍🍳",
       },
       {
         id: "sc_e1b",
-        label: "Yummy Glucose",
+        label: "Yummy glucose",
         durationSec: 20,
-        caption: "Out pops sweet plant energy + oxygen bubbles!",
+        caption: "Out pops sweet plant energy + oxygen bubbles.",
         narration: "\"Poof! Chef Leaf whips up sweet glucose so the mango tree grows strong and shares crisp oxygen with us.\"",
-        bg: "#FFF6DF",
-        accent: "#C9880C",
+        toneClass: "bg-secondary-container text-on-secondary-container",
         emoji: "🥭",
       },
     ],
@@ -131,30 +125,28 @@ const SAMPLE_VIDEOS: VideoCardSpec[] = [
   {
     id: "vid_ex_2",
     kind: "example",
-    title: "Example 2: Why Indoor Plants Lean to Windows",
-    subtitle: "Relatable classroom curiosity clip showing phototropism & sunlight chasing",
+    title: "Example 2: Why indoor plants lean to windows",
+    subtitle: "Relatable curiosity clip showing phototropism and sunlight chasing.",
     audience: "High School",
     totalSec: 35,
     selected: true,
     scenes: [
       {
         id: "sc_e2a",
-        label: "Real-Life Clue",
+        label: "Real-life clue",
         durationSec: 18,
-        caption: "Notice your plant tilting toward the window? Here's why!",
+        caption: "Notice your plant tilting toward the window? Here's why.",
         narration: "\"Your house plant isn't shy—it's leaning closer to capture every bit of sunlight it needs for photosynthesis.\"",
-        bg: "#EFEFFD",
-        accent: "#6355C7",
+        toneClass: "bg-tertiary-container text-on-tertiary-container",
         emoji: "🪴",
       },
       {
         id: "sc_e2b",
-        label: "Quick Challenge",
+        label: "Quick challenge",
         durationSec: 17,
-        caption: "Try rotating a potted plant 180° this week & observe!",
+        caption: "Rotate a potted plant 180° this week and observe.",
         narration: "\"Turn the pot around today and watch what happens in three days. Science is happening right on your windowsill!\"",
-        bg: "#E7F4F0",
-        accent: "#2F7D6D",
+        toneClass: "bg-primary-container text-on-primary-container",
         emoji: "🔎",
       },
     ],
@@ -162,30 +154,28 @@ const SAMPLE_VIDEOS: VideoCardSpec[] = [
   {
     id: "vid_ex_3",
     kind: "example",
-    title: "Example 3: Rice & Banana Farms in Our Barangay",
-    subtitle: "Community-contextualized example connecting plants to local food & clean air",
+    title: "Example 3: Rice & banana farms in our barangay",
+    subtitle: "Local example connecting plants to everyday food and clean air.",
     audience: "Elementary",
     totalSec: 45,
     selected: false,
     scenes: [
       {
         id: "sc_e3a",
-        label: "Local Harvest",
+        label: "Local harvest",
         durationSec: 22,
-        caption: "From golden sunshine to warm rice on our table! 🌾",
+        caption: "From golden sunshine to warm rice on our table.",
         narration: "\"Every spoonful of rice starts with sunshine, rain, and tiny green leaves working quietly in our local farms.\"",
-        bg: "#FFF6DF",
-        accent: "#C96A2E",
+        toneClass: "bg-secondary-container text-on-secondary-container",
         emoji: "🌾",
       },
       {
         id: "sc_e3b",
-        label: "Thank a Tree",
+        label: "Thank a tree",
         durationSec: 23,
-        caption: "One tree gives shade, food & clean air every day!",
-        narration: "\"Next time you walk home under a banana or mango tree, give it a tiny mental thank-you!\"",
-        bg: "#FFECE8",
-        accent: "#D15B47",
+        caption: "One tree gives shade, food, and clean air every day.",
+        narration: "\"Next time you walk home under a banana or mango tree, give it a tiny thank-you!\"",
+        toneClass: "bg-coral-container text-on-coral-container",
         emoji: "💚",
       },
     ],
@@ -199,11 +189,10 @@ export default function VideosPage() {
 
   const [videos, setVideos] = useState<VideoCardSpec[]>(SAMPLE_VIDEOS);
   const [selectedPlanId, setSelectedPlanId] = useState(plans[0]?.id ?? "");
-  const [visualStyle, setVisualStyle] = useState<"Storybook" | "Comic" | "Cozy Board">("Storybook");
-  const [voiceTone, setVoiceTone] = useState<"Warm Teacher" | "Cheerful Kuya/Ate" | "Energetic">("Warm Teacher");
+  const [visualStyle, setVisualStyle] = useState<"Storybook" | "Comic" | "Cozy board">("Storybook");
+  const [voiceTone, setVoiceTone] = useState<"Warm teacher" | "Cheerful kuya/ate" | "Energetic">("Warm teacher");
   const [aspect, setAspect] = useState<"9:16" | "16:9">("9:16");
 
-  // Interactive Scene Player modal
   const [activeVideo, setActiveVideo] = useState<VideoCardSpec | null>(null);
   const [sceneIdx, setSceneIdx] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -223,9 +212,7 @@ export default function VideosPage() {
   }, [playing, activeVideo, sceneIdx]);
 
   const toggleSelect = (id: string) => {
-    setVideos((prev) =>
-      prev.map((v) => (v.id === id ? { ...v, selected: !v.selected } : v))
-    );
+    setVideos((prev) => prev.map((v) => (v.id === id ? { ...v, selected: !v.selected } : v)));
   };
 
   const selectedCount = videos.filter((v) => v.selected).length;
@@ -238,83 +225,75 @@ export default function VideosPage() {
 
   return (
     <div className="space-y-6">
-      {/* Hero */}
-      <section className="rounded-[2rem] border-2 border-[#F5CBE0] bg-[#FDF0F6] p-5 sm:p-7 shadow-cozy">
+      <section className="rounded-[28px] border border-outline-variant/80 bg-berry-container/55 p-5 sm:p-7 shadow-card">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-4">
-            <TurioMascot mood="cheering" size={76} animate />
+            <TurioMascot mood="cheering" size={72} animate />
             <div className="space-y-1">
-              <div className="inline-flex items-center gap-1.5 rounded-full bg-white border border-[#F5CBE0] px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-[#A63D6D]">
+              <Badge tone="berry">
                 <Clapperboard className="w-3.5 h-3.5" />
-                <span>UI Preview • No Editing Skills Needed</span>
-              </div>
-              <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#2A2522]">
-                AI Demo & Short Example Video Studio
+                <span>UI preview • no editing skills needed</span>
+              </Badge>
+              <h1 className="font-display text-2xl sm:text-3xl font-bold text-on-surface">
+                Demo & short example video studio
               </h1>
-              <p className="text-xs sm:text-sm font-medium text-[#6B3B52] max-w-2xl">
-                Pick an overall topic demo video plus optional short, engaging clips for{" "}
-                <strong>each example in your lesson plan</strong> — specially crafted for
-                Elementary and High School learners.
+              <p className="text-sm text-on-surface-variant max-w-[60ch]">
+                Choose an overall topic demo video plus optional short clips for each example
+                in your lesson plan, tuned for elementary and high school learners.
               </p>
             </div>
           </div>
           <Link
             href="/studio"
-            className="shrink-0 inline-flex items-center justify-center gap-2 rounded-2xl bg-[#C74A83] px-5 py-3 text-xs sm:text-sm font-bold text-white shadow-pill hover:bg-[#AE3C70]"
+            className="shrink-0 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-surface-container-lowest border border-outline-variant px-5 py-2.5 text-sm font-bold text-on-surface hover:bg-surface-container-low transition"
           >
-            <Sparkles className="w-4 h-4 text-[#F4B942]" />
+            <Sparkles className="w-4 h-4 text-primary" />
             <span>Back to Ask Turio</span>
           </Link>
         </div>
       </section>
 
-      {/* Honest Preview Banner */}
-      <div className="flex items-start gap-3 rounded-2xl border border-[#F5DF9E] bg-[#FFF6DF] px-4 py-3 text-xs font-semibold text-[#7D5708]">
+      <Card tone="secondary" className="p-4 flex items-start gap-3 text-xs font-semibold">
         <Info className="w-4 h-4 shrink-0 mt-0.5" />
         <span>
-          <strong>Frontend UI/UX Preview:</strong> This studio lets you preview and test the full
-          storyboard, selection toggles, style controls, and animated scene playback flow before we connect an AI video-rendering API (TTS + animated scenes → MP4).
+          <strong>Frontend UI/UX preview:</strong> Preview the storyboard selection, visual styles,
+          and animated scene player now. Automated MP4 video rendering connects in Phase 2.
         </span>
-      </div>
+      </Card>
 
-      {/* Style Controls Bar */}
-      <section className="rounded-3xl border border-[#EFE6DA] bg-white p-5 shadow-cozy grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="space-y-1.5">
-          <label className="text-[10px] font-extrabold uppercase tracking-wider text-[#8C7E73]">
-            Source Lesson Plan
-          </label>
+      <Card className="p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div>
+          <FieldLabel htmlFor="video-plan">Source lesson plan</FieldLabel>
           <select
+            id="video-plan"
             value={selectedPlanId}
             onChange={(e) => setSelectedPlanId(e.target.value)}
-            className="w-full rounded-xl border border-[#EFE6DA] bg-[#FFFBF5] px-3 py-2 text-xs font-bold"
+            className={fieldBaseClass}
           >
             {plans.length === 0 ? (
-              <option>Sample Photosynthesis Plan</option>
+              <option>Sample Photosynthesis plan</option>
             ) : (
               plans.map((p) => (
-                <option key={p.id} value={p.id}>
-                  📘 {p.title}
-                </option>
+                <option key={p.id} value={p.id}>{p.title}</option>
               ))
             )}
           </select>
         </div>
 
-        <div className="space-y-1.5">
-          <label className="text-[10px] font-extrabold uppercase tracking-wider text-[#8C7E73]">
-            Visual Style
-          </label>
+        <div>
+          <FieldLabel>Visual style</FieldLabel>
           <div className="grid grid-cols-3 gap-1.5">
-            {(["Storybook", "Comic", "Cozy Board"] as const).map((st) => (
+            {(["Storybook", "Comic", "Cozy board"] as const).map((st) => (
               <button
                 type="button"
                 key={st}
+                aria-pressed={visualStyle === st}
                 onClick={() => setVisualStyle(st)}
                 className={cn(
-                  "rounded-xl border py-2 text-[10px] font-extrabold cursor-pointer",
+                  "min-h-11 rounded-2xl border px-1 text-[11px] font-bold transition cursor-pointer",
                   visualStyle === st
-                    ? "bg-[#FDF0F6] border-[#DF6C9F] text-[#9A2F61]"
-                    : "bg-[#FFFBF5] border-[#EFE6DA] text-[#5C524A]"
+                    ? "bg-berry-container border-berry/40 text-on-berry-container"
+                    : "bg-surface-container-low border-outline-variant text-on-surface-variant"
                 )}
               >
                 {st}
@@ -323,178 +302,154 @@ export default function VideosPage() {
           </div>
         </div>
 
-        <div className="space-y-1.5">
-          <label className="text-[10px] font-extrabold uppercase tracking-wider text-[#8C7E73]">
-            Narrator Voice
-          </label>
+        <div>
+          <FieldLabel htmlFor="video-voice">Narrator voice</FieldLabel>
           <select
+            id="video-voice"
             value={voiceTone}
             onChange={(e) => setVoiceTone(e.target.value as typeof voiceTone)}
-            className="w-full rounded-xl border border-[#EFE6DA] bg-[#FFFBF5] px-3 py-2 text-xs font-bold"
+            className={fieldBaseClass}
           >
-            <option>Warm Teacher</option>
-            <option>Cheerful Kuya/Ate</option>
+            <option>Warm teacher</option>
+            <option>Cheerful kuya/ate</option>
             <option>Energetic</option>
           </select>
         </div>
 
-        <div className="space-y-1.5">
-          <label className="text-[10px] font-extrabold uppercase tracking-wider text-[#8C7E73]">
-            Screen Format
-          </label>
+        <div>
+          <FieldLabel>Screen format</FieldLabel>
           <div className="grid grid-cols-2 gap-1.5">
             <button
               type="button"
+              aria-pressed={aspect === "9:16"}
               onClick={() => setAspect("9:16")}
               className={cn(
-                "inline-flex items-center justify-center gap-1 rounded-xl border py-2 text-[11px] font-extrabold cursor-pointer",
+                "inline-flex min-h-11 items-center justify-center gap-1 rounded-2xl border text-xs font-bold transition cursor-pointer",
                 aspect === "9:16"
-                  ? "bg-[#E7F4F0] border-[#2F7D6D] text-[#1F5E50]"
-                  : "bg-[#FFFBF5] border-[#EFE6DA] text-[#5C524A]"
+                  ? "bg-primary-container border-primary/40 text-on-primary-container"
+                  : "bg-surface-container-low border-outline-variant text-on-surface-variant"
               )}
             >
-              <Smartphone className="w-3.5 h-3.5" /> 9:16 Phone
+              <Smartphone className="w-3.5 h-3.5" /> 9:16
             </button>
             <button
               type="button"
+              aria-pressed={aspect === "16:9"}
               onClick={() => setAspect("16:9")}
               className={cn(
-                "inline-flex items-center justify-center gap-1 rounded-xl border py-2 text-[11px] font-extrabold cursor-pointer",
+                "inline-flex min-h-11 items-center justify-center gap-1 rounded-2xl border text-xs font-bold transition cursor-pointer",
                 aspect === "16:9"
-                  ? "bg-[#EFEFFD] border-[#7C6EE6] text-[#4539A5]"
-                  : "bg-[#FFFBF5] border-[#EFE6DA] text-[#5C524A]"
+                  ? "bg-tertiary-container border-tertiary/40 text-on-tertiary-container"
+                  : "bg-surface-container-low border-outline-variant text-on-surface-variant"
               )}
             >
-              <Monitor className="w-3.5 h-3.5" /> 16:9 Screen
+              <Monitor className="w-3.5 h-3.5" /> 16:9
             </button>
           </div>
         </div>
-      </section>
+      </Card>
 
-      {/* Overall Video + Per-Example Video Cards */}
       <div className="space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h2 className="font-display text-xl font-bold text-[#2A2522]">
-              Pick Videos to Include ({selectedCount}/{videos.length} selected)
+            <h2 className="font-display text-xl font-bold text-on-surface">
+              Pick videos to include ({selectedCount} of {videos.length})
             </h2>
-            <p className="text-xs font-medium text-[#6D625A]">
-              Students can choose just the overall demo video, or add short engaging clips per lesson example.
+            <p className="text-xs text-on-surface-variant">
+              Students can keep just the overall demo video or add short clips per example.
             </p>
           </div>
-          <button
+          <Button
             type="button"
             onClick={() =>
               notify(
-                `Queued ${selectedCount} storyboard(s) in ${visualStyle} • ${aspect} (${voiceTone}) — AI MP4 rendering coming in Phase 2!`,
+                `Queued ${selectedCount} storyboard(s) (${visualStyle}, ${aspect}, ${voiceTone}). MP4 rendering arrives in Phase 2.`,
                 "sparkle"
               )
             }
-            className="inline-flex items-center gap-2 rounded-2xl bg-[#2F7D6D] px-5 py-2.5 text-xs sm:text-sm font-bold text-white shadow-pill hover:bg-[#236154] cursor-pointer"
           >
             <Film className="w-4 h-4" />
-            <span>Queue Selected ({selectedCount})</span>
-          </button>
+            <span>Queue selected ({selectedCount})</span>
+          </Button>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {videos.map((v) => {
             const firstScene = v.scenes[0];
             return (
-              <div
+              <Card
                 key={v.id}
                 className={cn(
-                  "rounded-3xl border-2 bg-white p-4 shadow-cozy transition flex flex-col justify-between gap-3.5",
-                  v.selected ? "border-[#DF6C9F]" : "border-[#EFE6DA] opacity-85"
+                  "p-4 flex flex-col justify-between gap-3.5 transition",
+                  v.selected ? "border-berry/45" : "opacity-85"
                 )}
               >
-                {/* Fake cute thumbnail preview */}
                 <button
                   type="button"
                   onClick={() => openPreview(v)}
-                  className="group relative w-full overflow-hidden rounded-2xl aspect-[16/9] flex flex-col items-center justify-center p-5 text-center cursor-pointer"
-                  style={{ backgroundColor: firstScene.bg }}
+                  className={cn(
+                    "group relative w-full overflow-hidden rounded-2xl aspect-[16/9] flex flex-col items-center justify-center p-5 text-center cursor-pointer",
+                    firstScene.toneClass
+                  )}
                 >
-                  <span className="text-4xl sm:text-5xl mb-2 transition group-hover:scale-110">
+                  <span className="text-5xl mb-2 transition group-hover:scale-110">
                     {firstScene.emoji}
                   </span>
-                  <div
-                    className="font-display text-sm sm:text-base font-bold leading-snug max-w-sm"
-                    style={{ color: firstScene.accent }}
-                  >
+                  <div className="font-display text-base font-bold leading-snug max-w-sm">
                     {firstScene.caption}
                   </div>
                   <div className="absolute top-3 left-3 flex items-center gap-1.5">
-                    <span
-                      className={cn(
-                        "rounded-full px-2.5 py-0.5 text-[10px] font-extrabold",
-                        v.kind === "overall"
-                          ? "bg-[#C74A83] text-white"
-                          : "bg-white text-[#7D5708]"
-                      )}
-                    >
-                      {v.kind === "overall" ? "Overall Demo Video" : "Short Example Clip"}
+                    <span className="rounded-full bg-surface-container-lowest/90 text-on-surface px-2.5 py-0.5 text-[11px] font-bold">
+                      {v.kind === "overall" ? "Overall demo" : "Short clip"}
                     </span>
-                    <span className="rounded-full bg-white/90 px-2 py-0.5 text-[10px] font-extrabold text-[#2A2522]">
+                    <span className="rounded-full bg-surface-container-lowest/90 text-on-surface px-2 py-0.5 text-[11px] font-bold">
                       {v.totalSec}s
                     </span>
                   </div>
-                  <div className="absolute bottom-3 right-3 flex h-10 w-10 items-center justify-center rounded-full bg-[#2A2522]/85 text-white shadow-md transition group-hover:scale-110">
+                  <div className="absolute bottom-3 right-3 flex h-10 w-10 items-center justify-center rounded-full bg-on-surface text-surface shadow-pill transition group-hover:scale-110">
                     <Play className="w-4 h-4 fill-current ml-0.5" />
                   </div>
                 </button>
 
-                <div className="space-y-2">
+                <div className="space-y-2.5">
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <h3 className="font-display text-base font-bold text-[#2A2522] leading-snug">
+                      <h3 className="font-display text-base font-bold text-on-surface leading-snug">
                         {v.title}
                       </h3>
-                      <p className="text-xs font-medium text-[#6D625A] mt-0.5">
+                      <p className="text-xs text-on-surface-variant mt-0.5 leading-relaxed">
                         {v.subtitle}
                       </p>
                     </div>
                     <button
                       type="button"
                       onClick={() => toggleSelect(v.id)}
-                      className="shrink-0 p-1 text-[#A63D6D] cursor-pointer"
-                      aria-label="Toggle video selection"
+                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full hover:bg-surface-container-low cursor-pointer"
+                      aria-label={v.selected ? "Deselect video" : "Select video"}
+                      aria-pressed={v.selected}
                     >
                       {v.selected ? (
-                        <CheckSquare className="w-5 h-5" />
+                        <CheckSquare className="w-5 h-5 text-berry" />
                       ) : (
-                        <Square className="w-5 h-5 text-[#B5A99E]" />
+                        <Square className="w-5 h-5 text-on-surface-variant" />
                       )}
                     </button>
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-1.5">
-                      <span
-                        className={cn(
-                          "rounded-full px-2.5 py-0.5 text-[10px] font-extrabold",
-                          v.audience === "Elementary"
-                            ? "bg-[#FFF6DF] text-[#7D5708]"
-                            : "bg-[#EFEFFD] text-[#4539A5]"
-                        )}
-                      >
-                        {v.audience} Vibe
-                      </span>
-                      <span className="rounded-full bg-[#F7F0E6] px-2.5 py-0.5 text-[10px] font-bold text-[#5C524A]">
-                        {v.scenes.length} scenes
-                      </span>
+                      <Badge tone={v.audience === "Elementary" ? "secondary" : "tertiary"}>
+                        {v.audience}
+                      </Badge>
+                      <Badge tone="neutral">{v.scenes.length} scenes</Badge>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => openPreview(v)}
-                      className="inline-flex items-center gap-1 rounded-full bg-[#FDF0F6] px-3 py-1 text-[11px] font-extrabold text-[#9A2F61] hover:brightness-96 cursor-pointer"
-                    >
-                      <Play className="w-3 h-3 fill-current" />
-                      <span>Preview Storyboard</span>
-                    </button>
+                    <Button variant="tonal" size="sm" onClick={() => openPreview(v)}>
+                      <Play className="w-3.5 h-3.5 fill-current" />
+                      <span>Preview</span>
+                    </Button>
                   </div>
                 </div>
-              </div>
+              </Card>
             );
           })}
         </div>
@@ -502,14 +457,19 @@ export default function VideosPage() {
 
       {/* Animated Scene Player Modal */}
       {activeVideo && activeVideo.scenes[sceneIdx] && (
-        <div className="fixed inset-0 z-50 bg-[#1B1816]/90 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="animate-turio-pop w-full max-w-2xl rounded-3xl bg-[#FFFBF5] p-5 sm:p-6 shadow-cozy-lg space-y-4">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={activeVideo.title}
+          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4"
+        >
+          <div className="animate-turio-pop w-full max-w-2xl rounded-[28px] border border-outline-variant bg-surface p-5 sm:p-6 shadow-float space-y-4">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#A63D6D]">
-                  Storyboard Preview • {visualStyle} • {voiceTone}
-                </div>
-                <h3 className="font-display text-lg font-bold text-[#2A2522]">
+                <p className="text-xs font-bold text-berry">
+                  Storyboard preview • {visualStyle} • {voiceTone}
+                </p>
+                <h3 className="font-display text-lg font-bold text-on-surface">
                   {activeVideo.title}
                 </h3>
               </div>
@@ -519,43 +479,40 @@ export default function VideosPage() {
                   setPlaying(false);
                   setActiveVideo(null);
                 }}
-                className="rounded-full p-2 text-[#6D625A] hover:bg-[#EFE6DA] cursor-pointer"
+                className="flex h-10 w-10 items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container cursor-pointer"
+                aria-label="Close preview"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            {/* Scene Frame */}
             <div
-              className="relative rounded-3xl aspect-[16/9] p-6 sm:p-8 flex flex-col items-center justify-center text-center transition-colors duration-500"
-              style={{ backgroundColor: activeVideo.scenes[sceneIdx].bg }}
+              className={cn(
+                "relative rounded-3xl aspect-[16/9] p-6 sm:p-8 flex flex-col items-center justify-center text-center transition-colors duration-300",
+                activeVideo.scenes[sceneIdx].toneClass
+              )}
             >
               <span className="text-6xl sm:text-7xl animate-turio-bob mb-3">
                 {activeVideo.scenes[sceneIdx].emoji}
               </span>
-              <div
-                className="font-display text-xl sm:text-2xl font-bold leading-snug max-w-lg"
-                style={{ color: activeVideo.scenes[sceneIdx].accent }}
-              >
+              <div className="font-display text-xl sm:text-2xl font-bold leading-snug max-w-lg">
                 {activeVideo.scenes[sceneIdx].caption}
               </div>
-              <span className="absolute top-3 left-3 rounded-full bg-white/90 px-3 py-1 text-[10px] font-extrabold text-[#2A2522]">
-                Scene {sceneIdx + 1} / {activeVideo.scenes.length} • {activeVideo.scenes[sceneIdx].label}
+              <span className="absolute top-3 left-3 rounded-full bg-surface-container-lowest/90 text-on-surface px-3 py-1 text-[11px] font-bold">
+                Scene {sceneIdx + 1} of {activeVideo.scenes.length} • {activeVideo.scenes[sceneIdx].label}
               </span>
-              <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-extrabold text-[#5C524A]">
+              <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-full bg-surface-container-lowest/90 text-on-surface px-2.5 py-1 text-[11px] font-bold">
                 <Volume2 className="w-3 h-3" /> {aspect}
               </span>
             </div>
 
-            {/* Narration Script */}
-            <div className="rounded-2xl bg-[#E7F4F0]/60 border border-[#C7E5DC] p-3.5 text-xs sm:text-sm font-semibold text-[#1F5E50]">
-              <span className="text-[10px] font-extrabold uppercase tracking-wider block mb-0.5 text-[#2F7D6D]">
-                AI Narration Script
+            <Card tone="low" className="p-4 text-sm text-on-surface">
+              <span className="text-xs font-bold text-primary block mb-1">
+                Narration script
               </span>
               {activeVideo.scenes[sceneIdx].narration}
-            </div>
+            </Card>
 
-            {/* Scene Progress & Controls */}
             <div className="flex items-center gap-1.5">
               {activeVideo.scenes.map((sc, i) => (
                 <button
@@ -563,36 +520,30 @@ export default function VideosPage() {
                   key={sc.id}
                   onClick={() => setSceneIdx(i)}
                   className={cn(
-                    "h-2 flex-1 rounded-full transition cursor-pointer",
-                    i === sceneIdx ? "bg-[#C74A83]" : i < sceneIdx ? "bg-[#F0A6C7]" : "bg-[#EFE6DA]"
+                    "h-2.5 flex-1 rounded-full transition cursor-pointer",
+                    i === sceneIdx ? "bg-primary" : i < sceneIdx ? "bg-primary/40" : "bg-surface-container-high"
                   )}
                   aria-label={`Jump to scene ${i + 1}`}
                 />
               ))}
             </div>
 
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-[#8C7E73]">
-                {activeVideo.scenes[sceneIdx].durationSec}s scene duration
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-semibold text-on-surface-variant">
+                {activeVideo.scenes[sceneIdx].durationSec}s scene
               </span>
               <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => setPlaying((p) => !p)}
-                  className="inline-flex items-center gap-1.5 rounded-2xl bg-[#C74A83] px-5 py-2.5 text-xs font-bold text-white cursor-pointer"
-                >
+                <Button onClick={() => setPlaying((p) => !p)}>
                   {playing ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 fill-current" />}
-                  <span>{playing ? "Pause" : "Play Preview"}</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() =>
-                    setSceneIdx((i) => (i + 1) % activeVideo.scenes.length)
-                  }
-                  className="inline-flex items-center gap-1 rounded-2xl border border-[#EFE6DA] bg-white px-3.5 py-2.5 text-xs font-bold cursor-pointer"
+                  <span>{playing ? "Pause" : "Play preview"}</span>
+                </Button>
+                <Button
+                  variant="outline"
+                  onClick={() => setSceneIdx((i) => (i + 1) % activeVideo.scenes.length)}
                 >
-                  <SkipForward className="w-4 h-4" /> Next
-                </button>
+                  <SkipForward className="w-4 h-4" />
+                  <span>Next</span>
+                </Button>
               </div>
             </div>
           </div>

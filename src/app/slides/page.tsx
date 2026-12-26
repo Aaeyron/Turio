@@ -7,21 +7,16 @@ import { Plus, Presentation, Loader2, Sparkles, X, Clock } from "lucide-react";
 import { useWorkspace } from "@/context/WorkspaceContext";
 import { useToast } from "@/components/ToastProvider";
 import { SlideCanvas } from "@/components/SlideCanvas";
+import { Badge, Button, Card, FieldLabel, PageHeader, fieldBaseClass } from "@/components/ui";
 import { generatePresentationAI } from "@/lib/ai-client";
 import { SLIDE_THEMES, GRADE_LEVEL_SUGGESTIONS, SUBJECT_SUGGESTIONS } from "@/lib/templates";
-import type {
-  LanguageOption,
-  LessonPlanDoc,
-  PresentationDoc,
-  SlideThemeId,
-} from "@/lib/types";
+import type { LanguageOption, LessonPlanDoc, PresentationDoc, SlideThemeId } from "@/lib/types";
 import { cn, createId, formatRelativeDate } from "@/lib/utils";
 
 function SlidesPageInner() {
   const router = useRouter();
   const params = useSearchParams();
-  const { documents, saveDocument, isEffectivelyOffline, settings, folders } =
-    useWorkspace();
+  const { documents, saveDocument, isEffectivelyOffline, settings, folders } = useWorkspace();
   const { notify } = useToast();
 
   const decks = documents.filter((d): d is PresentationDoc => d.type === "presentation");
@@ -51,7 +46,7 @@ function SlidesPageInner() {
   const handleGenerate = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!topic.trim()) {
-      notify("Please enter a slide deck topic first!", "warning");
+      notify("Enter a slide deck topic first.", "warning");
       return;
     }
     setBusy(true);
@@ -78,7 +73,7 @@ function SlidesPageInner() {
       const doc: PresentationDoc = {
         id: createId("slides"),
         type: "presentation",
-        title: `${topic.trim()} Deck`,
+        title: `${topic.trim()} deck`,
         description: `${res.data.slides.length}-slide ${themeId} presentation for ${gradeLevel} ${subject}`,
         folderId: folders[0]?.id || "folder_default",
         tags: [subject, gradeLevel, "PPTX Ready"],
@@ -89,14 +84,10 @@ function SlidesPageInner() {
         updatedAt: now,
         syncStatus: "pending",
         version: 1,
-        content: {
-          ...res.data,
-          themeId,
-          linkedPlanId: linkedPlanId || undefined,
-        },
+        content: { ...res.data, themeId, linkedPlanId: linkedPlanId || undefined },
       };
       await saveDocument(doc, true);
-      notify(res.message || "Presentation generated!", "sparkle");
+      notify(res.message || "Presentation generated.", "sparkle");
       router.push(`/slides/${doc.id}`);
     } finally {
       setBusy(false);
@@ -105,230 +96,182 @@ function SlidesPageInner() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#2A2522]">
-            Slide Deck Studio
-          </h1>
-          <p className="text-sm font-medium text-[#6D625A]">
-            Transform topics or lesson plans into cute, editable PPTX presentations.
-          </p>
-        </div>
-        <button
-          type="button"
-          onClick={() => setShowForm((v) => !v)}
-          className="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#7C6EE6] px-5 py-3 text-sm font-bold text-white shadow-pill transition hover:bg-[#6658D4] cursor-pointer"
-        >
-          <Plus className="w-4 h-4 stroke-[2.6]" />
-          <span>New Presentation</span>
-        </button>
-      </div>
+      <PageHeader
+        title="Slide decks (PPT)"
+        subtitle="Turn topics or lesson plans into editable presentations and .PPTX files."
+        action={
+          <Button onClick={() => setShowForm((v) => !v)}>
+            <Plus className="w-4 h-4" />
+            <span>New presentation</span>
+          </Button>
+        }
+      />
 
       {showForm && (
-        <form
-          onSubmit={handleGenerate}
-          className="animate-turio-pop rounded-3xl border-2 border-[#D6D2FA] bg-white p-5 sm:p-6 shadow-cozy space-y-4"
-        >
-          <div className="flex items-center justify-between">
-            <div className="inline-flex items-center gap-1.5 text-sm font-extrabold text-[#5547B8]">
-              <Sparkles className="w-4 h-4 text-[#F4B942]" />
-              <span>AI Presentation Generator</span>
-            </div>
-            <button
-              type="button"
-              onClick={() => setShowForm(false)}
-              className="p-1 text-[#8C7E73] cursor-pointer"
-            >
-              <X className="w-5 h-5" />
-            </button>
-          </div>
-
-          {plans.length > 0 && (
-            <div className="space-y-1.5">
-              <label className="text-xs font-extrabold uppercase tracking-wider text-[#6D625A]">
-                Optional: Link an existing Lesson Plan
-              </label>
-              <select
-                value={linkedPlanId}
-                onChange={(e) => handleLinkPlan(e.target.value)}
-                className="w-full rounded-2xl border border-[#D6D2FA] bg-[#EFEFFD]/50 px-4 py-2.5 text-sm font-semibold focus:outline-none"
+        <Card className="animate-turio-pop p-5 sm:p-6 border-tertiary/35">
+          <form onSubmit={handleGenerate} className="space-y-4">
+            <div className="flex items-center justify-between">
+              <Badge tone="tertiary">
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>Slide deck generator</span>
+              </Badge>
+              <button
+                type="button"
+                onClick={() => setShowForm(false)}
+                className="flex h-9 w-9 items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container cursor-pointer"
+                aria-label="Close generator"
               >
-                <option value="">Start fresh from a topic...</option>
-                {plans.map((p) => (
-                  <option key={p.id} value={p.id}>
-                    📘 {p.title} ({p.content.gradeLevel})
-                  </option>
-                ))}
-              </select>
-            </div>
-          )}
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            <div className="space-y-1.5 sm:col-span-2">
-              <label className="text-xs font-extrabold uppercase tracking-wider text-[#6D625A]">
-                Presentation Topic *
-              </label>
-              <input
-                required
-                value={topic}
-                onChange={(e) => setTopic(e.target.value)}
-                placeholder="e.g., The Water Cycle, Filipino Folk Tales, Fractions"
-                className="w-full rounded-2xl border-2 border-[#EFE6DA] bg-[#FFFBF5] px-4 py-2.5 text-sm font-bold focus:border-[#7C6EE6] focus:outline-none"
-              />
+                <X className="w-5 h-5" />
+              </button>
             </div>
 
-            <div className="space-y-1.5">
-              <label className="text-xs font-extrabold uppercase tracking-wider text-[#6D625A]">
-                Subject
-              </label>
-              <input
-                list="slide-subjects"
-                value={subject}
-                onChange={(e) => setSubject(e.target.value)}
-                className="w-full rounded-2xl border border-[#EFE6DA] bg-[#FFFBF5] px-4 py-2.5 text-sm font-semibold"
-              />
-              <datalist id="slide-subjects">
-                {SUBJECT_SUGGESTIONS.map((s) => (
-                  <option key={s} value={s} />
-                ))}
-              </datalist>
-            </div>
+            {plans.length > 0 && (
+              <div>
+                <FieldLabel htmlFor="slide-link-plan" hint="Optional">
+                  Link an existing lesson plan
+                </FieldLabel>
+                <select
+                  id="slide-link-plan"
+                  value={linkedPlanId}
+                  onChange={(e) => handleLinkPlan(e.target.value)}
+                  className={fieldBaseClass}
+                >
+                  <option value="">Start fresh from a topic...</option>
+                  {plans.map((p) => (
+                    <option key={p.id} value={p.id}>
+                      {p.title} ({p.content.gradeLevel})
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
 
-            <div className="space-y-1.5">
-              <label className="text-xs font-extrabold uppercase tracking-wider text-[#6D625A]">
-                Grade Level
-              </label>
-              <input
-                list="slide-grades"
-                value={gradeLevel}
-                onChange={(e) => setGradeLevel(e.target.value)}
-                className="w-full rounded-2xl border border-[#EFE6DA] bg-[#FFFBF5] px-4 py-2.5 text-sm font-semibold"
-              />
-              <datalist id="slide-grades">
-                {GRADE_LEVEL_SUGGESTIONS.map((g) => (
-                  <option key={g} value={g} />
-                ))}
-              </datalist>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="space-y-1.5">
-              <label className="text-xs font-extrabold uppercase tracking-wider text-[#6D625A]">
-                Slide Count ({slideCount})
-              </label>
-              <input
-                type="range"
-                min={5}
-                max={12}
-                value={slideCount}
-                onChange={(e) => setSlideCount(Number(e.target.value))}
-                className="w-full accent-[#7C6EE6]"
-              />
-              <div className="flex justify-between text-[10px] font-bold text-[#9A8C81]">
-                <span>5 quick slides</span>
-                <span>12 full deck</span>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div className="sm:col-span-2">
+                <FieldLabel htmlFor="slide-topic">Presentation topic</FieldLabel>
+                <input
+                  id="slide-topic"
+                  required
+                  value={topic}
+                  onChange={(e) => setTopic(e.target.value)}
+                  placeholder="e.g., The water cycle, Filipino folk tales, Fractions"
+                  className={fieldBaseClass}
+                />
+              </div>
+              <div>
+                <FieldLabel htmlFor="slide-subject">Subject</FieldLabel>
+                <input id="slide-subject" list="slide-subjects" value={subject} onChange={(e) => setSubject(e.target.value)} className={fieldBaseClass} />
+                <datalist id="slide-subjects">{SUBJECT_SUGGESTIONS.map((s) => <option key={s} value={s} />)}</datalist>
+              </div>
+              <div>
+                <FieldLabel htmlFor="slide-grade">Grade level</FieldLabel>
+                <input id="slide-grade" list="slide-grades" value={gradeLevel} onChange={(e) => setGradeLevel(e.target.value)} className={fieldBaseClass} />
+                <datalist id="slide-grades">{GRADE_LEVEL_SUGGESTIONS.map((g) => <option key={g} value={g} />)}</datalist>
               </div>
             </div>
 
-            <div className="space-y-1.5">
-              <label className="text-xs font-extrabold uppercase tracking-wider text-[#6D625A]">
-                Language
-              </label>
-              <div className="grid grid-cols-3 gap-2">
-                {(["English", "Filipino", "Bilingual"] as LanguageOption[]).map((l) => (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <FieldLabel htmlFor="slide-count">Slide count ({slideCount})</FieldLabel>
+                <input
+                  id="slide-count"
+                  type="range"
+                  min={5}
+                  max={12}
+                  value={slideCount}
+                  onChange={(e) => setSlideCount(Number(e.target.value))}
+                  className="w-full accent-primary"
+                />
+                <div className="flex justify-between text-[11px] font-semibold text-on-surface-variant">
+                  <span>5 quick slides</span>
+                  <span>12 full deck</span>
+                </div>
+              </div>
+              <div>
+                <FieldLabel>Language</FieldLabel>
+                <div className="grid grid-cols-3 gap-2">
+                  {(["English", "Filipino", "Bilingual"] as LanguageOption[]).map((l) => (
+                    <button
+                      type="button"
+                      key={l}
+                      aria-pressed={language === l}
+                      onClick={() => setLanguage(l)}
+                      className={cn(
+                        "min-h-11 rounded-2xl border text-xs font-bold cursor-pointer",
+                        language === l
+                          ? "bg-tertiary-container text-on-tertiary-container border-tertiary/40"
+                          : "bg-surface-container-low text-on-surface-variant border-outline-variant"
+                      )}
+                    >
+                      {l}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <FieldLabel>Classroom theme</FieldLabel>
+              <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                {SLIDE_THEMES.map((t) => (
                   <button
                     type="button"
-                    key={l}
-                    onClick={() => setLanguage(l)}
+                    key={t.id}
+                    aria-pressed={themeId === t.id}
+                    onClick={() => setThemeId(t.id)}
                     className={cn(
-                      "rounded-xl border py-2 text-xs font-extrabold cursor-pointer",
-                      language === l
-                        ? "bg-[#EFEFFD] text-[#5547B8] border-[#7C6EE6]"
-                        : "bg-[#FFFBF5] text-[#5C524A] border-[#EFE6DA]"
+                      "rounded-2xl border-2 p-2.5 text-left transition cursor-pointer",
+                      themeId === t.id ? "border-primary ring-1 ring-primary/40" : "border-outline-variant"
                     )}
+                    style={{ backgroundColor: t.bg }}
                   >
-                    {l}
+                    <div className="flex items-center gap-1 mb-1.5">
+                      <span className="h-3.5 w-3.5 rounded-full" style={{ backgroundColor: t.primary }} />
+                      <span className="h-3.5 w-3.5 rounded-full" style={{ backgroundColor: t.accent }} />
+                    </div>
+                    <div className="text-xs font-bold leading-tight" style={{ color: t.text }}>{t.name}</div>
+                    <div className="text-[10px] font-medium" style={{ color: t.muted }}>{t.tagline}</div>
                   </button>
                 ))}
               </div>
             </div>
-          </div>
 
-          {/* Cute Theme Picker */}
-          <div className="space-y-2">
-            <label className="text-xs font-extrabold uppercase tracking-wider text-[#6D625A]">
-              Pick a Classroom Theme
-            </label>
-            <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
-              {SLIDE_THEMES.map((t) => (
-                <button
-                  type="button"
-                  key={t.id}
-                  onClick={() => setThemeId(t.id)}
-                  className={cn(
-                    "rounded-2xl border-2 p-2.5 text-left transition cursor-pointer",
-                    themeId === t.id ? "border-[#7C6EE6] shadow-xs" : "border-[#EFE6DA]"
-                  )}
-                  style={{ backgroundColor: t.bg }}
-                >
-                  <div className="flex items-center gap-1 mb-1.5">
-                    <span className="h-3.5 w-3.5 rounded-full" style={{ backgroundColor: t.primary }} />
-                    <span className="h-3.5 w-3.5 rounded-full" style={{ backgroundColor: t.accent }} />
-                  </div>
-                  <div className="text-xs font-extrabold leading-tight" style={{ color: t.text }}>
-                    {t.name}
-                  </div>
-                  <div className="text-[10px] font-semibold" style={{ color: t.muted }}>
-                    {t.tagline}
-                  </div>
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <button
-            type="submit"
-            disabled={busy}
-            className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#7C6EE6] px-5 py-3.5 text-sm font-bold text-white shadow-pill transition hover:bg-[#6658D4] disabled:opacity-60 cursor-pointer"
-          >
-            {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Presentation className="w-4 h-4" />}
-            <span>{busy ? "Designing slides..." : "Generate Editable Slide Deck"}</span>
-          </button>
-        </form>
+            <Button type="submit" size="lg" disabled={busy} className="w-full">
+              {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Presentation className="w-4 h-4" />}
+              <span>{busy ? "Designing slides..." : "Generate editable slide deck"}</span>
+            </Button>
+          </form>
+        </Card>
       )}
 
-      {/* Decks Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {decks.map((deck) => (
-          <Link
-            key={deck.id}
-            href={`/slides/${deck.id}`}
-            className="group rounded-3xl border border-[#EFE6DA] bg-white p-3.5 shadow-cozy transition hover:border-[#7C6EE6] hover:-translate-y-0.5 space-y-3"
-          >
-            {deck.content.slides[0] && (
-              <SlideCanvas
-                slide={deck.content.slides[0]}
-                themeId={deck.content.themeId}
-                index={0}
-                total={deck.content.slides.length}
-                subject={deck.content.subject}
-                gradeLevel={deck.content.gradeLevel}
-                deckTitle={deck.title}
-                compact
-              />
-            )}
-            <div className="px-1">
-              <h3 className="font-display text-base font-bold text-[#2A2522] group-hover:text-[#6355C7] line-clamp-1">
-                {deck.title}
-              </h3>
-              <div className="mt-1 flex items-center justify-between text-[11px] font-bold text-[#8C7E73]">
-                <span>{deck.content.slides.length} slides • {deck.content.gradeLevel}</span>
-                <span className="inline-flex items-center gap-1">
-                  <Clock className="w-3 h-3" /> {formatRelativeDate(deck.updatedAt)}
-                </span>
+          <Link key={deck.id} href={`/slides/${deck.id}`} className="group block">
+            <Card className="p-3.5 space-y-3 transition hover:bg-surface-container-low">
+              {deck.content.slides[0] && (
+                <SlideCanvas
+                  slide={deck.content.slides[0]}
+                  themeId={deck.content.themeId}
+                  index={0}
+                  total={deck.content.slides.length}
+                  subject={deck.content.subject}
+                  gradeLevel={deck.content.gradeLevel}
+                  deckTitle={deck.title}
+                  compact
+                />
+              )}
+              <div className="px-1">
+                <h3 className="font-display text-base font-bold text-on-surface group-hover:text-primary line-clamp-1">
+                  {deck.title}
+                </h3>
+                <div className="mt-1 flex items-center justify-between text-xs font-semibold text-on-surface-variant">
+                  <span>{deck.content.slides.length} slides • {deck.content.gradeLevel}</span>
+                  <span className="inline-flex items-center gap-1">
+                    <Clock className="w-3.5 h-3.5" /> {formatRelativeDate(deck.updatedAt)}
+                  </span>
+                </div>
               </div>
-            </div>
+            </Card>
           </Link>
         ))}
       </div>
@@ -338,7 +281,7 @@ function SlidesPageInner() {
 
 export default function SlidesPage() {
   return (
-    <Suspense fallback={<div className="h-64 animate-pulse rounded-3xl bg-[#F3EBE0]" />}>
+    <Suspense fallback={<div className="h-64 animate-pulse rounded-3xl bg-surface-container-low" />}>
       <SlidesPageInner />
     </Suspense>
   );

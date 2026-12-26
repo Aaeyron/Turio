@@ -17,30 +17,18 @@ import {
 } from "lucide-react";
 import { ExportMenu } from "@/components/ExportMenu";
 import { TurioMascot } from "@/components/TurioMascot";
+import { Badge, Button, Card, fieldBaseClass } from "@/components/ui";
 import { useWorkspace } from "@/context/WorkspaceContext";
 import { useToast } from "@/components/ToastProvider";
-import {
-  generateDemoScriptAI,
-  generatePresentationAI,
-  refineSectionAI,
-} from "@/lib/ai-client";
+import { generateDemoScriptAI, generatePresentationAI, refineSectionAI } from "@/lib/ai-client";
 import { getTemplateSpec } from "@/lib/templates";
-import type {
-  DemoScriptDoc,
-  LessonPlanDoc,
-  PresentationDoc,
-} from "@/lib/types";
+import type { DemoScriptDoc, LessonPlanDoc, PresentationDoc } from "@/lib/types";
 import { cn, createId } from "@/lib/utils";
 
-export default function PlanEditorPage({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}) {
+export default function PlanEditorPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
   const router = useRouter();
-  const { ready, getDocumentById, saveDocument, isEffectivelyOffline, settings } =
-    useWorkspace();
+  const { ready, getDocumentById, saveDocument, isEffectivelyOffline, settings } = useWorkspace();
   const { notify } = useToast();
 
   const existing = getDocumentById(id);
@@ -55,19 +43,15 @@ export default function PlanEditorPage({
     }
   }, [existing, draft]);
 
-  if (!ready) {
-    return <div className="h-96 animate-pulse rounded-3xl bg-[#F3EBE0]" />;
-  }
+  if (!ready) return <div className="h-96 animate-pulse rounded-3xl bg-surface-container-low" />;
 
   if (!draft) {
     return (
-      <div className="rounded-3xl border border-[#EFE6DA] bg-white p-10 text-center space-y-3">
-        <TurioMascot mood="thinking" size={76} className="mx-auto" />
-        <h2 className="font-display text-xl font-bold">Lesson plan not found</h2>
-        <Link href="/plans" className="inline-block text-sm font-bold text-[#2F7D6D] underline">
-          Return to Lesson Plans
-        </Link>
-      </div>
+      <Card className="p-10 text-center space-y-3">
+        <TurioMascot mood="thinking" size={72} className="mx-auto" />
+        <h2 className="font-display text-xl font-bold text-on-surface">Lesson plan not found</h2>
+        <Link href="/plans" className="text-sm font-bold text-primary underline">Return to lesson plans</Link>
+      </Card>
     );
   }
 
@@ -107,12 +91,10 @@ export default function PlanEditorPage({
         ...prev,
         content: {
           ...prev.content,
-          sections: prev.content.sections.map((s) =>
-            s.id === secId ? { ...s, items: res.data } : s
-          ),
+          sections: prev.content.sections.map((s) => (s.id === secId ? { ...s, items: res.data } : s)),
         },
       }));
-      notify(`Updated "${sec.title}"! Don't forget to save ✨`, "sparkle");
+      notify(`Updated "${sec.title}". Save when you're happy with it.`, "sparkle");
     } finally {
       setRefiningId(null);
     }
@@ -141,7 +123,7 @@ export default function PlanEditorPage({
       const deck: PresentationDoc = {
         id: createId("slides"),
         type: "presentation",
-        title: `${draft.title.replace(/\s*\([^)]*\)\s*$/, "")} — Slides`,
+        title: `${draft.title.replace(/\s*\([^)]*\)\s*$/, "")} — slides`,
         description: `7-slide deck linked from ${draft.title}`,
         folderId: draft.folderId,
         tags: [c.subject, c.gradeLevel, "From Plan"],
@@ -155,7 +137,7 @@ export default function PlanEditorPage({
         content: { ...res.data, linkedPlanId: draft.id },
       };
       await saveDocument(deck, true);
-      notify("Slide deck created from your lesson plan! 🎉", "sparkle");
+      notify("Slide deck created from your lesson plan.", "sparkle");
       router.push(`/slides/${deck.id}`);
     } finally {
       setConverting(null);
@@ -184,7 +166,7 @@ export default function PlanEditorPage({
       const demo: DemoScriptDoc = {
         id: createId("demo"),
         type: "demo_script",
-        title: `${draft.title.replace(/\s*\([^)]*\)\s*$/, "")} — Demo Script`,
+        title: `${draft.title.replace(/\s*\([^)]*\)\s*$/, "")} — demo script`,
         description: `Timed teaching demo script linked from ${draft.title}`,
         folderId: draft.folderId,
         tags: ["Demo Prep", c.subject, c.gradeLevel],
@@ -198,7 +180,7 @@ export default function PlanEditorPage({
         content: { ...res.data, linkedPlanId: draft.id },
       };
       await saveDocument(demo, true);
-      notify("Demo script built from your lesson plan! 🎤", "sparkle");
+      notify("Demo script built from your lesson plan.", "sparkle");
       router.push(`/demos/${demo.id}`);
     } finally {
       setConverting(null);
@@ -207,32 +189,27 @@ export default function PlanEditorPage({
 
   return (
     <div className="space-y-5">
-      {/* Top Toolbar */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
           <Link
             href="/plans"
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-[#EFE6DA] bg-white text-[#5C524A] hover:border-[#2F7D6D]"
-            aria-label="Back"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-low"
+            aria-label="Back to lesson plans"
           >
             <ArrowLeft className="w-4 h-4" />
           </Link>
-          <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-full bg-[#E7F4F0] px-2.5 py-0.5 text-[10px] font-extrabold text-[#246658]">
-                {tpl.name}
+          <div className="flex flex-wrap items-center gap-2 min-w-0">
+            <Badge tone="primary">{tpl.name}</Badge>
+            <Badge tone="secondary">
+              {draft.source === "gemini" ? "Gemini AI" : "Offline template"}
+            </Badge>
+            {dirty ? (
+              <span className="text-xs font-bold text-secondary">Unsaved changes</span>
+            ) : (
+              <span className="inline-flex items-center gap-1 text-xs font-bold text-primary">
+                <CheckCircle2 className="w-3.5 h-3.5" /> Saved
               </span>
-              <span className="rounded-full bg-[#FFF6DF] px-2.5 py-0.5 text-[10px] font-extrabold text-[#7D5708]">
-                {draft.source === "gemini" ? "Gemini AI" : "Smart Offline Template"}
-              </span>
-              {dirty ? (
-                <span className="text-[11px] font-bold text-[#C96A2E]">Unsaved changes</span>
-              ) : (
-                <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#2F7D6D]">
-                  <CheckCircle2 className="w-3 h-3" /> Saved
-                </span>
-              )}
-            </div>
+            )}
           </div>
         </div>
 
@@ -240,129 +217,93 @@ export default function PlanEditorPage({
           <button
             type="button"
             onClick={() => patchDraft((p) => ({ ...p, favorite: !p.favorite }))}
-            className="flex h-10 w-10 items-center justify-center rounded-2xl border border-[#EFE6DA] bg-white cursor-pointer"
-            title="Favorite"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-outline-variant bg-surface-container-lowest cursor-pointer"
+            aria-label={draft.favorite ? "Unstar lesson plan" : "Star lesson plan"}
           >
-            <Star
-              className={cn(
-                "w-4 h-4",
-                draft.favorite ? "fill-[#F4B942] text-[#F4B942]" : "text-[#9A8C81]"
-              )}
-            />
+            <Star className={cn("w-4 h-4", draft.favorite ? "fill-secondary text-secondary" : "text-on-surface-variant")} />
           </button>
-          <button
-            type="button"
-            onClick={handleTurnIntoSlides}
-            disabled={Boolean(converting)}
-            className="inline-flex items-center gap-1.5 rounded-2xl border-2 border-[#D6D2FA] bg-[#EFEFFD] px-3.5 py-2 text-xs font-extrabold text-[#5547B8] hover:brightness-97 cursor-pointer"
-          >
-            {converting === "slides" ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Presentation className="w-3.5 h-3.5" />}
-            <span>To Slides</span>
-          </button>
-          <button
-            type="button"
-            onClick={handleBuildDemoScript}
-            disabled={Boolean(converting)}
-            className="inline-flex items-center gap-1.5 rounded-2xl border-2 border-[#FAD1C8] bg-[#FFECE8] px-3.5 py-2 text-xs font-extrabold text-[#B94C38] hover:brightness-97 cursor-pointer"
-          >
-            {converting === "demo" ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Mic className="w-3.5 h-3.5" />}
-            <span>To Demo Script</span>
-          </button>
-          <button
-            type="button"
-            onClick={handleSave}
-            className={cn(
-              "inline-flex items-center gap-1.5 rounded-2xl px-4 py-2.5 text-sm font-bold transition shadow-pill cursor-pointer",
-              dirty
-                ? "bg-[#F4B942] text-[#2A2522] hover:bg-[#E8AC33]"
-                : "bg-white border border-[#EFE6DA] text-[#2A2522] hover:bg-[#F7F0E6]"
-            )}
-          >
+          <Button variant="outline" size="sm" onClick={handleTurnIntoSlides} disabled={Boolean(converting)}>
+            {converting === "slides" ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Presentation className="w-3.5 h-3.5 text-tertiary" />}
+            <span>To slides</span>
+          </Button>
+          <Button variant="outline" size="sm" onClick={handleBuildDemoScript} disabled={Boolean(converting)}>
+            {converting === "demo" ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Mic className="w-3.5 h-3.5 text-coral" />}
+            <span>To demo</span>
+          </Button>
+          <Button variant={dirty ? "tonal" : "outline"} size="sm" onClick={handleSave}>
             <Save className="w-4 h-4" />
             <span>Save</span>
-          </button>
+          </Button>
           <ExportMenu doc={draft} />
         </div>
       </div>
 
-      {/* Document Header Editor */}
-      <div className="rounded-3xl border-2 border-[#EFE6DA] bg-white p-5 sm:p-6 shadow-cozy space-y-4">
+      <Card className="p-5 sm:p-6 space-y-5">
+        <label htmlFor="edit-plan-title" className="sr-only">Lesson plan title</label>
         <input
+          id="edit-plan-title"
           value={draft.title}
           onChange={(e) => patchDraft((p) => ({ ...p, title: e.target.value }))}
-          className="w-full font-display text-2xl sm:text-3xl font-bold text-[#2A2522] bg-transparent border-b-2 border-transparent focus:border-[#2F7D6D] focus:outline-none pb-1"
+          className="w-full font-display text-2xl sm:text-3xl font-bold text-on-surface bg-transparent border-b border-transparent focus:border-primary focus:outline-none pb-1"
         />
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           {[
             { label: "Subject", val: c.subject, key: "subject" as const },
-            { label: "Grade Level", val: c.gradeLevel, key: "gradeLevel" as const },
-            { label: "Quarter / Term", val: c.quarterOrTerm, key: "quarterOrTerm" as const },
+            { label: "Grade level", val: c.gradeLevel, key: "gradeLevel" as const },
+            { label: "Quarter / term", val: c.quarterOrTerm, key: "quarterOrTerm" as const },
             { label: "Approach", val: c.instructionalApproach, key: "instructionalApproach" as const },
           ].map((field) => (
-            <div key={field.key} className="rounded-2xl bg-[#FFFBF5] border border-[#EFE6DA] p-3">
-              <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#8C7E73]">
-                {field.label}
-              </div>
+            <div key={field.key} className="rounded-2xl bg-surface-container-low border border-outline-variant/60 p-3">
+              <div className="text-[11px] font-bold text-on-surface-variant">{field.label}</div>
               <input
+                aria-label={field.label}
                 value={field.val}
                 onChange={(e) =>
-                  patchDraft((p) => ({
-                    ...p,
-                    content: { ...p.content, [field.key]: e.target.value },
-                  }))
+                  patchDraft((p) => ({ ...p, content: { ...p.content, [field.key]: e.target.value } }))
                 }
-                className="w-full bg-transparent text-xs sm:text-sm font-bold text-[#2A2522] focus:outline-none mt-0.5"
+                className="w-full bg-transparent text-xs sm:text-sm font-bold text-on-surface focus:outline-none mt-0.5"
               />
             </div>
           ))}
         </div>
 
-        {/* Competency & Objectives */}
         <div className="space-y-1.5">
-          <label className="text-xs font-extrabold uppercase tracking-wider text-[#2F7D6D]">
-            Learning Competency
+          <label htmlFor="edit-competency" className="text-xs font-bold text-primary">
+            Learning competency
           </label>
           <textarea
+            id="edit-competency"
             rows={2}
             value={c.learningCompetency}
-            onChange={(e) =>
-              patchDraft((p) => ({
-                ...p,
-                content: { ...p.content, learningCompetency: e.target.value },
-              }))
-            }
-            className="w-full rounded-2xl border border-[#EFE6DA] bg-[#E7F4F0]/45 px-4 py-2.5 text-sm font-semibold focus:border-[#2F7D6D] focus:outline-none"
+            onChange={(e) => patchDraft((p) => ({ ...p, content: { ...p.content, learningCompetency: e.target.value } }))}
+            className={fieldBaseClass}
           />
         </div>
 
-        <div className="space-y-2">
+        <div className="space-y-2.5">
           <div className="flex items-center justify-between">
-            <label className="text-xs font-extrabold uppercase tracking-wider text-[#2F7D6D]">
-              Learning Objectives
-            </label>
-            <button
-              type="button"
+            <span className="text-xs font-bold text-primary">Learning objectives</span>
+            <Button
+              variant="tonal"
+              size="sm"
               onClick={() =>
                 patchDraft((p) => ({
                   ...p,
-                  content: {
-                    ...p.content,
-                    objectives: [...p.content.objectives, "Add a measurable objective..."],
-                  },
+                  content: { ...p.content, objectives: [...p.content.objectives, "Add a measurable objective..."] },
                 }))
               }
-              className="inline-flex items-center gap-1 rounded-full bg-[#E7F4F0] px-2.5 py-1 text-[11px] font-extrabold text-[#246658] cursor-pointer"
             >
-              <Plus className="w-3 h-3" /> Add Objective
-            </button>
+              <Plus className="w-3.5 h-3.5" /> Add objective
+            </Button>
           </div>
           {c.objectives.map((obj, idx) => (
-            <div key={idx} className="flex items-start gap-2">
-              <span className="mt-2.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#2F7D6D] text-[10px] font-bold text-white">
+            <div key={idx} className="flex items-center gap-2">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary-container text-on-primary-container text-xs font-bold">
                 {idx + 1}
               </span>
               <input
+                aria-label={`Objective ${idx + 1}`}
                 value={obj}
                 onChange={(e) =>
                   patchDraft((p) => {
@@ -371,38 +312,33 @@ export default function PlanEditorPage({
                     return { ...p, content: { ...p.content, objectives: next } };
                   })
                 }
-                className="flex-1 rounded-xl border border-[#EFE6DA] bg-[#FFFBF5] px-3 py-2 text-sm font-semibold focus:border-[#2F7D6D] focus:outline-none"
+                className={fieldBaseClass}
               />
               <button
                 type="button"
                 onClick={() =>
                   patchDraft((p) => ({
                     ...p,
-                    content: {
-                      ...p.content,
-                      objectives: p.content.objectives.filter((_, i) => i !== idx),
-                    },
+                    content: { ...p.content, objectives: p.content.objectives.filter((_, i) => i !== idx) },
                   }))
                 }
-                className="p-2 text-[#9A8C81] hover:text-[#B94C38] cursor-pointer"
+                className="flex h-10 w-10 items-center justify-center rounded-full text-on-surface-variant hover:bg-danger-container hover:text-on-danger-container cursor-pointer"
+                aria-label={`Delete objective ${idx + 1}`}
               >
                 <Trash2 className="w-4 h-4" />
               </button>
             </div>
           ))}
         </div>
-      </div>
+      </Card>
 
-      {/* Sections */}
       <div className="space-y-4">
         {c.sections.map((sec, sIdx) => (
-          <div
-            key={sec.id}
-            className="rounded-3xl border border-[#EFE6DA] bg-white p-5 shadow-cozy space-y-3"
-          >
+          <Card key={sec.id} className="p-5 space-y-3">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div className="flex-1 min-w-0">
                 <input
+                  aria-label="Section title"
                   value={sec.title}
                   onChange={(e) =>
                     patchDraft((p) => {
@@ -411,14 +347,13 @@ export default function PlanEditorPage({
                       return { ...p, content: { ...p.content, sections: next } };
                     })
                   }
-                  className="font-display text-lg font-bold text-[#2F7D6D] bg-transparent focus:outline-none w-full"
+                  className="font-display text-lg font-bold text-primary bg-transparent focus:outline-none w-full"
                 />
-                {sec.subtitle && (
-                  <p className="text-xs font-medium text-[#8C7E73]">{sec.subtitle}</p>
-                )}
+                {sec.subtitle && <p className="text-xs text-on-surface-variant">{sec.subtitle}</p>}
               </div>
-              <div className="flex flex-wrap items-center gap-1.5">
+              <div className="flex items-center gap-2">
                 <input
+                  aria-label={`${sec.title} minutes`}
                   type="number"
                   min={1}
                   max={180}
@@ -426,37 +361,30 @@ export default function PlanEditorPage({
                   onChange={(e) =>
                     patchDraft((p) => {
                       const next = [...p.content.sections];
-                      next[sIdx] = {
-                        ...next[sIdx],
-                        durationMinutes: Number(e.target.value) || 1,
-                      };
+                      next[sIdx] = { ...next[sIdx], durationMinutes: Number(e.target.value) || 1 };
                       return { ...p, content: { ...p.content, sections: next } };
                     })
                   }
-                  className="w-16 rounded-xl border border-[#EFE6DA] bg-[#FFF6DF] px-2.5 py-1 text-xs font-extrabold text-[#7D5708] text-center"
+                  className="w-16 min-h-9 rounded-full border border-outline-variant bg-secondary-container text-on-secondary-container px-2.5 py-1 text-xs font-bold text-center"
                 />
-                <span className="text-[11px] font-bold text-[#8C7E73] mr-1">min</span>
-                <button
-                  type="button"
+                <span className="text-xs font-semibold text-on-surface-variant">min</span>
+                <Button
+                  variant="tonal"
+                  size="sm"
                   disabled={refiningId === sec.id}
                   onClick={() => handleRefine(sec.id, "Make this more fun and interactive with a quick game")}
-                  className="inline-flex items-center gap-1 rounded-xl bg-[#EFEFFD] px-2.5 py-1.5 text-[11px] font-extrabold text-[#5547B8] hover:brightness-96 cursor-pointer"
                 >
-                  {refiningId === sec.id ? (
-                    <Loader2 className="w-3 h-3 animate-spin" />
-                  ) : (
-                    <Sparkles className="w-3 h-3" />
-                  )}
-                  <span>Make Fun</span>
-                </button>
+                  {refiningId === sec.id ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5" />}
+                  <span>Make fun</span>
+                </Button>
               </div>
             </div>
 
             <div className="space-y-2">
               {sec.items.map((item, iIdx) => (
                 <div key={iIdx} className="flex items-start gap-2">
-                  <span className="mt-2.5 h-2 w-2 rounded-full bg-[#F4B942] shrink-0" />
                   <textarea
+                    aria-label={`${sec.title} step ${iIdx + 1}`}
                     rows={2}
                     value={item}
                     onChange={(e) =>
@@ -468,23 +396,21 @@ export default function PlanEditorPage({
                         return { ...p, content: { ...p.content, sections: next } };
                       })
                     }
-                    className="flex-1 rounded-xl border border-[#EFE6DA] bg-[#FFFBF5] px-3 py-2 text-sm font-medium focus:border-[#2F7D6D] focus:outline-none"
+                    className={fieldBaseClass}
                   />
                   <button
                     type="button"
                     onClick={() =>
                       patchDraft((p) => {
                         const next = [...p.content.sections];
-                        next[sIdx] = {
-                          ...next[sIdx],
-                          items: next[sIdx].items.filter((_, k) => k !== iIdx),
-                        };
+                        next[sIdx] = { ...next[sIdx], items: next[sIdx].items.filter((_, k) => k !== iIdx) };
                         return { ...p, content: { ...p.content, sections: next } };
                       })
                     }
-                    className="p-2 text-[#B5A99E] hover:text-[#B94C38] cursor-pointer"
+                    className="flex h-10 w-10 items-center justify-center rounded-full text-on-surface-variant hover:bg-danger-container hover:text-on-danger-container cursor-pointer"
+                    aria-label="Remove step"
                   >
-                    <Trash2 className="w-3.5 h-3.5" />
+                    <Trash2 className="w-4 h-4" />
                   </button>
                 </div>
               ))}
@@ -493,44 +419,41 @@ export default function PlanEditorPage({
                 onClick={() =>
                   patchDraft((p) => {
                     const next = [...p.content.sections];
-                    next[sIdx] = {
-                      ...next[sIdx],
-                      items: [...next[sIdx].items, "New teaching step..."],
-                    };
+                    next[sIdx] = { ...next[sIdx], items: [...next[sIdx].items, "New teaching step..."] };
                     return { ...p, content: { ...p.content, sections: next } };
                   })
                 }
-                className="inline-flex items-center gap-1 text-xs font-extrabold text-[#2F7D6D] hover:underline cursor-pointer"
+                className="inline-flex min-h-9 items-center gap-1 text-xs font-bold text-primary hover:underline cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" /> Add step
               </button>
             </div>
-          </div>
+          </Card>
         ))}
       </div>
 
-      {/* Optional DLL Matrix */}
       {c.weeklyDays && c.weeklyDays.length > 0 && (
-        <div className="rounded-3xl border border-[#EFE6DA] bg-white p-5 shadow-cozy overflow-x-auto">
-          <h3 className="font-display text-lg font-bold text-[#2F7D6D] mb-3">
-            Weekly Daily Lesson Log (DLL) Matrix
+        <Card className="p-5 overflow-x-auto">
+          <h3 className="font-display text-lg font-bold text-primary mb-3">
+            Weekly DLL matrix
           </h3>
           <table className="w-full min-w-[600px] text-left border-collapse text-xs">
             <thead>
-              <tr className="bg-[#E7F4F0] text-[#1F5E50]">
-                <th className="p-2.5 rounded-l-xl font-extrabold">Day</th>
-                <th className="p-2.5 font-extrabold">Focus</th>
-                <th className="p-2.5 font-extrabold">Activity</th>
-                <th className="p-2.5 rounded-r-xl font-extrabold">Assessment</th>
+              <tr className="bg-primary-container text-on-primary-container">
+                <th className="p-2.5 rounded-l-xl font-bold">Day</th>
+                <th className="p-2.5 font-bold">Focus</th>
+                <th className="p-2.5 font-bold">Activity</th>
+                <th className="p-2.5 rounded-r-xl font-bold">Assessment</th>
               </tr>
             </thead>
             <tbody>
               {c.weeklyDays.map((row, idx) => (
-                <tr key={row.day} className="border-b border-[#F2EADE]">
-                  <td className="p-2 font-extrabold text-[#2A2522]">{row.day}</td>
+                <tr key={row.day} className="border-b border-outline-variant/60">
+                  <td className="p-2 font-bold text-on-surface">{row.day}</td>
                   {(["focus", "activity", "assessment"] as const).map((col) => (
                     <td key={col} className="p-1.5">
                       <input
+                        aria-label={`${row.day} ${col}`}
                         value={row[col]}
                         onChange={(e) =>
                           patchDraft((p) => {
@@ -539,7 +462,7 @@ export default function PlanEditorPage({
                             return { ...p, content: { ...p.content, weeklyDays: w } };
                           })
                         }
-                        className="w-full rounded-lg border border-transparent hover:border-[#EFE6DA] focus:border-[#2F7D6D] bg-[#FFFBF5] px-2 py-1.5 font-medium focus:outline-none"
+                        className="w-full rounded-xl bg-surface-container-low px-2.5 py-2 text-on-surface font-medium focus:outline-none focus:ring-1 focus:ring-primary"
                       />
                     </td>
                   ))}
@@ -547,32 +470,27 @@ export default function PlanEditorPage({
               ))}
             </tbody>
           </table>
-        </div>
+        </Card>
       )}
 
-      {/* Assessment / Assignment / Reflection */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {[
-          { label: "Assessment Notes", key: "assessmentNotes" as const, bg: "bg-[#E7F4F0]/55" },
-          { label: "Assignment / Agreement", key: "assignment" as const, bg: "bg-[#FFF6DF]" },
-          { label: "Teacher Reflection", key: "reflectionPrompt" as const, bg: "bg-[#EFEFFD]/60" },
+          { label: "Assessment notes", key: "assessmentNotes" as const, tone: "primary" as const },
+          { label: "Assignment / agreement", key: "assignment" as const, tone: "secondary" as const },
+          { label: "Teacher reflection", key: "reflectionPrompt" as const, tone: "tertiary" as const },
         ].map((box) => (
-          <div key={box.key} className={cn("rounded-3xl border border-[#EFE6DA] p-4 space-y-2", box.bg)}>
-            <label className="text-xs font-extrabold uppercase tracking-wider text-[#5C524A]">
+          <Card key={box.key} tone={box.tone} className="p-4 space-y-2">
+            <label htmlFor={`plan-box-${box.key}`} className="text-xs font-bold">
               {box.label}
             </label>
             <textarea
+              id={`plan-box-${box.key}`}
               rows={4}
               value={c[box.key]}
-              onChange={(e) =>
-                patchDraft((p) => ({
-                  ...p,
-                  content: { ...p.content, [box.key]: e.target.value },
-                }))
-              }
-              className="w-full rounded-2xl border border-white/80 bg-white/90 p-3 text-xs sm:text-sm font-medium focus:border-[#2F7D6D] focus:outline-none"
+              onChange={(e) => patchDraft((p) => ({ ...p, content: { ...p.content, [box.key]: e.target.value } }))}
+              className={cn(fieldBaseClass, "bg-surface-container-lowest")}
             />
-          </div>
+          </Card>
         ))}
       </div>
     </div>

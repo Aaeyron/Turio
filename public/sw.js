@@ -1,4 +1,4 @@
-const CACHE_NAME = "turio-offline-v2";
+const CACHE_NAME = "turio-offline-v3";
 const PRECACHE_URLS = [
   "/",
   "/studio",

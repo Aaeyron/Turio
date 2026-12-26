@@ -20,30 +20,31 @@ import {
 import { TurioMascot } from "./TurioMascot";
 import { StatusPill } from "./StatusPill";
 import { CreateModal } from "./CreateModal";
+import { ThemeToggle } from "./ui";
 import { useWorkspace } from "@/context/WorkspaceContext";
 import { cn } from "@/lib/utils";
 
 const PRIMARY_SIDEBAR = [
   { href: "/", label: "Home", icon: Home },
-  { href: "/studio", label: "Ask Turio", icon: Sparkles, badge: "NEW" },
-  { href: "/plans", label: "Lesson Plans", icon: BookOpenCheck },
-  { href: "/slides", label: "Slide Decks", icon: Presentation },
-  { href: "/demos", label: "Demo Scripts", icon: Mic },
-  { href: "/videos", label: "Video Studio", icon: Clapperboard, badge: "UI" },
-  { href: "/library", label: "My Library", icon: FolderKanban },
+  { href: "/studio", label: "Ask Turio", icon: Sparkles, pill: "New" },
+  { href: "/plans", label: "Lesson plans", icon: BookOpenCheck },
+  { href: "/slides", label: "Slide decks", icon: Presentation },
+  { href: "/demos", label: "Demo scripts", icon: Mic },
+  { href: "/videos", label: "Video studio", icon: Clapperboard, pill: "UI" },
+  { href: "/library", label: "Library", icon: FolderKanban },
 ];
 
 const SECONDARY_LINKS = [
-  { href: "/offline", label: "Sync & Settings", icon: CloudOff },
-  { href: "/evaluate", label: "Feedback Survey", icon: ClipboardCheck },
+  { href: "/offline", label: "Sync & settings", icon: CloudOff },
+  { href: "/evaluate", label: "Feedback survey", icon: ClipboardCheck },
 ];
 
 const MORE_DRAWER_LINKS = [
-  { href: "/demos", label: "Demo Scripts", desc: "Timed cues & teleprompter", icon: Mic, bg: "bg-[#FFECE8]", text: "text-[#B94C38]" },
-  { href: "/videos", label: "Video Studio", desc: "Demo & short example clips", icon: Clapperboard, bg: "bg-[#FDF0F6]", text: "text-[#A63D6D]" },
-  { href: "/library", label: "My Library", desc: "Folders, search & saved files", icon: FolderKanban, bg: "bg-[#E7F4F0]", text: "text-[#246658]" },
-  { href: "/offline", label: "Sync & Settings", desc: "Offline drafts, AI & cloud", icon: CloudOff, bg: "bg-[#FFF6DF]", text: "text-[#7D5708]" },
-  { href: "/evaluate", label: "Feedback Survey", desc: "ISO/IEC 25010 evaluation", icon: ClipboardCheck, bg: "bg-[#EFEFFD]", text: "text-[#5547B8]" },
+  { href: "/demos", label: "Demo scripts", desc: "Timed cues & teleprompter", icon: Mic, box: "bg-coral-container text-on-coral-container" },
+  { href: "/videos", label: "Video studio", desc: "Demo & short example clips", icon: Clapperboard, box: "bg-berry-container text-on-berry-container" },
+  { href: "/library", label: "Library", desc: "Folders, search & saved files", icon: FolderKanban, box: "bg-primary-container text-on-primary-container" },
+  { href: "/offline", label: "Sync & settings", desc: "Offline drafts, AI & cloud", icon: CloudOff, box: "bg-secondary-container text-on-secondary-container" },
+  { href: "/evaluate", label: "Feedback survey", desc: "ISO/IEC 25010 evaluation", icon: ClipboardCheck, box: "bg-tertiary-container text-on-tertiary-container" },
 ];
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -58,22 +59,22 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <div className="min-h-screen bg-[#FFFBF5] text-[#2A2522]">
-      {/* Desktop Left Sidebar */}
-      <aside className="no-print hidden md:fixed md:inset-y-0 md:left-0 md:flex md:w-64 md:flex-col border-r border-[#EFE6DA] bg-white/95 backdrop-blur-sm z-30">
-        <div className="flex items-center gap-3 px-5 pt-5 pb-4">
-          <Link href="/" className="flex items-center gap-2.5 group">
+    <div className="min-h-screen bg-surface text-on-surface">
+      {/* Desktop / Tablet Persistent Navigation Rail */}
+      <aside className="no-print hidden md:fixed md:inset-y-0 md:left-0 md:flex md:w-64 md:flex-col border-r border-outline-variant bg-surface-container-lowest z-30">
+        <div className="flex items-center justify-between px-5 pt-5 pb-4">
+          <Link href="/" className="flex items-center gap-2.5 group min-w-0">
             <TurioMascot
               mood={isEffectivelyOffline ? "offline" : "happy"}
-              size={44}
+              size={40}
               animate={!isEffectivelyOffline}
             />
-            <div>
-              <div className="font-display text-lg font-bold leading-none text-[#2A2522] group-hover:text-[#2F7D6D] transition">
-                YourFriendly<span className="text-[#2F7D6D]">Turio</span>
+            <div className="min-w-0">
+              <div className="font-display text-lg font-bold leading-none text-on-surface group-hover:text-primary transition truncate">
+                YourFriendly<span className="text-primary">Turio</span>
               </div>
-              <div className="text-[11px] font-bold text-[#8C7E73] mt-0.5">
-                Teaching Prep Buddy
+              <div className="text-[11px] font-semibold text-on-surface-variant mt-1">
+                Teaching prep workspace
               </div>
             </div>
           </Link>
@@ -83,16 +84,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <button
             type="button"
             onClick={() => setCreateOpen(true)}
-            className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#2F7D6D] px-4 py-3 text-sm font-bold text-white shadow-pill transition hover:bg-[#236154] active:translate-y-0.5 cursor-pointer"
+            className="flex w-full min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-4 py-2.5 text-sm font-bold text-on-primary shadow-pill transition hover:bg-primary-hover active:scale-[0.98] cursor-pointer"
           >
-            <Plus className="w-4 h-4 stroke-[2.6]" />
-            <span>Create New</span>
-            <Sparkles className="w-3.5 h-3.5 text-[#F4B942]" />
+            <Plus className="w-4 h-4 stroke-[2.5]" />
+            <span>Create new</span>
           </button>
         </div>
 
-        <nav className="flex-1 space-y-1 px-3 py-2 overflow-y-auto">
-          <p className="px-3 pb-1 text-[10px] font-extrabold uppercase tracking-wider text-[#9A8C81]">
+        <nav className="flex-1 space-y-1 px-3 py-2 overflow-y-auto" aria-label="Workspace navigation">
+          <p className="px-3.5 pb-1 text-[11px] font-bold text-on-surface-variant">
             Workspace
           </p>
           {PRIMARY_SIDEBAR.map((item) => {
@@ -102,47 +102,37 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <Link
                 key={item.href}
                 href={item.href}
+                aria-current={active ? "page" : undefined}
                 className={cn(
-                  "flex items-center justify-between gap-2 rounded-2xl px-3.5 py-2.5 text-sm font-bold transition",
+                  "flex min-h-11 items-center justify-between gap-2 rounded-full px-3.5 py-2 text-sm font-bold transition",
                   active
-                    ? item.href === "/studio"
-                      ? "bg-[#FFF6DF] text-[#7D5708] shadow-xs"
-                      : item.href === "/videos"
-                        ? "bg-[#FDF0F6] text-[#A63D6D]"
-                        : "bg-[#E7F4F0] text-[#246658]"
-                    : "text-[#5C524A] hover:bg-[#F7F0E6] hover:text-[#2A2522]"
+                    ? "bg-primary-container text-on-primary-container"
+                    : "text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface"
                 )}
               >
-                <span className="flex items-center gap-3">
-                  <Icon
-                    className={cn(
-                      "w-4 h-4",
-                      active && item.href === "/studio" && "text-[#C9880C]",
-                      active && item.href === "/videos" && "text-[#A63D6D]",
-                      active && item.href !== "/studio" && item.href !== "/videos" && "text-[#2F7D6D]"
-                    )}
-                  />
-                  <span>{item.label}</span>
+                <span className="flex items-center gap-3 min-w-0">
+                  <Icon className="w-[18px] h-[18px] shrink-0" />
+                  <span className="truncate">{item.label}</span>
                 </span>
-                {item.badge && (
+                {item.pill && (
                   <span
                     className={cn(
-                      "rounded-full px-2 py-0.5 text-[9px] font-extrabold tracking-wide",
-                      item.badge === "NEW"
-                        ? "bg-[#2F7D6D] text-white"
-                        : "bg-[#FDF0F6] border border-[#F5CBE0] text-[#A63D6D]"
+                      "rounded-full px-2 py-0.5 text-[10px] font-bold",
+                      item.pill === "New"
+                        ? "bg-secondary-container text-on-secondary-container"
+                        : "bg-berry-container text-on-berry-container"
                     )}
                   >
-                    {item.badge}
+                    {item.pill}
                   </span>
                 )}
               </Link>
             );
           })}
 
-          <div className="pt-4 mt-4 border-t border-[#F1E9DD]">
-            <p className="px-3 pb-1 text-[10px] font-extrabold uppercase tracking-wider text-[#9A8C81]">
-              Tools & Quality
+          <div className="pt-4 mt-4 border-t border-outline-variant/70">
+            <p className="px-3.5 pb-1 text-[11px] font-bold text-on-surface-variant">
+              System & feedback
             </p>
             {SECONDARY_LINKS.map((item) => {
               const Icon = item.icon;
@@ -151,19 +141,20 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 <Link
                   key={item.href}
                   href={item.href}
+                  aria-current={active ? "page" : undefined}
                   className={cn(
-                    "flex items-center justify-between gap-2 rounded-2xl px-3.5 py-2.5 text-sm font-bold transition",
+                    "flex min-h-11 items-center justify-between gap-2 rounded-full px-3.5 py-2 text-sm font-bold transition",
                     active
-                      ? "bg-[#FFF6DF] text-[#7D5708]"
-                      : "text-[#5C524A] hover:bg-[#F7F0E6] hover:text-[#2A2522]"
+                      ? "bg-primary-container text-on-primary-container"
+                      : "text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface"
                   )}
                 >
                   <span className="flex items-center gap-3">
-                    <Icon className="w-4 h-4" />
+                    <Icon className="w-[18px] h-[18px] shrink-0" />
                     {item.label}
                   </span>
                   {item.href === "/offline" && syncQueue.length > 0 && (
-                    <span className="rounded-full bg-[#F07F6B] px-2 py-0.5 text-[10px] font-extrabold text-white">
+                    <span className="rounded-full bg-coral text-on-coral px-2 py-0.5 text-[10px] font-bold">
                       {syncQueue.length}
                     </span>
                   )}
@@ -173,38 +164,37 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </div>
         </nav>
 
-        <div className="p-4 border-t border-[#EFE6DA]">
-          <div className="rounded-2xl bg-[#FFF6DF] border border-[#F5E0A3] p-3">
-            <div className="flex items-center justify-between mb-1.5">
-              <span className="text-xs font-extrabold text-[#7D5708] truncate">
+        <div className="p-4 border-t border-outline-variant space-y-2.5">
+          <div className="flex items-center justify-between gap-2">
+            <div className="min-w-0">
+              <div className="text-xs font-bold text-on-surface truncate">
                 {settings.studentName}
-              </span>
-              <span className="shrink-0 rounded-full bg-white px-2 py-0.5 text-[10px] font-extrabold text-[#C96A2E]">
-                {settings.streakDays}d streak
-              </span>
+              </div>
+              <div className="text-[11px] font-medium text-on-surface-variant">
+                {settings.streakDays}-day prep streak
+              </div>
             </div>
-            <StatusPill />
+            <ThemeToggle compact />
           </div>
+          <StatusPill />
         </div>
       </aside>
 
-      {/* Mobile Sticky Top Header */}
-      <header className="no-print sticky top-0 z-20 flex md:hidden items-center justify-between gap-2 border-b border-[#EFE6DA] bg-[#FFFBF5]/95 px-4 py-2.5 backdrop-blur-md">
+      {/* Mobile Sticky Translucent Header (Apple HIG control layer) */}
+      <header className="no-print turio-glass sticky top-0 z-20 flex md:hidden items-center justify-between gap-2 border-b px-4 py-2">
         <Link href="/" className="flex items-center gap-2 min-w-0">
-          <TurioMascot
-            mood={isEffectivelyOffline ? "offline" : "happy"}
-            size={34}
-          />
-          <span className="font-display text-base font-bold truncate text-[#2A2522]">
-            Turio<span className="text-[#2F7D6D]">.edu</span>
+          <TurioMascot mood={isEffectivelyOffline ? "offline" : "happy"} size={34} />
+          <span className="font-display text-base font-bold truncate text-on-surface">
+            Turio<span className="text-primary">.edu</span>
           </span>
         </Link>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5">
           <StatusPill compact />
+          <ThemeToggle compact />
           <button
             type="button"
             onClick={() => setCreateOpen(true)}
-            className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#2F7D6D] text-white shadow-pill active:translate-y-0.5 cursor-pointer"
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-on-primary shadow-pill active:scale-95 cursor-pointer"
             aria-label="Quick create"
           >
             <Plus className="w-5 h-5" />
@@ -213,70 +203,69 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </header>
 
       {/* Main Content */}
-      <main className="md:pl-64 pb-28 md:pb-12 min-h-screen">
-        <div className="mx-auto max-w-6xl px-4 py-5 sm:px-6 lg:px-8">
+      <main className="md:pl-64 pb-32 md:pb-12 min-h-screen">
+        <div className="mx-auto max-w-6xl px-4 py-5 sm:px-6 sm:py-6 lg:px-8 lg:py-8">
           {children}
         </div>
       </main>
 
-      {/* Mobile Fixed Bottom Tab Bar with Elevated Ask Turio Center Button */}
+      {/* Mobile Floating Liquid-Glass Bottom Navigation Dock */}
       <nav
-        className="no-print fixed inset-x-0 bottom-0 z-30 border-t border-[#EFE6DA] bg-white/95 backdrop-blur-md md:hidden pb-safe"
+        className="no-print fixed inset-x-3 bottom-3 z-30 md:hidden pb-safe pointer-events-none"
         aria-label="Primary mobile navigation"
       >
-        <div className="grid grid-cols-5 items-end px-2 pt-1.5">
-          <Link
-            href="/"
-            className={cn(
-              "flex flex-col items-center justify-center gap-1 py-1.5 text-[11px] font-bold transition",
-              isActive("/") ? "text-[#2F7D6D]" : "text-[#7A6F66]"
-            )}
-          >
-            <span className={cn("flex h-7 w-10 items-center justify-center rounded-xl", isActive("/") && "bg-[#E7F4F0]")}>
-              <Home className="w-[18px] h-[18px]" />
-            </span>
-            <span className="leading-none">Home</span>
-          </Link>
+        <div className="turio-glass pointer-events-auto mx-auto max-w-md rounded-full border px-2 py-1.5 shadow-float grid grid-cols-5 items-center">
+          {[
+            { href: "/", label: "Home", icon: Home, active: isActive("/") },
+            { href: "/plans", label: "Plans", icon: BookOpenCheck, active: isActive("/plans") },
+          ].map((item) => {
+            const Icon = item.icon;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={item.active ? "page" : undefined}
+                className={cn(
+                  "flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-full text-[11px] font-bold transition",
+                  item.active
+                    ? "bg-primary-container text-on-primary-container"
+                    : "text-on-surface-variant"
+                )}
+              >
+                <Icon className="w-[18px] h-[18px]" />
+                <span className="leading-none">{item.label}</span>
+              </Link>
+            );
+          })}
 
-          <Link
-            href="/plans"
-            className={cn(
-              "flex flex-col items-center justify-center gap-1 py-1.5 text-[11px] font-bold transition",
-              isActive("/plans") ? "text-[#2F7D6D]" : "text-[#7A6F66]"
-            )}
-          >
-            <span className={cn("flex h-7 w-10 items-center justify-center rounded-xl", isActive("/plans") && "bg-[#E7F4F0]")}>
-              <BookOpenCheck className="w-[18px] h-[18px]" />
-            </span>
-            <span className="leading-none">Plans</span>
-          </Link>
-
-          {/* Elevated Center Ask Turio CTA */}
+          {/* Center Ask Turio Action */}
           <Link
             href="/studio"
-            className="flex flex-col items-center justify-center -mt-5 pb-1 text-[11px] font-extrabold text-[#2F7D6D]"
+            aria-current={isActive("/studio") ? "page" : undefined}
+            aria-label="Ask Turio"
+            className="flex flex-col items-center justify-center"
           >
             <span
               className={cn(
-                "flex h-13 w-13 items-center justify-center rounded-2xl bg-[#2F7D6D] text-white border-4 border-white shadow-float transition active:scale-95",
-                isActive("/studio") && "bg-[#236154] animate-turio-glow"
+                "flex h-12 w-12 items-center justify-center rounded-full bg-primary text-on-primary shadow-pill transition active:scale-95",
+                isActive("/studio") && "ring-2 ring-primary ring-offset-2 ring-offset-surface"
               )}
             >
-              <Sparkles className="w-6 h-6 text-[#F4B942]" />
+              <Sparkles className="w-5 h-5" />
             </span>
-            <span className="mt-0.5 leading-none">Ask Turio</span>
           </Link>
 
           <Link
             href="/slides"
+            aria-current={isActive("/slides") ? "page" : undefined}
             className={cn(
-              "flex flex-col items-center justify-center gap-1 py-1.5 text-[11px] font-bold transition",
-              isActive("/slides") ? "text-[#6355C7]" : "text-[#7A6F66]"
+              "flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-full text-[11px] font-bold transition",
+              isActive("/slides")
+                ? "bg-tertiary-container text-on-tertiary-container"
+                : "text-on-surface-variant"
             )}
           >
-            <span className={cn("flex h-7 w-10 items-center justify-center rounded-xl", isActive("/slides") && "bg-[#EFEFFD]")}>
-              <Presentation className="w-[18px] h-[18px]" />
-            </span>
+            <Presentation className="w-[18px] h-[18px]" />
             <span className="leading-none">Slides</span>
           </Link>
 
@@ -284,54 +273,53 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             type="button"
             onClick={() => setMoreOpen(true)}
             className={cn(
-              "flex flex-col items-center justify-center gap-1 py-1.5 text-[11px] font-bold transition cursor-pointer",
+              "relative flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-full text-[11px] font-bold transition cursor-pointer",
               isActive("/demos") || isActive("/videos") || isActive("/library") || isActive("/offline") || isActive("/evaluate")
-                ? "text-[#2F7D6D]"
-                : "text-[#7A6F66]"
+                ? "bg-primary-container text-on-primary-container"
+                : "text-on-surface-variant"
             )}
+            aria-label="More studios and tools"
           >
-            <span className="relative flex h-7 w-10 items-center justify-center rounded-xl">
-              <Grid2x2 className="w-[18px] h-[18px]" />
-              {syncQueue.length > 0 && (
-                <span className="absolute top-0.5 right-1.5 h-2 w-2 rounded-full bg-[#F07F6B]" />
-              )}
-            </span>
+            <Grid2x2 className="w-[18px] h-[18px]" />
             <span className="leading-none">More</span>
+            {syncQueue.length > 0 && (
+              <span className="absolute top-1.5 right-3 h-2 w-2 rounded-full bg-coral" />
+            )}
           </button>
         </div>
       </nav>
 
       {/* Mobile "More" Drawer Sheet */}
       {moreOpen && (
-        <div className="fixed inset-0 z-50 flex items-end md:hidden">
+        <div className="fixed inset-0 z-50 flex items-end md:hidden" role="dialog" aria-modal="true" aria-label="More studios and tools">
           <div
-            className="absolute inset-0 bg-[#2A2522]/40 backdrop-blur-xs"
+            className="absolute inset-0 bg-black/45 backdrop-blur-[2px]"
             onClick={() => setMoreOpen(false)}
           />
-          <div className="animate-turio-slide-up relative w-full rounded-t-3xl border-t border-[#EFE6DA] bg-[#FFFBF5] p-5 pb-safe shadow-cozy-lg">
-            <div className="mx-auto mb-3 h-1.5 w-12 rounded-full bg-[#DFD4C5]" />
+          <div className="animate-turio-slide-up relative w-full rounded-t-[28px] border-t border-outline-variant bg-surface p-5 pb-safe shadow-float">
+            <div className="mx-auto mb-3 h-1.5 w-12 rounded-full bg-outline-variant" />
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2.5">
                 <TurioMascot mood="happy" size={38} />
                 <div>
-                  <div className="font-display text-lg font-bold text-[#2A2522]">
-                    More Studios & Tools
+                  <div className="font-display text-lg font-bold text-on-surface">
+                    More studios & tools
                   </div>
-                  <div className="text-[11px] font-bold text-[#8C7E73]">
-                    Everything in one cute workspace
+                  <div className="text-xs text-on-surface-variant">
+                    Everything in one workspace
                   </div>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setMoreOpen(false)}
-                className="rounded-full p-2 text-[#6D625A] hover:bg-[#EFE6DA] cursor-pointer"
+                className="flex h-10 w-10 items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container cursor-pointer"
                 aria-label="Close menu"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <div className="grid grid-cols-1 gap-2">
+            <div className="space-y-2">
               {MORE_DRAWER_LINKS.map((item) => {
                 const Icon = item.icon;
                 return (
@@ -339,16 +327,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     key={item.href}
                     href={item.href}
                     onClick={() => setMoreOpen(false)}
-                    className="flex items-center gap-3.5 rounded-2xl border border-[#EFE6DA] bg-white p-3.5 transition hover:border-[#2F7D6D]"
+                    className="flex min-h-14 items-center gap-3.5 rounded-2xl border border-outline-variant/80 bg-surface-container-lowest p-3 transition hover:bg-surface-container-low"
                   >
-                    <span className={cn("flex h-10 w-10 shrink-0 items-center justify-center rounded-xl", item.bg, item.text)}>
+                    <span className={cn("flex h-10 w-10 shrink-0 items-center justify-center rounded-xl", item.box)}>
                       <Icon className="w-5 h-5" />
                     </span>
                     <div className="min-w-0 flex-1">
-                      <div className="font-display text-sm font-bold text-[#2A2522]">
+                      <div className="font-display text-sm font-bold text-on-surface">
                         {item.label}
                       </div>
-                      <div className="text-[11px] font-medium text-[#6D625A]">
+                      <div className="text-xs text-on-surface-variant">
                         {item.desc}
                       </div>
                     </div>

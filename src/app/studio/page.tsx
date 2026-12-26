@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { TurioMascot } from "@/components/TurioMascot";
 import { SlideCanvas } from "@/components/SlideCanvas";
+import { Badge, Button, Card, FieldLabel, fieldBaseClass } from "@/components/ui";
 import { useWorkspace } from "@/context/WorkspaceContext";
 import { useToast } from "@/components/ToastProvider";
 import {
@@ -45,13 +46,13 @@ const STARTER_PROMPTS = [
   {
     label: "Photosynthesis (Grade 7 • 4As)",
     prompt:
-      "Make a fun Grade 7 Science lesson about Photosynthesis using DepEd 4As, a colorful slide deck, a 30-min demo script, and short example videos showing how plants eat!",
+      "Make a fun Grade 7 Science lesson about Photosynthesis using DepEd 4As, a slide deck, a 30-min demo script, and short example videos showing how plants eat.",
     subject: "Science",
     grade: "Grade 7",
     template: "4as" as TemplateId,
   },
   {
-    label: "Similar Fractions (Grade 4 • 5Es)",
+    label: "Similar fractions (Grade 4 • 5Es)",
     prompt:
       "Create a bilingual Grade 4 Math lesson on Adding Similar Fractions using bibingka and pizza examples, simple slides, and playful elementary short videos.",
     subject: "Mathematics",
@@ -59,7 +60,7 @@ const STARTER_PROMPTS = [
     template: "5es" as TemplateId,
   },
   {
-    label: "Figures of Speech (Grade 10 • DLP)",
+    label: "Figures of speech (Grade 10 • DLP)",
     prompt:
       "Build a Grade 10 English DLP lesson on Simile, Metaphor, and Personification with catchy high-school examples, slides, and short clip storyboards.",
     subject: "English",
@@ -88,7 +89,7 @@ function inferTopicFromPrompt(text: string): string {
       .trim()
       .slice(0, 64);
   }
-  return cleaned.split(/[,.!?]/)[0].trim().slice(0, 56) || "My Lesson Topic";
+  return cleaned.split(/[,.!?]/)[0].trim().slice(0, 56) || "My lesson topic";
 }
 
 function StudioInner() {
@@ -106,7 +107,6 @@ function StudioInner() {
     "High School"
   );
 
-  // Output toggles
   const [wantPlan, setWantPlan] = useState(true);
   const [wantSlides, setWantSlides] = useState(true);
   const [wantDemoScript, setWantDemoScript] = useState(true);
@@ -118,7 +118,6 @@ function StudioInner() {
   const [bundle, setBundle] = useState<GeneratedBundle | null>(null);
   const [activeTab, setActiveTab] = useState<"plan" | "slides" | "demo" | "videos">("plan");
 
-  // Prefill from Home prompt bar query params
   useEffect(() => {
     const q = searchParams.get("q");
     const vid = searchParams.get("videos");
@@ -134,21 +133,17 @@ function StudioInner() {
     setSubject(s.subject);
     setGradeLevel(s.grade);
     setTemplateId(s.template);
-    setVideoAudience(
-      s.grade.includes("1") || s.grade.includes("2") || s.grade.includes("3") || s.grade.includes("4") || s.grade.includes("5") || s.grade.includes("6")
-        ? "Elementary"
-        : "High School"
-    );
+    setVideoAudience(["Grade 1", "Grade 2", "Grade 3", "Grade 4", "Grade 5", "Grade 6"].includes(s.grade) ? "Elementary" : "High School");
   };
 
   const handleGenerate = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!prompt.trim()) {
-      notify("Tell Turio what topic you'd like to teach first! 🌱", "warning");
+      notify("Tell Turio what topic you'd like to teach first.", "warning");
       return;
     }
     if (!wantPlan && !wantSlides && !wantDemoScript && !wantDemoVideo && !wantExampleVideos) {
-      notify("Pick at least one output for Turio to prepare!", "warning");
+      notify("Choose at least one output for Turio to prepare.", "warning");
       return;
     }
 
@@ -164,7 +159,7 @@ function StudioInner() {
       let demoDoc: DemoScriptDoc | undefined;
 
       if (wantPlan) {
-        setStepText("Drafting your structured lesson plan...");
+        setStepText("Drafting lesson plan...");
         const res = await generateLessonPlanAI(
           {
             kind: "lesson_plan",
@@ -200,7 +195,7 @@ function StudioInner() {
       }
 
       if (wantSlides) {
-        setStepText("Designing your editable PPT slide deck...");
+        setStepText("Designing slide deck...");
         const res = await generatePresentationAI(
           {
             kind: "presentation",
@@ -219,7 +214,7 @@ function StudioInner() {
         deckDoc = {
           id: createId("slides"),
           type: "presentation",
-          title: `${topic} — Slide Deck`,
+          title: `${topic} — Slide deck`,
           description: `7-slide ${themeId} deck linked from Ask Turio`,
           folderId,
           tags: [subject, gradeLevel, "Turio Bundle"],
@@ -236,7 +231,7 @@ function StudioInner() {
       }
 
       if (wantDemoScript) {
-        setStepText("Timing your teaching demo script...");
+        setStepText("Timing demo script...");
         const res = await generateDemoScriptAI(
           {
             kind: "demo_script",
@@ -256,8 +251,8 @@ function StudioInner() {
         demoDoc = {
           id: createId("demo"),
           type: "demo_script",
-          title: `${topic} — 30m Demo Script`,
-          description: `Timed script & checklist from Ask Turio`,
+          title: `${topic} — 30m demo script`,
+          description: "Timed script & checklist from Ask Turio",
           folderId,
           tags: ["Demo Prep", subject, "Turio Bundle"],
           favorite: false,
@@ -285,16 +280,8 @@ function StudioInner() {
         includeExampleVideos: wantExampleVideos,
         videoAudience,
       });
-      setActiveTab(
-        planDoc
-          ? "plan"
-          : deckDoc
-            ? "slides"
-            : demoDoc
-              ? "demo"
-              : "videos"
-      );
-      notify("Your teaching bundle is ready & saved! 🎉", "sparkle");
+      setActiveTab(planDoc ? "plan" : deckDoc ? "slides" : demoDoc ? "demo" : "videos");
+      notify("Your teaching bundle is ready and saved offline.", "sparkle");
     } finally {
       setGenerating(false);
       setStepText("");
@@ -303,288 +290,255 @@ function StudioInner() {
 
   return (
     <div className="max-w-5xl mx-auto space-y-6">
-      {/* Header Banner */}
-      <section className="rounded-[2rem] border-2 border-[#EFE6DA] bg-turio-hero p-5 sm:p-7 shadow-cozy">
+      <section className="rounded-[28px] border border-outline-variant/80 bg-turio-hero p-5 sm:p-7 shadow-card">
         <div className="flex flex-col sm:flex-row sm:items-center gap-4">
           <TurioMascot
             mood={generating ? "thinking" : bundle ? "cheering" : "waving"}
-            size={84}
+            size={80}
             animate
           />
           <div className="space-y-1.5 flex-1">
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-white border border-[#EFE6DA] px-3 py-1 text-[11px] font-extrabold text-[#2F7D6D]">
-              <Sparkles className="w-3.5 h-3.5 text-[#F4B942]" />
-              <span>Prompt-First Workspace</span>
-            </div>
-            <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#2A2522]">
-              Ask Turio — One Prompt, Everything Ready
+            <Badge tone="primary">
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>Prompt-first workspace</span>
+            </Badge>
+            <h1 className="font-display text-2xl sm:text-3xl font-bold text-on-surface">
+              Ask Turio — one prompt, full prep kit
             </h1>
-            <p className="text-xs sm:text-sm font-medium text-[#6D625A] leading-relaxed">
-              Send your lesson details once. Turio creates your editable{" "}
-              <strong className="text-[#2F7D6D]">Lesson Plan</strong>,{" "}
-              <strong className="text-[#6355C7]">PPT Slides</strong>,{" "}
-              <strong className="text-[#D15B47]">Demo Script</strong>, plus optional{" "}
-              <strong className="text-[#A63D6D]">Demo & Short Example Video</strong>{" "}
-              storyboards — no video editing needed!
+            <p className="text-sm text-on-surface-variant leading-relaxed max-w-[65ch]">
+              Send your topic details once to generate a linked lesson plan, slide deck,
+              demo script, and optional video storyboard plan with no video editing required.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Prompt Composer Card */}
-      <form
-        onSubmit={handleGenerate}
-        className="rounded-3xl border-2 border-[#EFE6DA] bg-white p-5 sm:p-6 shadow-cozy space-y-5"
-      >
-        {/* Starter Chips */}
-        <div className="space-y-2">
-          <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#8C7E73]">
-            Try a sample prompt
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {STARTER_PROMPTS.map((s) => (
-              <button
-                type="button"
-                key={s.label}
-                onClick={() => applyStarter(s)}
-                className="rounded-full border border-[#EFE6DA] bg-[#FFFBF5] px-3.5 py-1.5 text-xs font-bold text-[#5C524A] transition hover:border-[#2F7D6D] hover:bg-[#E7F4F0] hover:text-[#1F5E50] cursor-pointer"
-              >
-                ✨ {s.label}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Main Prompt Input */}
-        <div className="relative">
-          <textarea
-            rows={4}
-            value={prompt}
-            onChange={(e) => setPrompt(e.target.value)}
-            placeholder="Hi Turio! I need to teach Grade 6 Science about the Solar System. Please prepare a 4As lesson plan, a cute slide deck, a 30-min demo script, and short fun example videos for my students..."
-            className="w-full rounded-3xl border-2 border-[#EFE6DA] bg-[#FFFBF5] p-4 sm:p-5 text-sm sm:text-base font-semibold text-[#2A2522] placeholder:text-[#A89C92] focus:border-[#2F7D6D] focus:bg-white focus:outline-none transition resize-none"
-          />
-        </div>
-
-        {/* Output Toggles */}
-        <div className="space-y-2.5">
-          <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#8C7E73]">
-            Choose what Turio prepares for you
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
-            {[
-              {
-                label: "Lesson Plan",
-                sub: `${templateId.toUpperCase()} editable`,
-                checked: wantPlan,
-                toggle: () => setWantPlan((v) => !v),
-                icon: BookOpenCheck,
-                activeCls: "border-[#2F7D6D] bg-[#E7F4F0] text-[#1F5E50]",
-              },
-              {
-                label: "PPT Slides",
-                sub: "7 slides + PPTX",
-                checked: wantSlides,
-                toggle: () => setWantSlides((v) => !v),
-                icon: Presentation,
-                activeCls: "border-[#7C6EE6] bg-[#EFEFFD] text-[#4539A5]",
-              },
-              {
-                label: "Demo Script",
-                sub: "30m timed cues",
-                checked: wantDemoScript,
-                toggle: () => setWantDemoScript((v) => !v),
-                icon: Mic,
-                activeCls: "border-[#F07F6B] bg-[#FFECE8] text-[#A23E2B]",
-              },
-              {
-                label: "Demo Video",
-                sub: "Full topic • UI",
-                checked: wantDemoVideo,
-                toggle: () => setWantDemoVideo((v) => !v),
-                icon: Clapperboard,
-                activeCls: "border-[#DF6C9F] bg-[#FDF0F6] text-[#9A2F61]",
-              },
-              {
-                label: "Short Clips",
-                sub: "Per example • UI",
-                checked: wantExampleVideos,
-                toggle: () => setWantExampleVideos((v) => !v),
-                icon: Film,
-                activeCls: "border-[#F4B942] bg-[#FFF6DF] text-[#7D5708]",
-              },
-            ].map((item) => {
-              const Icon = item.icon;
-              return (
+      <Card className="p-5 sm:p-6">
+        <form onSubmit={handleGenerate} className="space-y-5">
+          <div className="space-y-2">
+            <p className="text-xs font-bold text-on-surface-variant">
+              Try an example prompt
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {STARTER_PROMPTS.map((s) => (
                 <button
                   type="button"
-                  key={item.label}
-                  onClick={item.toggle}
-                  className={cn(
-                    "flex items-center gap-2.5 rounded-2xl border-2 px-3 py-3 text-left transition cursor-pointer",
-                    item.checked
-                      ? item.activeCls
-                      : "border-[#EFE6DA] bg-white text-[#8C7E73] opacity-75 hover:opacity-100"
-                  )}
+                  key={s.label}
+                  onClick={() => applyStarter(s)}
+                  className="min-h-9 rounded-full border border-outline-variant bg-surface-container-low px-3.5 py-1.5 text-xs font-bold text-on-surface transition hover:bg-primary-container hover:text-on-primary-container hover:border-primary/30 cursor-pointer"
                 >
-                  <Icon className="w-4 h-4 shrink-0" />
-                  <div className="min-w-0 flex-1">
-                    <div className="text-xs font-extrabold leading-tight truncate">
-                      {item.label}
-                    </div>
-                    <div className="text-[10px] font-bold opacity-80 truncate">
-                      {item.sub}
-                    </div>
-                  </div>
-                  <span
+                  {s.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <FieldLabel htmlFor="studio-prompt">
+              Lesson topic & details
+            </FieldLabel>
+            <textarea
+              id="studio-prompt"
+              rows={4}
+              value={prompt}
+              onChange={(e) => setPrompt(e.target.value)}
+              placeholder="Hi Turio! I need to teach Grade 6 Science about the Solar System. Please prepare a 4As lesson plan, a slide deck, a 30-min demo script, and short engaging example videos..."
+              className={cn(fieldBaseClass, "rounded-3xl p-4 sm:text-base resize-none")}
+            />
+          </div>
+
+          <div className="space-y-2.5">
+            <p className="text-xs font-bold text-on-surface-variant">
+              Outputs to include
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+              {[
+                {
+                  label: "Lesson plan",
+                  sub: `${templateId.toUpperCase()} editable`,
+                  checked: wantPlan,
+                  toggle: () => setWantPlan((v) => !v),
+                  icon: BookOpenCheck,
+                  activeCls: "bg-primary-container text-on-primary-container border-primary/35",
+                },
+                {
+                  label: "PPT slides",
+                  sub: "7 slides + PPTX",
+                  checked: wantSlides,
+                  toggle: () => setWantSlides((v) => !v),
+                  icon: Presentation,
+                  activeCls: "bg-tertiary-container text-on-tertiary-container border-tertiary/35",
+                },
+                {
+                  label: "Demo script",
+                  sub: "30m timed cues",
+                  checked: wantDemoScript,
+                  toggle: () => setWantDemoScript((v) => !v),
+                  icon: Mic,
+                  activeCls: "bg-coral-container text-on-coral-container border-coral/35",
+                },
+                {
+                  label: "Demo video",
+                  sub: "Full topic (UI)",
+                  checked: wantDemoVideo,
+                  toggle: () => setWantDemoVideo((v) => !v),
+                  icon: Clapperboard,
+                  activeCls: "bg-berry-container text-on-berry-container border-berry/35",
+                },
+                {
+                  label: "Short clips",
+                  sub: "Per example (UI)",
+                  checked: wantExampleVideos,
+                  toggle: () => setWantExampleVideos((v) => !v),
+                  icon: Film,
+                  activeCls: "bg-secondary-container text-on-secondary-container border-secondary/35",
+                },
+              ].map((item) => {
+                const Icon = item.icon;
+                return (
+                  <button
+                    type="button"
+                    key={item.label}
+                    aria-pressed={item.checked}
+                    onClick={item.toggle}
                     className={cn(
-                      "h-4 w-4 rounded-full border-2 flex items-center justify-center shrink-0",
-                      item.checked ? "border-current bg-current" : "border-[#D4C9BC]"
+                      "flex min-h-14 items-center gap-2.5 rounded-2xl border px-3 py-2.5 text-left transition cursor-pointer",
+                      item.checked
+                        ? item.activeCls
+                        : "border-outline-variant bg-surface-container-low text-on-surface-variant opacity-80 hover:opacity-100"
                     )}
                   >
-                    {item.checked && <span className="h-1.5 w-1.5 rounded-full bg-white" />}
-                  </span>
-                </button>
-              );
-            })}
+                    <Icon className="w-4 h-4 shrink-0" />
+                    <div className="min-w-0 flex-1">
+                      <div className="text-xs font-bold leading-tight truncate">{item.label}</div>
+                      <div className="text-[11px] opacity-80 truncate">{item.sub}</div>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
           </div>
-        </div>
 
-        {/* Compact Settings Row */}
-        <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 pt-1">
-          <div className="space-y-1">
-            <label className="text-[10px] font-extrabold uppercase text-[#8C7E73]">
-              Subject
-            </label>
-            <input
-              list="studio-subjects"
-              value={subject}
-              onChange={(e) => setSubject(e.target.value)}
-              className="w-full rounded-xl border border-[#EFE6DA] bg-[#FFFBF5] px-3 py-2 text-xs font-bold"
-            />
-            <datalist id="studio-subjects">
-              {SUBJECT_SUGGESTIONS.map((s) => (
-                <option key={s} value={s} />
-              ))}
-            </datalist>
-          </div>
-          <div className="space-y-1">
-            <label className="text-[10px] font-extrabold uppercase text-[#8C7E73]">
-              Grade Level
-            </label>
-            <input
-              list="studio-grades"
-              value={gradeLevel}
-              onChange={(e) => setGradeLevel(e.target.value)}
-              className="w-full rounded-xl border border-[#EFE6DA] bg-[#FFFBF5] px-3 py-2 text-xs font-bold"
-            />
-            <datalist id="studio-grades">
-              {GRADE_LEVEL_SUGGESTIONS.map((g) => (
-                <option key={g} value={g} />
-              ))}
-            </datalist>
-          </div>
-          <div className="space-y-1">
-            <label className="text-[10px] font-extrabold uppercase text-[#8C7E73]">
-              Plan Format
-            </label>
-            <select
-              value={templateId}
-              onChange={(e) => setTemplateId(e.target.value as TemplateId)}
-              className="w-full rounded-xl border border-[#EFE6DA] bg-[#FFFBF5] px-2.5 py-2 text-xs font-bold"
-            >
-              {LESSON_TEMPLATES.map((t) => (
-                <option key={t.id} value={t.id}>
-                  {t.shortName} ({t.category === "DepEd" ? "DepEd" : "Gen"})
-                </option>
-              ))}
-            </select>
-          </div>
-          <div className="space-y-1">
-            <label className="text-[10px] font-extrabold uppercase text-[#8C7E73]">
-              Slide Theme
-            </label>
-            <select
-              value={themeId}
-              onChange={(e) => setThemeId(e.target.value as SlideThemeId)}
-              className="w-full rounded-xl border border-[#EFE6DA] bg-[#FFFBF5] px-2.5 py-2 text-xs font-bold"
-            >
-              {SLIDE_THEMES.map((t) => (
-                <option key={t.id} value={t.id}>
-                  {t.name}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div className="space-y-1 col-span-2 sm:col-span-1">
-            <label className="text-[10px] font-extrabold uppercase text-[#8C7E73]">
-              Video Vibe
-            </label>
-            <select
-              value={videoAudience}
-              onChange={(e) =>
-                setVideoAudience(e.target.value as "Elementary" | "High School")
-              }
-              className="w-full rounded-xl border border-[#EFE6DA] bg-[#FDF0F6] px-2.5 py-2 text-xs font-bold text-[#9A2F61]"
-            >
-              <option value="Elementary">Elementary (Playful)</option>
-              <option value="High School">High School (Dynamic)</option>
-            </select>
-          </div>
-        </div>
-
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
-          <div className="flex items-center gap-2">
-            {(["English", "Filipino", "Bilingual"] as LanguageOption[]).map((l) => (
-              <button
-                type="button"
-                key={l}
-                onClick={() => setLanguage(l)}
-                className={cn(
-                  "rounded-full border px-3 py-1 text-[11px] font-extrabold cursor-pointer",
-                  language === l
-                    ? "bg-[#FFF6DF] border-[#F4B942] text-[#7D5708]"
-                    : "bg-white border-[#EFE6DA] text-[#6D625A]"
-                )}
+          <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
+            <div>
+              <FieldLabel htmlFor="studio-subject">Subject</FieldLabel>
+              <input
+                id="studio-subject"
+                list="studio-subjects"
+                value={subject}
+                onChange={(e) => setSubject(e.target.value)}
+                className={fieldBaseClass}
+              />
+              <datalist id="studio-subjects">
+                {SUBJECT_SUGGESTIONS.map((s) => <option key={s} value={s} />)}
+              </datalist>
+            </div>
+            <div>
+              <FieldLabel htmlFor="studio-grade">Grade level</FieldLabel>
+              <input
+                id="studio-grade"
+                list="studio-grades"
+                value={gradeLevel}
+                onChange={(e) => setGradeLevel(e.target.value)}
+                className={fieldBaseClass}
+              />
+              <datalist id="studio-grades">
+                {GRADE_LEVEL_SUGGESTIONS.map((g) => <option key={g} value={g} />)}
+              </datalist>
+            </div>
+            <div>
+              <FieldLabel htmlFor="studio-template">Template</FieldLabel>
+              <select
+                id="studio-template"
+                value={templateId}
+                onChange={(e) => setTemplateId(e.target.value as TemplateId)}
+                className={fieldBaseClass}
               >
-                {l}
-              </button>
-            ))}
+                {LESSON_TEMPLATES.map((t) => (
+                  <option key={t.id} value={t.id}>
+                    {t.shortName} ({t.category === "DepEd" ? "DepEd" : "Gen"})
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <FieldLabel htmlFor="studio-theme">Slide theme</FieldLabel>
+              <select
+                id="studio-theme"
+                value={themeId}
+                onChange={(e) => setThemeId(e.target.value as SlideThemeId)}
+                className={fieldBaseClass}
+              >
+                {SLIDE_THEMES.map((t) => (
+                  <option key={t.id} value={t.id}>{t.name}</option>
+                ))}
+              </select>
+            </div>
+            <div className="col-span-2 sm:col-span-1">
+              <FieldLabel htmlFor="studio-vibe">Video vibe</FieldLabel>
+              <select
+                id="studio-vibe"
+                value={videoAudience}
+                onChange={(e) => setVideoAudience(e.target.value as "Elementary" | "High School")}
+                className={fieldBaseClass}
+              >
+                <option value="Elementary">Elementary</option>
+                <option value="High School">High school</option>
+              </select>
+            </div>
           </div>
 
-          <button
-            type="submit"
-            disabled={generating}
-            className="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#2F7D6D] px-6 py-3.5 text-sm font-bold text-white shadow-pill transition hover:bg-[#236154] active:translate-y-0.5 disabled:opacity-65 cursor-pointer"
-          >
-            {generating ? (
-              <>
-                <Loader2 className="w-4 h-4 animate-spin" />
-                <span>{stepText || "Turio is preparing..."}</span>
-              </>
-            ) : (
-              <>
-                <Send className="w-4 h-4" />
-                <span>Send to Turio & Build Bundle</span>
-                <Wand2 className="w-4 h-4 text-[#F4B942]" />
-              </>
-            )}
-          </button>
-        </div>
-      </form>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+            <div className="flex items-center gap-1.5" role="group" aria-label="Language">
+              {(["English", "Filipino", "Bilingual"] as LanguageOption[]).map((l) => (
+                <button
+                  type="button"
+                  key={l}
+                  aria-pressed={language === l}
+                  onClick={() => setLanguage(l)}
+                  className={cn(
+                    "min-h-9 rounded-full px-3.5 py-1.5 text-xs font-bold transition cursor-pointer",
+                    language === l
+                      ? "bg-secondary-container text-on-secondary-container"
+                      : "bg-surface-container-low text-on-surface-variant hover:text-on-surface"
+                  )}
+                >
+                  {l}
+                </button>
+              ))}
+            </div>
 
-      {/* Generated Bundle Result Tabs */}
+            <Button type="submit" size="lg" disabled={generating}>
+              {generating ? (
+                <>
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                  <span>{stepText || "Preparing bundle..."}</span>
+                </>
+              ) : (
+                <>
+                  <Send className="w-4 h-4" />
+                  <span>Build bundle</span>
+                  <Wand2 className="w-4 h-4 opacity-90" />
+                </>
+              )}
+            </Button>
+          </div>
+        </form>
+      </Card>
+
       {bundle && (
-        <section className="animate-turio-slide-up rounded-3xl border-2 border-[#C7E5DC] bg-white p-5 sm:p-6 shadow-cozy space-y-5">
+        <Card className="animate-turio-slide-up p-5 sm:p-6 space-y-5 border-primary/30">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <CheckCircle2 className="w-6 h-6 text-[#2F7D6D] shrink-0" />
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary-container text-on-primary-container">
+                <CheckCircle2 className="w-5 h-5" />
+              </span>
               <div>
-                <h2 className="font-display text-xl font-bold text-[#2A2522]">
-                  Your Turio Bundle Is Ready!
+                <h2 className="font-display text-xl font-bold text-on-surface">
+                  Your bundle is ready
                 </h2>
-                <p className="text-xs font-medium text-[#6D625A]">
-                  Saved automatically in your offline workspace library.
+                <p className="text-xs text-on-surface-variant">
+                  Saved automatically in your offline library.
                 </p>
               </div>
             </div>
@@ -594,11 +548,11 @@ function StudioInner() {
                   type="button"
                   onClick={() => setActiveTab("plan")}
                   className={cn(
-                    "shrink-0 rounded-full px-3.5 py-1.5 text-xs font-extrabold cursor-pointer",
-                    activeTab === "plan" ? "bg-[#2F7D6D] text-white" : "bg-[#E7F4F0] text-[#246658]"
+                    "min-h-9 shrink-0 rounded-full px-3.5 py-1.5 text-xs font-bold cursor-pointer",
+                    activeTab === "plan" ? "bg-primary text-on-primary" : "bg-surface-container-low text-on-surface-variant"
                   )}
                 >
-                  Lesson Plan
+                  Lesson plan
                 </button>
               )}
               {bundle.deck && (
@@ -606,11 +560,11 @@ function StudioInner() {
                   type="button"
                   onClick={() => setActiveTab("slides")}
                   className={cn(
-                    "shrink-0 rounded-full px-3.5 py-1.5 text-xs font-extrabold cursor-pointer",
-                    activeTab === "slides" ? "bg-[#7C6EE6] text-white" : "bg-[#EFEFFD] text-[#4539A5]"
+                    "min-h-9 shrink-0 rounded-full px-3.5 py-1.5 text-xs font-bold cursor-pointer",
+                    activeTab === "slides" ? "bg-primary text-on-primary" : "bg-surface-container-low text-on-surface-variant"
                   )}
                 >
-                  PPT Slides
+                  Slide deck
                 </button>
               )}
               {bundle.demo && (
@@ -618,11 +572,11 @@ function StudioInner() {
                   type="button"
                   onClick={() => setActiveTab("demo")}
                   className={cn(
-                    "shrink-0 rounded-full px-3.5 py-1.5 text-xs font-extrabold cursor-pointer",
-                    activeTab === "demo" ? "bg-[#F07F6B] text-white" : "bg-[#FFECE8] text-[#B94C38]"
+                    "min-h-9 shrink-0 rounded-full px-3.5 py-1.5 text-xs font-bold cursor-pointer",
+                    activeTab === "demo" ? "bg-primary text-on-primary" : "bg-surface-container-low text-on-surface-variant"
                   )}
                 >
-                  Demo Script
+                  Demo script
                 </button>
               )}
               {(bundle.includeDemoVideo || bundle.includeExampleVideos) && (
@@ -630,59 +584,53 @@ function StudioInner() {
                   type="button"
                   onClick={() => setActiveTab("videos")}
                   className={cn(
-                    "shrink-0 rounded-full px-3.5 py-1.5 text-xs font-extrabold cursor-pointer",
-                    activeTab === "videos" ? "bg-[#C74A83] text-white" : "bg-[#FDF0F6] text-[#9A2F61]"
+                    "min-h-9 shrink-0 rounded-full px-3.5 py-1.5 text-xs font-bold cursor-pointer",
+                    activeTab === "videos" ? "bg-primary text-on-primary" : "bg-surface-container-low text-on-surface-variant"
                   )}
                 >
-                  Video Plan
+                  Video plan
                 </button>
               )}
             </div>
           </div>
 
           {activeTab === "plan" && bundle.plan && (
-            <div className="rounded-2xl bg-[#FFFBF5] border border-[#EFE6DA] p-4 space-y-3">
-              <div className="flex flex-wrap items-center justify-between gap-2">
+            <Card tone="low" className="p-4 sm:p-5 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <h3 className="font-display text-lg font-bold text-[#2F7D6D]">
+                  <h3 className="font-display text-lg font-bold text-on-surface">
                     {bundle.plan.title}
                   </h3>
-                  <p className="text-xs font-semibold text-[#6D625A]">
+                  <p className="text-xs text-on-surface-variant">
                     {bundle.plan.content.objectives.length} objectives •{" "}
-                    {bundle.plan.content.sections.length} structured sections •{" "}
+                    {bundle.plan.content.sections.length} sections •{" "}
                     {bundle.plan.content.durationMinutes} min
                   </p>
                 </div>
-                <Link
-                  href={`/plans/${bundle.plan.id}`}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#2F7D6D] px-4 py-2 text-xs font-bold text-white"
-                >
-                  <span>Open Full Editor & Export</span>
+                <Link href={`/plans/${bundle.plan.id}`} className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-bold text-on-primary">
+                  <span>Edit & export</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
-              <ul className="space-y-1.5 text-xs sm:text-sm font-medium text-[#2A2522]">
+              <ul className="space-y-1.5 text-sm text-on-surface max-w-[68ch]">
                 {bundle.plan.content.objectives.map((o, i) => (
                   <li key={i} className="flex items-start gap-2">
-                    <span className="text-[#2F7D6D] font-extrabold">•</span>
+                    <span className="text-primary font-bold">•</span>
                     <span>{o}</span>
                   </li>
                 ))}
               </ul>
-            </div>
+            </Card>
           )}
 
           {activeTab === "slides" && bundle.deck && (
             <div className="space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="font-display text-lg font-bold text-[#5547B8]">
+                <div className="font-display text-lg font-bold text-on-surface">
                   {bundle.deck.title} ({bundle.deck.content.slides.length} slides)
                 </div>
-                <Link
-                  href={`/slides/${bundle.deck.id}`}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#7C6EE6] px-4 py-2 text-xs font-bold text-white"
-                >
-                  <span>Edit, Present & Export PPTX</span>
+                <Link href={`/slides/${bundle.deck.id}`} className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-bold text-on-primary">
+                  <span>Edit & export PPTX</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
@@ -705,57 +653,49 @@ function StudioInner() {
           )}
 
           {activeTab === "demo" && bundle.demo && (
-            <div className="rounded-2xl bg-[#FFECE8]/55 border border-[#FAD1C8] p-4 space-y-3">
+            <Card tone="low" className="p-4 sm:p-5 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="font-display text-lg font-bold text-[#B94C38]">
+                <div className="font-display text-lg font-bold text-on-surface">
                   {bundle.demo.title}
                 </div>
-                <Link
-                  href={`/demos/${bundle.demo.id}`}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#F07F6B] px-4 py-2 text-xs font-bold text-white"
-                >
-                  <span>Open Script & Live Timer</span>
+                <Link href={`/demos/${bundle.demo.id}`} className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-bold text-on-primary">
+                  <span>Open script & timer</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                 {bundle.demo.content.phases.slice(0, 3).map((p, i) => (
-                  <div key={p.id} className="rounded-xl bg-white p-3 text-xs">
-                    <div className="font-extrabold text-[#B94C38]">
+                  <div key={p.id} className="rounded-2xl bg-surface-container-lowest p-3.5 border border-outline-variant/60 text-xs">
+                    <div className="font-bold text-on-surface">
                       {i + 1}. {p.phaseName} ({p.minutes}m)
                     </div>
-                    <p className="text-[#5C524A] line-clamp-2 mt-1">{p.teacherScript}</p>
+                    <p className="text-on-surface-variant line-clamp-2 mt-1">{p.teacherScript}</p>
                   </div>
                 ))}
               </div>
-            </div>
+            </Card>
           )}
 
           {activeTab === "videos" && (
-            <div className="rounded-2xl bg-[#FDF0F6] border border-[#F5CBE0] p-4 sm:p-5 space-y-3">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <span className="rounded-full bg-white px-2.5 py-0.5 text-[10px] font-extrabold text-[#9A2F61]">
-                    Interactive UI Preview • {bundle.videoAudience} Style
-                  </span>
-                  <h3 className="font-display text-lg font-bold text-[#2A2522] mt-1">
-                    Demo Video + Optional Short Example Clips Ready to Preview
+            <Card tone="berry" className="p-4 sm:p-5 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="space-y-1">
+                  <Badge tone="neutral">UI preview • {bundle.videoAudience} vibe</Badge>
+                  <h3 className="font-display text-lg font-bold">
+                    Demo video & short example clips ready to preview
                   </h3>
                 </div>
-                <Link
-                  href="/videos"
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#C74A83] px-4 py-2 text-xs font-bold text-white"
-                >
-                  <span>Open Video Studio</span>
+                <Link href="/videos" className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-bold text-on-primary">
+                  <span>Open video studio</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
-              <p className="text-xs font-medium text-[#6B3B52]">
-                Designed so Education students don&apos;t need CapCut or Premiere — choose your overall topic demo video and pick which lesson examples get a short, engaging AI clip!
+              <p className="text-xs leading-relaxed max-w-[65ch] opacity-90">
+                Built so Education students never need video editing apps — choose an overall demo video and pick which lesson examples get a short engaging clip.
               </p>
-            </div>
+            </Card>
           )}
-        </section>
+        </Card>
       )}
     </div>
   );
@@ -763,7 +703,7 @@ function StudioInner() {
 
 export default function StudioPage() {
   return (
-    <Suspense fallback={<div className="h-96 animate-pulse rounded-3xl bg-[#F3EBE0]" />}>
+    <Suspense fallback={<div className="h-96 animate-pulse rounded-3xl bg-surface-container-low" />}>
       <StudioInner />
     </Suspense>
   );

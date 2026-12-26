@@ -12,6 +12,7 @@ import {
   CloudUpload,
 } from "lucide-react";
 import { TurioMascot } from "@/components/TurioMascot";
+import { Badge, Button, Card, FieldLabel, ThemeToggle, fieldBaseClass } from "@/components/ui";
 import { useWorkspace } from "@/context/WorkspaceContext";
 import { useToast } from "@/components/ToastProvider";
 import { cn, formatRelativeDate } from "@/lib/utils";
@@ -45,109 +46,95 @@ export default function OfflineSyncPage() {
       supabaseUrl: supaUrl.trim(),
       supabaseAnonKey: supaAnon.trim(),
     });
-    notify("Workspace settings saved locally!", "success");
+    notify("Workspace settings saved locally.", "success");
   };
 
   return (
     <div className="max-w-4xl mx-auto space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-3xl border-2 border-[#EFE6DA] bg-turio-dots p-5 sm:p-6 shadow-cozy">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-[28px] border border-outline-variant/80 bg-turio-hero p-5 sm:p-6 shadow-card">
         <div className="flex items-center gap-4">
-          <TurioMascot
-            mood={isEffectivelyOffline ? "offline" : "happy"}
-            size={72}
-            animate={!isEffectivelyOffline}
-          />
+          <TurioMascot mood={isEffectivelyOffline ? "offline" : "happy"} size={68} animate={!isEffectivelyOffline} />
           <div>
-            <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#2A2522]">
-              Sync Center & Settings
+            <h1 className="font-display text-2xl sm:text-3xl font-bold text-on-surface">
+              Sync & settings
             </h1>
-            <p className="text-xs sm:text-sm font-medium text-[#6D625A]">
-              All your lesson plans, slides, and demos live safely in IndexedDB on this device.
+            <p className="text-sm text-on-surface-variant">
+              Drafts live safely in IndexedDB on this device.
             </p>
           </div>
         </div>
-        <button
-          type="button"
-          onClick={() => runSyncNow(true)}
-          disabled={isSyncing}
-          className="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#2F7D6D] px-5 py-3 text-sm font-bold text-white shadow-pill hover:bg-[#236154] disabled:opacity-60 cursor-pointer"
-        >
-          <RefreshCw className={cn("w-4 h-4", isSyncing && "animate-spin")} />
-          <span>{isSyncing ? "Syncing..." : "Sync Now"}</span>
-        </button>
+        <div className="flex items-center gap-2">
+          <ThemeToggle />
+          <Button onClick={() => runSyncNow(true)} disabled={isSyncing}>
+            <RefreshCw className={cn("w-4 h-4", isSyncing && "animate-spin")} />
+            <span>{isSyncing ? "Syncing..." : "Sync now"}</span>
+          </Button>
+        </div>
       </div>
 
-      {/* Connection & Offline Simulation */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="rounded-3xl border border-[#EFE6DA] bg-white p-5 shadow-cozy space-y-2">
-          <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#8C7E73]">
-            {isEffectivelyOffline ? <WifiOff className="w-4 h-4 text-[#C96A2E]" /> : <Wifi className="w-4 h-4 text-[#2F7D6D]" />}
+        <Card className="p-5 space-y-1.5">
+          <div className="flex items-center gap-2 text-xs font-bold text-on-surface-variant">
+            {isEffectivelyOffline ? <WifiOff className="w-4 h-4 text-secondary" /> : <Wifi className="w-4 h-4 text-primary" />}
             <span>Connection</span>
           </div>
-          <div className="font-display text-xl font-bold text-[#2A2522]">
-            {isEffectivelyOffline ? "Offline Mode" : "Online"}
+          <div className="font-display text-xl font-bold text-on-surface">
+            {isEffectivelyOffline ? "Offline mode" : "Online"}
           </div>
-          <p className="text-xs font-medium text-[#6D625A]">
-            Browser network: {isBrowserOnline ? "Connected" : "No internet"}
+          <p className="text-xs text-on-surface-variant">
+            Network: {isBrowserOnline ? "Connected" : "No internet"}
           </p>
-        </div>
+        </Card>
 
-        <div className="rounded-3xl border border-[#EFE6DA] bg-white p-5 shadow-cozy space-y-2">
-          <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#8C7E73]">
-            <Database className="w-4 h-4 text-[#6355C7]" />
-            <span>Cached Offline</span>
+        <Card className="p-5 space-y-1.5">
+          <div className="flex items-center gap-2 text-xs font-bold text-on-surface-variant">
+            <Database className="w-4 h-4 text-tertiary" />
+            <span>Cached offline</span>
           </div>
-          <div className="font-display text-xl font-bold text-[#2A2522]">
-            {documents.length} documents
+          <div className="font-display text-xl font-bold text-on-surface">
+            {documents.length} items
           </div>
-          <p className="text-xs font-medium text-[#6D625A]">
+          <p className="text-xs text-on-surface-variant">
             Readable, editable & exportable offline
           </p>
-        </div>
+        </Card>
 
-        <div className="rounded-3xl border border-[#EFE6DA] bg-white p-5 shadow-cozy space-y-2">
-          <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#8C7E73]">
-            <CloudUpload className="w-4 h-4 text-[#D15B47]" />
-            <span>Sync Queue</span>
+        <Card className="p-5 space-y-1.5">
+          <div className="flex items-center gap-2 text-xs font-bold text-on-surface-variant">
+            <CloudUpload className="w-4 h-4 text-coral" />
+            <span>Sync queue</span>
           </div>
-          <div className="font-display text-xl font-bold text-[#2A2522]">
+          <div className="font-display text-xl font-bold text-on-surface">
             {syncQueue.length} pending
           </div>
-          <p className="text-xs font-medium text-[#6D625A]">
-            {syncQueue.length === 0 ? "All edits verified!" : "Ready to push on reconnect"}
+          <p className="text-xs text-on-surface-variant">
+            {syncQueue.length === 0 ? "All edits verified." : "Queued to push when online"}
           </p>
-        </div>
+        </Card>
       </div>
 
-      {/* Simulated Offline Toggle for Thesis Demo */}
-      <div className="rounded-3xl border-2 border-[#F5DF9E] bg-[#FFF6DF] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <Card tone="secondary" className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="font-display text-base font-bold text-[#7D5708]">
-            Simulate Offline Mode (Demo & Testing Switch)
+          <div className="font-display text-base font-bold">
+            Simulate offline mode
           </div>
-          <p className="text-xs font-medium text-[#8A671A]">
-            Test creating/editing plans, generating offline templates, and queueing sync without turning off your Wi-Fi.
+          <p className="text-xs opacity-90 max-w-[60ch]">
+            Test creating drafts, offline templates, and sync queueing during demos without turning off Wi-Fi.
           </p>
         </div>
-        <button
-          type="button"
+        <Button
+          variant={settings.simulatedOffline ? "danger" : "outline"}
           onClick={() => updateSettings({ simulatedOffline: !settings.simulatedOffline })}
-          className={cn(
-            "shrink-0 rounded-full px-5 py-2.5 text-xs font-extrabold transition shadow-xs cursor-pointer",
-            settings.simulatedOffline
-              ? "bg-[#C96A2E] text-white"
-              : "bg-white text-[#7D5708] border border-[#F4B942]"
-          )}
+          className="shrink-0"
         >
-          {settings.simulatedOffline ? "Simulated Offline: ON" : "Simulated Offline: OFF"}
-        </button>
-      </div>
+          {settings.simulatedOffline ? "Simulated offline: ON" : "Simulated offline: OFF"}
+        </Button>
+      </Card>
 
-      {/* Pending Queue Preview */}
       {syncQueue.length > 0 && (
-        <div className="rounded-3xl border border-[#EFE6DA] bg-white p-5 shadow-cozy space-y-2.5">
-          <h2 className="font-display text-lg font-bold text-[#2A2522]">
-            Pending Offline Queue
+        <Card className="p-5 space-y-3">
+          <h2 className="font-display text-lg font-bold text-on-surface">
+            Pending offline queue
           </h2>
           <div className="space-y-2">
             {syncQueue.map((q) => {
@@ -155,131 +142,113 @@ export default function OfflineSyncPage() {
               return (
                 <div
                   key={q.id}
-                  className="flex items-center justify-between gap-2 rounded-2xl bg-[#FFFBF5] border border-[#EFE6DA] px-4 py-2.5 text-xs"
+                  className="flex items-center justify-between gap-2 rounded-2xl bg-surface-container-low px-4 py-3 text-xs"
                 >
-                  <div>
-                    <span className="font-extrabold text-[#2A2522]">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <span className="font-bold text-on-surface truncate">
                       {doc?.title ?? q.docId}
                     </span>
-                    <span className="ml-2 rounded-full bg-[#FFECE8] px-2 py-0.5 text-[10px] font-bold text-[#B94C38]">
-                      {q.action}
-                    </span>
+                    <Badge tone="coral">{q.action}</Badge>
                   </div>
-                  <span className="text-[#8C7E73] font-bold">
+                  <span className="text-on-surface-variant font-semibold shrink-0">
                     {formatRelativeDate(q.queuedAt)}
                   </span>
                 </div>
               );
             })}
           </div>
-        </div>
+        </Card>
       )}
 
-      {/* Profile + AI + Supabase Settings */}
-      <form
-        onSubmit={savePrefs}
-        className="rounded-3xl border border-[#EFE6DA] bg-white p-5 sm:p-6 shadow-cozy space-y-5"
-      >
-        <div className="flex items-center gap-2">
-          <KeyRound className="w-5 h-5 text-[#2F7D6D]" />
-          <h2 className="font-display text-xl font-bold text-[#2A2522]">
-            Profile, AI & Cloud Sync
-          </h2>
-        </div>
+      <Card className="p-5 sm:p-6">
+        <form onSubmit={savePrefs} className="space-y-5">
+          <div className="flex items-center gap-2">
+            <KeyRound className="w-5 h-5 text-primary" />
+            <h2 className="font-display text-xl font-bold text-on-surface">
+              Profile, AI & cloud sync
+            </h2>
+          </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="space-y-1">
-            <label className="text-xs font-extrabold uppercase tracking-wider text-[#6D625A]">
-              Your Nickname
-            </label>
-            <input
-              value={studentName}
-              onChange={(e) => setStudentName(e.target.value)}
-              className="w-full rounded-2xl border border-[#EFE6DA] bg-[#FFFBF5] px-4 py-2.5 text-sm font-semibold"
-            />
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <FieldLabel htmlFor="pref-name">Your nickname</FieldLabel>
+              <input id="pref-name" value={studentName} onChange={(e) => setStudentName(e.target.value)} className={fieldBaseClass} />
+            </div>
+            <div>
+              <FieldLabel htmlFor="pref-school">Program or school</FieldLabel>
+              <input id="pref-school" value={school} onChange={(e) => setSchool(e.target.value)} className={fieldBaseClass} />
+            </div>
           </div>
-          <div className="space-y-1">
-            <label className="text-xs font-extrabold uppercase tracking-wider text-[#6D625A]">
-              Program / School
-            </label>
-            <input
-              value={school}
-              onChange={(e) => setSchool(e.target.value)}
-              className="w-full rounded-2xl border border-[#EFE6DA] bg-[#FFFBF5] px-4 py-2.5 text-sm font-semibold"
-            />
-          </div>
-        </div>
 
-        <div className="rounded-2xl bg-[#EFEFFD]/60 border border-[#D6D2FA] p-4 space-y-2">
-          <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-extrabold text-[#4539A5]">
-              Google Gemini API Key (Optional)
-            </span>
-            <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-0.5 text-[10px] font-extrabold text-[#4539A5]">
-              <CheckCircle2 className="w-3 h-3" />
-              {health.geminiConfigured ? "Configured on server" : "Smart Offline Engine active"}
-            </span>
-          </div>
-          <input
-            type="password"
-            value={geminiKey}
-            onChange={(e) => setGeminiKey(e.target.value)}
-            placeholder="AIza... (optional — stored only in this browser, or set GEMINI_API_KEY in .env)"
-            className="w-full rounded-xl border border-[#D6D2FA] bg-white px-3.5 py-2 text-xs font-semibold"
-          />
-        </div>
-
-        <div className="rounded-2xl bg-[#E7F4F0]/55 border border-[#C7E5DC] p-4 space-y-2.5">
-          <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-extrabold text-[#1F5E50]">
-              Supabase Cloud Sync (Optional)
-            </span>
-            <span className="rounded-full bg-white px-2.5 py-0.5 text-[10px] font-extrabold text-[#1F5E50]">
-              {health.supabaseConfigured || (supaUrl && supaAnon) ? "Keys provided" : "Local-first mode"}
-            </span>
-          </div>
-          <p className="text-[11px] font-medium text-[#356C5F]">
-            Run <code className="bg-white/80 px-1 rounded">supabase/schema.sql</code> in your Supabase project, then paste your URL & anon key below (or in <code className="bg-white/80 px-1 rounded">.env.local</code>) for cross-device sync.
-          </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <Card tone="tertiary" className="p-4 space-y-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <label htmlFor="pref-gemini" className="text-xs font-bold">
+                Google Gemini API key (optional)
+              </label>
+              <Badge tone="neutral">
+                <CheckCircle2 className="w-3 h-3" />
+                <span>{health.geminiConfigured ? "Server key active" : "Smart offline engine"}</span>
+              </Badge>
+            </div>
             <input
-              value={supaUrl}
-              onChange={(e) => setSupaUrl(e.target.value)}
-              placeholder="https://xyz.supabase.co"
-              className="rounded-xl border border-[#C7E5DC] bg-white px-3 py-2 text-xs font-semibold"
-            />
-            <input
+              id="pref-gemini"
               type="password"
-              value={supaAnon}
-              onChange={(e) => setSupaAnon(e.target.value)}
-              placeholder="Supabase anon key"
-              className="rounded-xl border border-[#C7E5DC] bg-white px-3 py-2 text-xs font-semibold"
+              value={geminiKey}
+              onChange={(e) => setGeminiKey(e.target.value)}
+              placeholder="AIza... (stored only in this browser, or set GEMINI_API_KEY in .env.local)"
+              className={cn(fieldBaseClass, "bg-surface-container-lowest")}
             />
-          </div>
-        </div>
+          </Card>
 
-        <button
-          type="submit"
-          className="rounded-2xl bg-[#2F7D6D] px-6 py-3 text-sm font-bold text-white shadow-pill hover:bg-[#236154] cursor-pointer"
-        >
-          Save Settings
-        </button>
-      </form>
+          <Card tone="primary" className="p-4 space-y-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-xs font-bold">Supabase cloud sync (optional)</span>
+              <Badge tone="neutral">
+                {health.supabaseConfigured || (supaUrl && supaAnon) ? "Keys provided" : "Local-first mode"}
+              </Badge>
+            </div>
+            <p className="text-xs opacity-90">
+              Run <code className="bg-surface/60 px-1.5 py-0.5 rounded">supabase/schema.sql</code> in Supabase, then paste your URL and anon key below.
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <label htmlFor="pref-supa-url" className="sr-only">Supabase URL</label>
+              <input
+                id="pref-supa-url"
+                value={supaUrl}
+                onChange={(e) => setSupaUrl(e.target.value)}
+                placeholder="https://xyz.supabase.co"
+                className={cn(fieldBaseClass, "bg-surface-container-lowest")}
+              />
+              <label htmlFor="pref-supa-anon" className="sr-only">Supabase anon key</label>
+              <input
+                id="pref-supa-anon"
+                type="password"
+                value={supaAnon}
+                onChange={(e) => setSupaAnon(e.target.value)}
+                placeholder="Supabase anon key"
+                className={cn(fieldBaseClass, "bg-surface-container-lowest")}
+              />
+            </div>
+          </Card>
 
-      {/* Future Mobile / Apple Roadmap Card */}
-      <div className="rounded-3xl border border-[#EFE6DA] bg-white p-5 shadow-cozy flex items-start gap-4">
-        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#FFF6DF] text-[#C96A2E]">
+          <Button type="submit" size="lg">Save settings</Button>
+        </form>
+      </Card>
+
+      <Card className="p-5 flex items-start gap-4">
+        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-secondary-container text-on-secondary-container">
           <Smartphone className="w-6 h-6" />
         </span>
         <div className="space-y-1">
-          <h3 className="font-display text-lg font-bold text-[#2A2522]">
-            Web-First Today → Android & Apple Next
+          <h3 className="font-display text-lg font-bold text-on-surface">
+            Web-first today → Android & Apple next
           </h3>
-          <p className="text-xs font-medium text-[#6D625A] leading-relaxed">
-            YourFriendlyTurio already works as an installable Progressive Web App (PWA) on Android Chrome and iOS Safari (&ldquo;Add to Home Screen&rdquo;). Its shared TypeScript data models (<code className="bg-[#F7F0E6] px-1 rounded">src/lib/types.ts</code>), API routes, and Supabase schema are structured so a future React Native / Expo app for Google Play and the Apple App Store plugs straight in.
+          <p className="text-xs text-on-surface-variant leading-relaxed max-w-[68ch]">
+            Installable as a PWA on Android Chrome and iOS Safari today. Shared TypeScript models,
+            API routes, and the Supabase schema make future React Native / Expo apps plug in cleanly.
           </p>
         </div>
-      </div>
+      </Card>
     </div>
   );
 }

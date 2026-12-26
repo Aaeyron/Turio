@@ -23,10 +23,10 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
 
   const notify = useCallback((message: string, kind: ToastKind = "success") => {
     const id = `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
-    setToasts((prev) => [...prev.slice(-3), { id, message, kind }]);
+    setToasts((prev) => [...prev.slice(-2), { id, message, kind }]);
     setTimeout(() => {
       setToasts((prev) => prev.filter((t) => t.id !== id));
-    }, 3400);
+    }, 3600);
   }, []);
 
   const dismiss = (id: string) => setToasts((prev) => prev.filter((t) => t.id !== id));
@@ -35,18 +35,19 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
     <ToastContext.Provider value={{ notify }}>
       {children}
       <div
-        className="no-print fixed right-4 left-4 bottom-24 md:bottom-6 md:left-auto md:w-96 z-50 flex flex-col gap-2 pointer-events-none"
+        className="no-print fixed right-4 left-4 bottom-28 md:bottom-6 md:left-auto md:w-96 z-50 flex flex-col gap-2 pointer-events-none"
         aria-live="polite"
       >
         {toasts.map((t) => (
           <div
             key={t.id}
+            role="status"
             className={cn(
-              "animate-turio-pop pointer-events-auto flex items-center gap-2.5 rounded-2xl border px-4 py-3 text-sm font-semibold shadow-cozy-lg",
-              t.kind === "success" && "bg-[#E7F4F0] border-[#BFE2D6] text-[#1F5E50]",
-              t.kind === "sparkle" && "bg-[#FFF6DF] border-[#F6DF9F] text-[#7D5708]",
-              t.kind === "info" && "bg-[#EFEFFD] border-[#D6D2FA] text-[#4539A5]",
-              t.kind === "warning" && "bg-[#FFECE8] border-[#F8C8BE] text-[#A23E2B]"
+              "animate-turio-slide-up pointer-events-auto flex items-center gap-3 rounded-2xl border px-4 py-3 text-sm font-semibold shadow-float",
+              t.kind === "success" && "bg-primary-container border-primary/25 text-on-primary-container",
+              t.kind === "sparkle" && "bg-secondary-container border-secondary/25 text-on-secondary-container",
+              t.kind === "info" && "bg-tertiary-container border-tertiary/25 text-on-tertiary-container",
+              t.kind === "warning" && "bg-coral-container border-coral/25 text-on-coral-container"
             )}
           >
             {t.kind === "success" && <CheckCircle2 className="w-4 h-4 shrink-0" />}
@@ -55,11 +56,12 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
             {t.kind === "warning" && <AlertCircle className="w-4 h-4 shrink-0" />}
             <span className="flex-1 leading-snug">{t.message}</span>
             <button
+              type="button"
               onClick={() => dismiss(t.id)}
-              className="opacity-60 hover:opacity-100 p-0.5 cursor-pointer"
+              className="flex h-7 w-7 items-center justify-center rounded-full opacity-70 hover:opacity-100 hover:bg-surface/40 cursor-pointer"
               aria-label="Dismiss notification"
             >
-              <X className="w-3.5 h-3.5" />
+              <X className="w-4 h-4" />
             </button>
           </div>
         ))}

@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, Sparkles, Loader2, Wand2 } from "lucide-react";
 import { TurioMascot } from "@/components/TurioMascot";
+import { Badge, Button, Card, FieldLabel, fieldBaseClass } from "@/components/ui";
 import { useWorkspace } from "@/context/WorkspaceContext";
 import { useToast } from "@/components/ToastProvider";
 import { generateLessonPlanAI } from "@/lib/ai-client";
@@ -32,9 +33,7 @@ function NewPlanFormInner() {
   const [subject, setSubject] = useState("Science");
   const [gradeLevel, setGradeLevel] = useState("Grade 7");
   const [durationMinutes, setDurationMinutes] = useState(45);
-  const [instructionalApproach, setInstructionalApproach] = useState(
-    INSTRUCTIONAL_APPROACHES[0]
-  );
+  const [instructionalApproach, setInstructionalApproach] = useState(INSTRUCTIONAL_APPROACHES[0]);
   const [language, setLanguage] = useState<LanguageOption>(settings.defaultLanguage);
   const [quarterOrTerm, setQuarterOrTerm] = useState("Quarter 1 / Week 2");
   const [learningCompetency, setLearningCompetency] = useState("");
@@ -51,7 +50,7 @@ function NewPlanFormInner() {
   const handleGenerate = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!topic.trim()) {
-      notify("Give Turio a lesson topic first! 🌱", "warning");
+      notify("Give Turio a lesson topic first.", "warning");
       return;
     }
 
@@ -95,7 +94,7 @@ function NewPlanFormInner() {
       };
 
       await saveDocument(doc, true);
-      notify(res.message || "Lesson plan ready to edit!", "sparkle");
+      notify(res.message || "Lesson plan ready to edit.", "sparkle");
       router.push(`/plans/${doc.id}`);
     } finally {
       setBusy(false);
@@ -106,288 +105,221 @@ function NewPlanFormInner() {
     <div className="max-w-3xl mx-auto space-y-5">
       <Link
         href="/plans"
-        className="inline-flex items-center gap-1.5 text-sm font-bold text-[#6D625A] hover:text-[#2F7D6D]"
+        className="inline-flex min-h-10 items-center gap-1.5 text-sm font-bold text-on-surface-variant hover:text-primary"
       >
         <ArrowLeft className="w-4 h-4" />
-        <span>Back to Lesson Plans</span>
+        <span>Back to lesson plans</span>
       </Link>
 
-      <div className="flex items-center gap-4 rounded-3xl border-2 border-[#EFE6DA] bg-turio-dots p-5 shadow-cozy">
-        <TurioMascot mood={busy ? "thinking" : "cheering"} size={64} animate={busy} />
+      <div className="flex items-center gap-4 rounded-[28px] border border-outline-variant/80 bg-turio-hero p-5 shadow-card">
+        <TurioMascot mood={busy ? "thinking" : "cheering"} size={60} animate={busy} />
         <div>
-          <div className="inline-flex items-center gap-1 text-xs font-extrabold uppercase tracking-wider text-[#2F7D6D]">
-            <Sparkles className="w-3.5 h-3.5 text-[#F4B942]" />
-            <span>AI Lesson Plan Builder</span>
-          </div>
-          <h1 className="font-display text-2xl font-bold text-[#2A2522]">
-            Tell Turio about your lesson!
+          <Badge tone="primary">
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>Lesson plan builder</span>
+          </Badge>
+          <h1 className="font-display text-2xl font-bold text-on-surface mt-1">
+            Tell Turio about your lesson
           </h1>
-          <p className="text-xs font-medium text-[#6D625A]">
+          <p className="text-xs text-on-surface-variant mt-0.5">
             {isEffectivelyOffline
-              ? "Offline mode active — using Turio's Smart Template Engine right on your device."
-              : "Uses Google Gemini when configured, or Turio's Smart Template Engine automatically."}
+              ? "Offline mode active — using Turio's Smart Template Engine locally."
+              : "Uses Gemini AI when configured, or Turio's Smart Template Engine offline."}
           </p>
         </div>
       </div>
 
-      <form
-        onSubmit={handleGenerate}
-        className="rounded-3xl border border-[#EFE6DA] bg-white p-5 sm:p-6 shadow-cozy space-y-5"
-      >
-        {/* Template Selector */}
-        <div className="space-y-2">
-          <label className="text-xs font-extrabold uppercase tracking-wider text-[#6D625A]">
-            1. Choose Structure Template
-          </label>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-            {LESSON_TEMPLATES.map((t) => (
-              <button
-                type="button"
-                key={t.id}
-                onClick={() => setTemplateId(t.id)}
-                className={cn(
-                  "rounded-2xl border-2 p-3 text-left transition cursor-pointer",
-                  templateId === t.id
-                    ? "border-[#2F7D6D] bg-[#E7F4F0]"
-                    : "border-[#EFE6DA] bg-[#FFFBF5] hover:border-[#C7E5DC]"
-                )}
+      <Card className="p-5 sm:p-6">
+        <form onSubmit={handleGenerate} className="space-y-5">
+          <div className="space-y-2">
+            <FieldLabel>1. Choose structure template</FieldLabel>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              {LESSON_TEMPLATES.map((t) => (
+                <button
+                  type="button"
+                  key={t.id}
+                  aria-pressed={templateId === t.id}
+                  onClick={() => setTemplateId(t.id)}
+                  className={cn(
+                    "min-h-14 rounded-2xl border p-3 text-left transition cursor-pointer",
+                    templateId === t.id
+                      ? "border-primary bg-primary-container text-on-primary-container"
+                      : "border-outline-variant bg-surface-container-low text-on-surface hover:bg-surface-container"
+                  )}
+                >
+                  <div className="font-display text-sm font-bold">{t.shortName}</div>
+                  <div className="text-[11px] opacity-75">
+                    {t.category === "DepEd" ? "DepEd" : "CHED / Gen"}
+                  </div>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <FieldLabel htmlFor="plan-topic">2. Lesson topic</FieldLabel>
+            <input
+              id="plan-topic"
+              required
+              value={topic}
+              onChange={(e) => setTopic(e.target.value)}
+              placeholder="e.g., Parts of a plant cell, Adding fractions, Elements of a short story"
+              className={fieldBaseClass}
+            />
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <FieldLabel htmlFor="plan-subject">Subject area</FieldLabel>
+              <input id="plan-subject" list="subject-list" value={subject} onChange={(e) => setSubject(e.target.value)} className={fieldBaseClass} />
+              <datalist id="subject-list">{SUBJECT_SUGGESTIONS.map((s) => <option key={s} value={s} />)}</datalist>
+            </div>
+            <div>
+              <FieldLabel htmlFor="plan-grade">Grade or year level</FieldLabel>
+              <input id="plan-grade" list="grade-list" value={gradeLevel} onChange={(e) => setGradeLevel(e.target.value)} className={fieldBaseClass} />
+              <datalist id="grade-list">{GRADE_LEVEL_SUGGESTIONS.map((g) => <option key={g} value={g} />)}</datalist>
+            </div>
+            <div>
+              <FieldLabel>Duration (minutes)</FieldLabel>
+              <div className="grid grid-cols-4 gap-2">
+                {[30, 45, 60, 90].map((m) => (
+                  <button
+                    type="button"
+                    key={m}
+                    aria-pressed={durationMinutes === m}
+                    onClick={() => setDurationMinutes(m)}
+                    className={cn(
+                      "min-h-11 rounded-2xl border text-xs font-bold transition cursor-pointer",
+                      durationMinutes === m
+                        ? "bg-primary text-on-primary border-primary"
+                        : "bg-surface-container-low text-on-surface-variant border-outline-variant"
+                    )}
+                  >
+                    {m}m
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div>
+              <FieldLabel>Language</FieldLabel>
+              <div className="grid grid-cols-3 gap-2">
+                {(["English", "Filipino", "Bilingual"] as LanguageOption[]).map((lang) => (
+                  <button
+                    type="button"
+                    key={lang}
+                    aria-pressed={language === lang}
+                    onClick={() => setLanguage(lang)}
+                    className={cn(
+                      "min-h-11 rounded-2xl border text-xs font-bold transition cursor-pointer",
+                      language === lang
+                        ? "bg-secondary-container text-on-secondary-container border-secondary/40"
+                        : "bg-surface-container-low text-on-surface-variant border-outline-variant"
+                    )}
+                  >
+                    {lang}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+            <div className="sm:col-span-2">
+              <FieldLabel htmlFor="plan-approach">Instructional approach</FieldLabel>
+              <select
+                id="plan-approach"
+                value={instructionalApproach}
+                onChange={(e) => setInstructionalApproach(e.target.value)}
+                className={fieldBaseClass}
               >
-                <div className="font-display text-sm font-bold text-[#2A2522]">
-                  {t.shortName}
-                </div>
-                <div className="text-[10px] font-bold text-[#6D625A]">
-                  {t.category === "DepEd" ? "DepEd" : "CHED/Gen"}
-                </div>
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Topic */}
-        <div className="space-y-1.5">
-          <label className="text-xs font-extrabold uppercase tracking-wider text-[#6D625A]">
-            2. Lesson Topic *
-          </label>
-          <input
-            required
-            value={topic}
-            onChange={(e) => setTopic(e.target.value)}
-            placeholder="e.g., Parts of a Plant Cell, Adding Fractions, Elements of a Short Story"
-            className="w-full rounded-2xl border-2 border-[#EFE6DA] bg-[#FFFBF5] px-4 py-3 text-sm font-bold focus:border-[#2F7D6D] focus:outline-none"
-          />
-        </div>
-
-        {/* Subject / Grade / Duration / Language */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="space-y-1.5">
-            <label className="text-xs font-extrabold uppercase tracking-wider text-[#6D625A]">
-              Subject Area
-            </label>
-            <input
-              list="subject-list"
-              value={subject}
-              onChange={(e) => setSubject(e.target.value)}
-              className="w-full rounded-2xl border border-[#EFE6DA] bg-[#FFFBF5] px-4 py-2.5 text-sm font-semibold focus:border-[#2F7D6D] focus:outline-none"
-            />
-            <datalist id="subject-list">
-              {SUBJECT_SUGGESTIONS.map((s) => (
-                <option key={s} value={s} />
-              ))}
-            </datalist>
-          </div>
-
-          <div className="space-y-1.5">
-            <label className="text-xs font-extrabold uppercase tracking-wider text-[#6D625A]">
-              Grade / Year Level
-            </label>
-            <input
-              list="grade-list"
-              value={gradeLevel}
-              onChange={(e) => setGradeLevel(e.target.value)}
-              className="w-full rounded-2xl border border-[#EFE6DA] bg-[#FFFBF5] px-4 py-2.5 text-sm font-semibold focus:border-[#2F7D6D] focus:outline-none"
-            />
-            <datalist id="grade-list">
-              {GRADE_LEVEL_SUGGESTIONS.map((g) => (
-                <option key={g} value={g} />
-              ))}
-            </datalist>
-          </div>
-
-          <div className="space-y-1.5">
-            <label className="text-xs font-extrabold uppercase tracking-wider text-[#6D625A]">
-              Duration (Minutes)
-            </label>
-            <div className="flex items-center gap-2">
-              {[30, 45, 60, 90].map((m) => (
-                <button
-                  type="button"
-                  key={m}
-                  onClick={() => setDurationMinutes(m)}
-                  className={cn(
-                    "flex-1 rounded-xl border py-2 text-xs font-extrabold transition cursor-pointer",
-                    durationMinutes === m
-                      ? "bg-[#2F7D6D] text-white border-[#2F7D6D]"
-                      : "bg-[#FFFBF5] text-[#5C524A] border-[#EFE6DA]"
-                  )}
-                >
-                  {m}m
-                </button>
-              ))}
+                {INSTRUCTIONAL_APPROACHES.map((a) => <option key={a} value={a}>{a}</option>)}
+              </select>
+            </div>
+            <div>
+              <FieldLabel htmlFor="plan-folder">Save to folder</FieldLabel>
+              <select
+                id="plan-folder"
+                value={folderId}
+                onChange={(e) => setFolderId(e.target.value)}
+                className={fieldBaseClass}
+              >
+                {folders.map((f) => <option key={f.id} value={f.id}>{f.emoji} {f.name}</option>)}
+              </select>
             </div>
           </div>
 
-          <div className="space-y-1.5">
-            <label className="text-xs font-extrabold uppercase tracking-wider text-[#6D625A]">
-              Language
-            </label>
-            <div className="grid grid-cols-3 gap-2">
-              {(["English", "Filipino", "Bilingual"] as LanguageOption[]).map((lang) => (
-                <button
-                  type="button"
-                  key={lang}
-                  onClick={() => setLanguage(lang)}
-                  className={cn(
-                    "rounded-xl border py-2 text-xs font-extrabold transition cursor-pointer",
-                    language === lang
-                      ? "bg-[#FFF6DF] text-[#7D5708] border-[#F4B942]"
-                      : "bg-[#FFFBF5] text-[#5C524A] border-[#EFE6DA]"
-                  )}
-                >
-                  {lang}
-                </button>
-              ))}
+          <div>
+            <FieldLabel htmlFor="plan-comp" hint="Optional">Learning competency</FieldLabel>
+            <input
+              id="plan-comp"
+              value={learningCompetency}
+              onChange={(e) => setLearningCompetency(e.target.value)}
+              placeholder="Paste MELC or syllabus competency, or leave blank"
+              className={fieldBaseClass}
+            />
+          </div>
+
+          <div className="space-y-2">
+            <FieldLabel htmlFor="plan-objs" hint="Tap a Bloom's verb to add">
+              Custom objectives (optional)
+            </FieldLabel>
+            <div className="flex flex-wrap gap-1.5">
+              {BLOOMS_VERBS.flatMap((group) =>
+                group.verbs.slice(0, 2).map((verb) => (
+                  <button
+                    type="button"
+                    key={verb}
+                    onClick={() => appendVerb(verb)}
+                    className="min-h-8 rounded-full bg-tertiary-container px-3 py-1 text-xs font-bold text-on-tertiary-container hover:brightness-95 cursor-pointer"
+                  >
+                    + {verb}
+                  </button>
+                ))
+              )}
+            </div>
+            <textarea
+              id="plan-objs"
+              rows={3}
+              value={customObjectives}
+              onChange={(e) => setCustomObjectives(e.target.value)}
+              placeholder="One objective per line (leave blank to auto-generate 3 Bloom's objectives)"
+              className={fieldBaseClass}
+            />
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <FieldLabel htmlFor="plan-quarter">Quarter or term</FieldLabel>
+              <input id="plan-quarter" value={quarterOrTerm} onChange={(e) => setQuarterOrTerm(e.target.value)} className={fieldBaseClass} />
+            </div>
+            <div>
+              <FieldLabel htmlFor="plan-notes" hint="Optional">Extra notes</FieldLabel>
+              <input id="plan-notes" value={extraNotes} onChange={(e) => setExtraNotes(e.target.value)} placeholder="e.g., No projector, 40 students" className={fieldBaseClass} />
             </div>
           </div>
-        </div>
 
-        {/* Approach & Quarter & Folder */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-          <div className="space-y-1.5 sm:col-span-2">
-            <label className="text-xs font-extrabold uppercase tracking-wider text-[#6D625A]">
-              Instructional Approach
-            </label>
-            <select
-              value={instructionalApproach}
-              onChange={(e) => setInstructionalApproach(e.target.value)}
-              className="w-full rounded-2xl border border-[#EFE6DA] bg-[#FFFBF5] px-4 py-2.5 text-sm font-semibold focus:border-[#2F7D6D] focus:outline-none"
-            >
-              {INSTRUCTIONAL_APPROACHES.map((a) => (
-                <option key={a} value={a}>
-                  {a}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div className="space-y-1.5">
-            <label className="text-xs font-extrabold uppercase tracking-wider text-[#6D625A]">
-              Save to Folder
-            </label>
-            <select
-              value={folderId}
-              onChange={(e) => setFolderId(e.target.value)}
-              className="w-full rounded-2xl border border-[#EFE6DA] bg-[#FFFBF5] px-3 py-2.5 text-sm font-semibold focus:border-[#2F7D6D] focus:outline-none"
-            >
-              {folders.map((f) => (
-                <option key={f.id} value={f.id}>
-                  {f.emoji} {f.name}
-                </option>
-              ))}
-            </select>
-          </div>
-        </div>
-
-        <div className="space-y-1.5">
-          <label className="text-xs font-extrabold uppercase tracking-wider text-[#6D625A]">
-            Learning Competency (Optional)
-          </label>
-          <input
-            value={learningCompetency}
-            onChange={(e) => setLearningCompetency(e.target.value)}
-            placeholder="Paste MELC / syllabus competency, or leave blank for Turio to draft one"
-            className="w-full rounded-2xl border border-[#EFE6DA] bg-[#FFFBF5] px-4 py-2.5 text-sm font-semibold focus:border-[#2F7D6D] focus:outline-none"
-          />
-        </div>
-
-        {/* Bloom's Verb Helper */}
-        <div className="space-y-2">
-          <div className="flex items-center justify-between">
-            <label className="text-xs font-extrabold uppercase tracking-wider text-[#6D625A]">
-              Custom Objectives (Optional)
-            </label>
-            <span className="text-[11px] font-bold text-[#2F7D6D]">Tap a Bloom&apos;s verb to add!</span>
-          </div>
-          <div className="flex flex-wrap gap-1.5">
-            {BLOOMS_VERBS.flatMap((group) =>
-              group.verbs.slice(0, 2).map((verb) => (
-                <button
-                  type="button"
-                  key={verb}
-                  onClick={() => appendVerb(verb)}
-                  className="rounded-full bg-[#EFEFFD] border border-[#D6D2FA] px-2.5 py-1 text-[11px] font-bold text-[#5547B8] hover:bg-[#E2DFFD] cursor-pointer"
-                >
-                  + {verb}
-                </button>
-              ))
+          <Button type="submit" size="lg" disabled={busy} className="w-full">
+            {busy ? (
+              <>
+                <Loader2 className="w-5 h-5 animate-spin" />
+                <span>Crafting your lesson plan...</span>
+              </>
+            ) : (
+              <>
+                <Wand2 className="w-5 h-5" />
+                <span>Generate editable lesson plan</span>
+              </>
             )}
-          </div>
-          <textarea
-            rows={3}
-            value={customObjectives}
-            onChange={(e) => setCustomObjectives(e.target.value)}
-            placeholder="One objective per line (leave blank to auto-generate 3 Bloom's objectives)"
-            className="w-full rounded-2xl border border-[#EFE6DA] bg-[#FFFBF5] px-4 py-2.5 text-sm font-semibold focus:border-[#2F7D6D] focus:outline-none"
-          />
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-          <div className="space-y-1.5">
-            <label className="text-xs font-extrabold uppercase tracking-wider text-[#6D625A]">
-              Quarter / Term
-            </label>
-            <input
-              value={quarterOrTerm}
-              onChange={(e) => setQuarterOrTerm(e.target.value)}
-              className="w-full rounded-2xl border border-[#EFE6DA] bg-[#FFFBF5] px-4 py-2.5 text-sm font-semibold focus:border-[#2F7D6D] focus:outline-none"
-            />
-          </div>
-          <div className="space-y-1.5">
-            <label className="text-xs font-extrabold uppercase tracking-wider text-[#6D625A]">
-              Extra Notes (Low-tech, class size...)
-            </label>
-            <input
-              value={extraNotes}
-              onChange={(e) => setExtraNotes(e.target.value)}
-              placeholder="e.g., No projector, 40 students, fun game"
-              className="w-full rounded-2xl border border-[#EFE6DA] bg-[#FFFBF5] px-4 py-2.5 text-sm font-semibold focus:border-[#2F7D6D] focus:outline-none"
-            />
-          </div>
-        </div>
-
-        <button
-          type="submit"
-          disabled={busy}
-          className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#2F7D6D] px-6 py-4 text-base font-bold text-white shadow-pill transition hover:bg-[#236154] disabled:opacity-65 cursor-pointer"
-        >
-          {busy ? (
-            <>
-              <Loader2 className="w-5 h-5 animate-spin" />
-              <span>Turio is crafting your lesson plan...</span>
-            </>
-          ) : (
-            <>
-              <Wand2 className="w-5 h-5 text-[#F4B942]" />
-              <span>Generate Editable Lesson Plan</span>
-            </>
-          )}
-        </button>
-      </form>
+          </Button>
+        </form>
+      </Card>
     </div>
   );
 }
 
 export default function NewPlanPage() {
   return (
-    <Suspense fallback={<div className="h-64 animate-pulse rounded-3xl bg-[#F3EBE0]" />}>
+    <Suspense fallback={<div className="h-64 animate-pulse rounded-3xl bg-surface-container-low" />}>
       <NewPlanFormInner />
     </Suspense>
   );
