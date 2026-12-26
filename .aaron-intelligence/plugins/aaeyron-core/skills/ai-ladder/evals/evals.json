@@ -1,0 +1,23 @@
+{
+  "skill_name": "ai-ladder",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "add AI to auto-tag support tickets into 5 categories",
+      "expected_output": "Tries L0 keyword rules first; likely L1 structured output or small classic classifier; defines eval set and failure cost.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "make an agent that answers questions about our 40-page school handbook",
+      "expected_output": "Chooses L2 RAG with pgvector, not an agent; rejects L4 with reason; requires source citations.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "predict next month's sales from our sales spreadsheet",
+      "expected_output": "Recognises tabular numeric prediction; suggests classic ML (L6-cheap) or even simple statistics before an LLM.",
+      "files": []
+    }
+  ]
+}

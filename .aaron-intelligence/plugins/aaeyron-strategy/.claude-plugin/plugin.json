@@ -1,0 +1,14 @@
+{
+  "name": "aaeyron-strategy",
+  "version": "0.1.0",
+  "description": "Aaron Intelligence - Quality and strategy checks: viability, feasibility, sustainability (cost and maintainability), reliability and privacy (RA 10173).",
+  "author": {
+    "name": "Aaron Seth Nagtalon (Aaeyron)",
+    "url": "https://github.com/Aaeyron"
+  },
+  "license": "MIT",
+  "keywords": [
+    "aaron-intelligence",
+    "skills"
+  ]
+}

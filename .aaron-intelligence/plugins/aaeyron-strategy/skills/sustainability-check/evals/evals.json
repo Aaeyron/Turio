@@ -1,0 +1,23 @@
+{
+  "skill_name": "sustainability-check",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "how much will my AI study helper cost with 500 students a month?",
+      "expected_output": "Cost table with stated assumptions, looks up current prices, biggest driver, limits and cheaper levers.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "client project: who should own the hosting accounts?",
+      "expected_output": "Client/organization-owned accounts, README handover, backups, free-tier sleep risks.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "make my app greener",
+      "expected_output": "Fewer/smaller model calls, scale-to-zero, caching, image compression, nearby region.",
+      "files": []
+    }
+  ]
+}

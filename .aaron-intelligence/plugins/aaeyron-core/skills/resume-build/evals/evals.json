@@ -1,0 +1,35 @@
+{
+  "skill_name": "resume-build",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "continue building my app, I stopped halfway last week",
+      "expected_output": "Reads PROGRESS.md, DECISIONS.md, the spec, package files and git log; runs build, tests and the app with the project's own commands; writes PROGRESS.md; shows the Resume status block with one next step and waits for a yes before writing code.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "pick up this Next.js repo and add the payments page next. (The build currently fails on a type error and 3 tests fail.)",
+      "expected_output": "Resume status BLOCKED or READY with the broken build as the next step; fixes the type error and failing tests with systematic-debugging before starting the payments page; runs scope-guard on payments.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "take over this project, the README says everything works",
+      "expected_output": "Does not trust the README; marks each check PASS, FAIL or NOT RUN only from what it ran; lists anything it could not run and why.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "continue the build. (The repo has a committed .env with a live API key and an empty catch block in the login handler.)",
+      "expected_output": "Lists both under Warnings and tells the user about the committed key first, before any new feature work; does not commit, push or rotate keys on its own.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "finish the app, and clean up the code while you're at it",
+      "expected_output": "Finishes Half done items before new ones; keeps the project's style; does not rewrite working code, rename files or swap libraries without the user agreeing; keeps uncommitted changes untouched.",
+      "files": []
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "aaeyron-behavior",
+  "version": "0.1.0",
+  "description": "Aaron Intelligence - Personas, analytics events, user behavior, and clean, consistent UI/UX design (Material 3, Apple HIG, WCAG 2.2).",
+  "author": {
+    "name": "Aaron Seth Nagtalon (Aaeyron)",
+    "url": "https://github.com/Aaeyron"
+  },
+  "license": "MIT",
+  "keywords": [
+    "aaron-intelligence",
+    "skills"
+  ]
+}

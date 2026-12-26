@@ -1,0 +1,23 @@
+{
+  "skill_name": "flutter-app",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "start a Flutter app for a canteen ordering system with Supabase",
+      "expected_output": "Feature-first structure, go_router, Riverpod or ChangeNotifier, supabase_flutter, tests, loading/error/offline states.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "add GPT summarization inside my Flutter app",
+      "expected_output": "Backend endpoint holds key; app calls backend; loading/error states; links llm-feature-safety.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "prepare my Flutter app for Play Store release",
+      "expected_output": "Release checklist: signing keystore out of repo, permissions, privacy policy, release build on real device.",
+      "files": []
+    }
+  ]
+}

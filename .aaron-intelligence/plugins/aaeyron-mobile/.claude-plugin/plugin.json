@@ -1,0 +1,14 @@
+{
+  "name": "aaeyron-mobile",
+  "version": "0.1.0",
+  "description": "Aaron Intelligence - Flutter app building.",
+  "author": {
+    "name": "Aaron Seth Nagtalon (Aaeyron)",
+    "url": "https://github.com/Aaeyron"
+  },
+  "license": "MIT",
+  "keywords": [
+    "aaron-intelligence",
+    "skills"
+  ]
+}

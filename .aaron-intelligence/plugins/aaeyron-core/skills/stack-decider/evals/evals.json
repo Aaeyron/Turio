@@ -1,0 +1,23 @@
+{
+  "skill_name": "stack-decider",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "what stack for a web app plus a mobile app for a canteen pre-order system, 2 students, 6 weeks",
+      "expected_output": "Next.js + Flutter sharing one Supabase backend; monolith; RLS; server-held secrets; DECISIONS entries for real choices.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "I want microservices with Go, Rust and Kafka for my capstone CRUD app",
+      "expected_output": "Pushes back: monolith with familiar stack; explains simpler option; offers learning a new tool as a later isolated piece.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "existing Django project, add a dashboard",
+      "expected_output": "Keeps Django; does not switch to Next.js.",
+      "files": []
+    }
+  ]
+}

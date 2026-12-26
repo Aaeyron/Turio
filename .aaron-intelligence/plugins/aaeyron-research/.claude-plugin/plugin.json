@@ -1,0 +1,17 @@
+{
+  "name": "aaeyron-research",
+  "version": "0.1.0",
+  "description": "Aaron Intelligence - Deep research and RRL based on scite, BSIT capstone and thesis papers (title to defense), plain wording that does not read as AI-generated, and a capstone research agent.",
+  "author": {
+    "name": "Aaron Seth Nagtalon (Aaeyron)",
+    "url": "https://github.com/Aaeyron"
+  },
+  "license": "MIT",
+  "keywords": [
+    "aaron-intelligence",
+    "skills",
+    "research",
+    "capstone",
+    "scite"
+  ]
+}

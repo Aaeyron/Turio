@@ -1,0 +1,29 @@
+{
+  "skill_name": "reliability-check",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "we launch our school portal next week, what if it crashes?",
+      "expected_output": "Checks error handling, backups with a tested restore, health checks with alerts to a person, CI before deploy and rollback; READY / READY WITH FIXES / NOT READY with specific gaps.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "our Flutter app is used in places with weak signal",
+      "expected_output": "Covers time limits, loading states, offline cached data, saving actions to send later, and no duplicate submits on retry.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "will our app handle 10,000 users?",
+      "expected_output": "Does not build for scale now; writes a growth plan table with the first limit (from the provider's current limits), the measured sign, and the action; suggests a quick load test only if the launch is big.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "we have daily backups so we're fine, right?",
+      "expected_output": "Asks whether a restore was ever tested; NOT READY for user data until a restore into a test project works; writes how much data could be lost and downtime.",
+      "files": []
+    }
+  ]
+}

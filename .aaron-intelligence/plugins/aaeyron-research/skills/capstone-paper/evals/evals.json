@@ -1,0 +1,35 @@
+{
+  "skill_name": "capstone-paper",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "write chapter 1 of our BSIT capstone for the system in this repo",
+      "expected_output": "Asks for the school template; reads DECISIONS.md, SPEC.md and the code; checks scite is connected; background facts found with search_literature and checked with check_claim; one general problem with measurable specific questions and matching objectives; scope and limitations from DECISIONS.md including the Later list; runs the plain-writing checker; flags any mismatch between paper and system.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "give us 3 capstone title ideas for a system for our barangay health center",
+      "expected_output": "Three plain titles (what, does what, for whom), no hyphenated buzzwords; each checked with scite search_literature and citation statements for similar studies and a gap; feasibility-check; recommends one with reasons and sources; saves paper/title-proposal.md.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "make the results of our ISO 25010 survey for chapter 4, we have 30 respondents",
+      "expected_output": "Asks for the real survey data and the ISO/IEC 25010 edition; computes weighted mean and standard deviation per characteristic with the 5 point interpretation; never invents answers; placeholders if data is missing; compares with related studies after reading their citation statements in scite.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "write our chapter 3 system design and testing parts",
+      "expected_output": "Development method actually used with phases and dates; functional and non-functional requirements per role; lists the diagrams (context, DFD, use case, ERD, architecture) based on the real code and database; tools from DECISIONS.md only; unit, integration, system and UAT plan with test cases in an appendix; sources for methods found with scite; plain-writing check.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "our methodology says we used Scrum but we just built it straight, what do we write",
+      "expected_output": "Says to describe the method actually used honestly (for example iterative prototyping), not claim Scrum; explains each phase as it happened; does not fabricate sprint records.",
+      "files": []
+    }
+  ]
+}

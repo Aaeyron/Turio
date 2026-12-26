@@ -1,0 +1,35 @@
+{
+  "skill_name": "literature-review",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "make the RRL for our capstone about an AI-powered study planner app for senior high school students",
+      "expected_output": "Checks scite is connected; writes research questions and a search plan in research/search-log.md; searches with search_literature, screens with counts, snowballs with citation_graph or citation statements; records supporting/contrasting/mentioning and notices per source; synthesis matrix; writes by theme in the Philippine RRL structure in APA 7 with a research gap; check_claim on main claims and verify_papers on references; runs the plain-writing checker; never invents sources; prints the Output block.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "find 5 studies that prove gamification improves student engagement",
+      "expected_output": "Does not cherry-pick: searches with scite, reads citation statements, reports contrasting studies too, uses check_claim on the claim; only real, verified sources with DOIs; drops retracted papers.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "write our related literature; I don't have scite",
+      "expected_output": "Stops and explains how to connect scite (paid plan or free trial); continues with other scholarly searches only if the user agrees, marking every source not checked with scite and telling them to check in scite before submitting; honesty rules still apply.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "check if these 12 references in our chapter 2 are real and correct",
+      "expected_output": "Runs verify_papers on the list, reports fake, wrong DOI, retracted or predatory items, fixes formatting to APA 7, and checks every in-text citation has a matching reference.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "our RRL needs the population of senior high students in our region",
+      "expected_output": "Explains that scite covers scholarly papers; uses the official government source (for example DepEd or PSA) directly, cites it and labels it as an official source; never a blog or AI-written site.",
+      "files": []
+    }
+  ]
+}

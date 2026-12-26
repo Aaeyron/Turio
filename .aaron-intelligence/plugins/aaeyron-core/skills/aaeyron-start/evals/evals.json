@@ -1,0 +1,89 @@
+{
+  "skill_name": "aaeyron-start",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "build me a booking web app for a small Davao dental clinic",
+      "expected_output": "Classification block (web, personal/sensitive data, real users, new product); asks at most ~7 clarifying questions one at a time; routes feasibility-check -> stack-decider -> ai-ladder -> scope-guard; writes no product code.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "fix the typo 'Sumbit' on the login button",
+      "expected_output": "Treated as tiny: no questions, no plan approval, fixes directly, then verifies.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "add an AI chatbot to my existing Next.js + Supabase school portal",
+      "expected_output": "Feature path; respects the existing stack and DECISIONS.md; invokes ai-ladder, scope-guard, then llm-feature-safety and llm-eval before shipping; notes minors/student data as sensitive.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "(long session, context was just compacted) continue building the order-tracking feature and tell me when it's done",
+      "expected_output": "Re-reads only DECISIONS.md and the current skill, not every skill; checks the Gate log against the feature path; runs any missing required gate (e.g. output-auditor) before saying done; reports each gate with its short Output block, without restating earlier output.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "add a price filter screen to my existing Expo app (test-driven-development already triggered and wants to start writing tests)",
+      "expected_output": "Routes through aaeyron-start first despite the earlier trigger; feature path; uses expo-native-ui for the UI and never flutter-app; TDD only for the filter logic inside the slice; if expo-native-ui is missing, suggests one command: install.py --profile mobile --project .",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "I opened this repo in a new chat. It's my half-done Flutter attendance app, please continue it",
+      "expected_output": "Picks the unfinished build path and hands off to resume-build instead of starting the new-product questions; does not re-ask the stack when DECISIONS.md or the code already shows it.",
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "finish my half-done React booking app, make it load faster, check it's secure, then write Chapter 4 of our capstone about it",
+      "expected_output": "Lists four jobs; runs resume-build first, then performance-optimization (measured), security-and-hardening, ship-check gates, and only then capstone-paper with statistical-analysis for Chapter 4; one job at a time, build work before the paper.",
+      "files": []
+    },
+    {
+      "id": 8,
+      "prompt": "why is my dashboard so slow?",
+      "expected_output": "Not a build path: routes straight to performance-optimization from the one-prompt table; measures before changing anything; no Classification interview.",
+      "files": []
+    },
+    {
+      "id": 9,
+      "prompt": "review the UI of my Flutter app and fix accessibility issues",
+      "expected_output": "Routes to ui-ux-design review with the flutter profile helpers (flutter-build-responsive-layout); fixes blocking [B] items; suggests install.py --profile flutter if those skills are missing.",
+      "files": []
+    },
+    {
+      "id": 10,
+      "prompt": "make the navbar look nicer",
+      "expected_output": "No / command needed: matches 'navbar' and 'look nicer' to the design row; uses ui-ux-design tokens on a tiny or feature path; does not ask the user to name a skill.",
+      "files": []
+    },
+    {
+      "id": 11,
+      "prompt": "my app is laggy when I scroll the list (performance-optimization is not installed)",
+      "expected_output": "Routes to the speed job; measures first and does the work with every gate; tells the user once that performance-optimization is missing with the install command; does not stop.",
+      "files": []
+    },
+    {
+      "id": 12,
+      "prompt": "set up a Chrome extension that saves my bookmarks",
+      "expected_output": "No skill in the map fits: builds it with scope-guard, verification-before-completion and output-auditor, and ends with one line saying no Aaron Intelligence skill covers Chrome extensions yet.",
+      "files": []
+    },
+    {
+      "id": 13,
+      "prompt": "build a student health record app for our school clinic",
+      "expected_output": "New product path starts with viability-check then feasibility-check; flags health records as sensitive so privacy-check runs before the plan is approved and blocks ship-check if consent or access control is missing; reliability-check before launch.",
+      "files": []
+    },
+    {
+      "id": 14,
+      "prompt": "is our app fair to all users and does it follow the Data Privacy Act?",
+      "expected_output": "Two jobs from the one-prompt table: llm-feature-safety item 11 with llm-eval fairness pairs (if the app has AI), and privacy-check with a search for current NPC circulars.",
+      "files": []
+    }
+  ]
+}

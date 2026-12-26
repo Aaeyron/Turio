@@ -1,0 +1,23 @@
+{
+  "skill_name": "output-auditor",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "the agent says the password reset feature is done, check it",
+      "expected_output": "Runs tests itself, requirement table with evidence, hunts for mocks/TODOs/invented APIs, plain-language summary, verdict.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "explain in simple words what changed in this PR",
+      "expected_output": "Plain explanation of what it does now and does not do, how to try it.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "tests pass, ship it?",
+      "expected_output": "Checks tests are meaningful and not edited to pass before saying PASS.",
+      "files": []
+    }
+  ]
+}

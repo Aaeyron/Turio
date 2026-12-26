@@ -1,0 +1,23 @@
+{
+  "skill_name": "plain-writing",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "rewrite this so it doesn't sound like AI: 'In today's digital age, our AI-powered, user-friendly system leverages cutting-edge technology to seamlessly streamline attendance — empowering teachers.'",
+      "expected_output": "Plain rewrite with no hyphenated compound words, no em dash, none of the flagged words, short sentences, exact meaning kept (for example: 'Our system uses AI to record attendance. Teachers can check attendance in less time.'); runs the checker and reports no wording problems.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "check chapter 3 of our capstone for AI-sounding words",
+      "expected_output": "Runs scripts/check_writing.py on the file with research/allowed-terms.txt; fixes flagged items; keeps standard terms such as quasi-experimental, t-test and ISO/IEC 25010, and quoted source text; adds source terms to allowed-terms.txt with a comment; reruns until clean; prints the Output block.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "our RRL quotes Davis: \"perceived ease of use\" and cites a paper titled 'A state-of-the-art review of e-learning'. Should we change those?",
+      "expected_output": "No: direct quotes, defined source terms and paper titles keep the source's exact words and spelling; only the students' own sentences follow the plain rules.",
+      "files": []
+    }
+  ]
+}

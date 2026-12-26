@@ -1,0 +1,23 @@
+{
+  "skill_name": "llm-feature-safety",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "review: Flutter app calls the OpenAI API directly with the key in the code",
+      "expected_output": "Blocks: key must move server-side; rotate key; backend proxy.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "our RAG bot reads uploaded PDFs, any risks?",
+      "expected_output": "Prompt injection via documents treated as data; tests with hostile docs; source citations; output escaping.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "agent can send emails for the user",
+      "expected_output": "Confirmation step before sending, least-privilege tool, server-side auth, step and cost caps.",
+      "files": []
+    }
+  ]
+}

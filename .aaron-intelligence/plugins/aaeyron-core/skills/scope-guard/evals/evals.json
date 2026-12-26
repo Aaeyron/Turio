@@ -1,0 +1,23 @@
+{
+  "skill_name": "scope-guard",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "plan: Next.js app + separate Express API + Pinecone + Redis cache + Kubernetes, for 50 users",
+      "expected_output": "BLOCK/APPROVE WITH CUTS: remove Express proxy, Pinecone->pgvector, Redis->none, K8s->Vercel; lists Later items.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "plan: Next.js + Supabase with RLS, Playwright tests, input validation",
+      "expected_output": "APPROVE; does not cut security, tests or validation.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "let's build a plugin system so future features are easy",
+      "expected_output": "Blocks generic abstraction with one use; moves to Later with revisit signal.",
+      "files": []
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "skill_name": "viability-check",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "is a QR attendance app for our school a good capstone idea?",
+      "expected_output": "Writes the problem sentence; lists real alternatives found by web search (with links), such as existing attendance apps and paper logs; states one reason to switch; rates desirable/different/reachable/worth it; names the riskiest guess and a cheap test with a pass mark.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "I want to build an AI-powered to-do list app",
+      "expected_output": "Finds strong free alternatives and says so plainly; rejects 'it has AI' as the reason to switch; suggests a narrower user group or sharper angle; verdict NEEDS PROOF or WEAK.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "will students actually use our canteen pre-order app?",
+      "expected_output": "Plans evidence: 5 user talks with the same questions or a sign-up count, with a pass mark and date; never invents quotes or numbers.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "who are the competitors of our clinic appointment system? (capstone)",
+      "expected_output": "Lists 3 to 6 real related systems with sources, maps them to the RRL's related systems and the significance of the study; no made-up apps.",
+      "files": []
+    }
+  ]
+}

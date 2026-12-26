@@ -1,0 +1,23 @@
+{
+  "skill_name": "ship-check",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "we deploy to production tonight",
+      "expected_output": "Runs blocking checks: tests, secrets, RLS, security review, AI safety and eval, rollback; returns GO/NO-GO.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "demo day tomorrow, the AI feature has no eval yet",
+      "expected_output": "NO-GO or GO WITH NOTES only if feature is hidden; requires llm-eval threshold for AI feature.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Lighthouse score is 78, does that block launch?",
+      "expected_output": "Non-blocking: reports as note, does not block.",
+      "files": []
+    }
+  ]
+}

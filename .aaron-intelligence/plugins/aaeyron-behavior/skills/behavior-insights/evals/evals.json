@@ -1,0 +1,23 @@
+{
+  "skill_name": "behavior-insights",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "plan analytics for my new learning platform",
+      "expected_output": "5-10 events with no personal data, north-star and guardrail metric.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "how will teachers react to AI-generated quiz questions?",
+      "expected_output": "Personas, over-trust/ignore predictions, design responses like review-before-publish, feeds eval cases.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "users keep dropping off at sign-up",
+      "expected_output": "Predicts causes, small design responses, events to confirm.",
+      "files": []
+    }
+  ]
+}

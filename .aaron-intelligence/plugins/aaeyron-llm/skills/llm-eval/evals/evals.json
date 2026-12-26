@@ -1,0 +1,23 @@
+{
+  "skill_name": "llm-eval",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "is our FAQ chatbot good enough to launch?",
+      "expected_output": "Builds 10-30 cases incl. edge, Taglish and adversarial; threshold set before run; script; PASS/FAIL report.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "we switched to a cheaper model, did quality drop?",
+      "expected_output": "Re-runs the same eval, compares with prior run by prompt version and model.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "the bot fails 40% of cases, should we fine-tune?",
+      "expected_output": "Fix order: prompt, data, retrieval, bigger model, only then ladder climb with failing cases as evidence.",
+      "files": []
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "skill_name": "ui-ux-design",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "design the screens for my canteen pre-order web app (Next.js + Tailwind)",
+      "expected_output": "First searches the web for the latest Material Design, WCAG, Tailwind and shadcn/ui updates (official sources first) and records date, sources and changes under Standards checked. Design mode. Material 3 rules as Tailwind v4 tokens (CSS variables) with one component library, not @material/web; one seed color with light and dark schemes and color roles; Material 3 type scale; 4dp spacing; size classes with navigation per width; each main screen has one main action and loading, empty, error and success states with exact wording; saves docs/design-system.md and records the base system in DECISIONS.md; prints the Design output block.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "review the UI of my Flutter checkout screen before we release",
+      "expected_output": "Review mode using the checklist: checks 360px width, dark mode and 200% text; flags hard-coded Color(0xFF...) values and fixed font sizes as [B] consistency failures; checks loading, empty and error states, 48dp tap targets, Semantics labels and contrast; confirmation before paying; prints the UI/UX verdict block with blocking items and fixes.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "my app looks messy, every page has different buttons and colors. make it look clean",
+      "expected_output": "Lists the different buttons, colors and sizes now in use; creates or fixes the design tokens from one seed color; one button set with one main (filled) button per screen; one corner and shadow style; one icon set; replaces raw values with tokens across all screens; same names for the same things; ends with a review verdict.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "design the settings screen for my iOS-only SwiftUI app",
+      "expected_output": "Uses Apple Human Interface Guidelines with system components and SF Pro/Dynamic Type instead of Material components; keeps tokens for color, spacing and type; safe areas, back swipe, 44pt targets; states and wording planned.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "start the design for our new Android app in Jetpack Compose",
+      "expected_output": "Before designing, uses the web search or fetch tool to check m3.material.io and the latest Compose Material 3 release notes for new tokens or Expressive components; uses the newer values where they differ from design-tokens.md; writes Standards checked with date, sources and changes; if no search tool is available, says the baseline was not checked against the newest release.",
+      "files": []
+    }
+  ]
+}

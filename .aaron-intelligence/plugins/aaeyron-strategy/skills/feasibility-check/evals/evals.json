@@ -1,0 +1,23 @@
+{
+  "skill_name": "feasibility-check",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "can I build an Uber-like app with AI routing in 3 weeks alone?",
+      "expected_output": "NOT AS SCOPED; must/should/later; spikes for maps/routing; realistic MVP.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "hackathon in 24 hours: AI plan checker for city documents",
+      "expected_output": "GO WITH CUTS: tight MVP, spike on document parsing first, estimate in half-days.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "is it possible to recognize braille dots from phone photos?",
+      "expected_output": "Identifies data and technical risk; proposes a spike with sample photos before committing.",
+      "files": []
+    }
+  ]
+}
