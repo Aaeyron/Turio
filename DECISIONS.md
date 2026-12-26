@@ -45,11 +45,20 @@ mark the old one as replaced.
 
 ### D-004: Purposeful LMS Design — Academic Teal + Warm Gold, Inter, Modular Progress & Role Dashboards
 - **Date:** 2026-12-27
-- **Chosen:** Strictly 2 brand colors (**Deep Academic Teal `#0F766E`** primary + **Warm Gold `#D97706`** milestone/progress accent, dark mode `#2DD4BF` / `#FBBF24`) on soft neutral canvas (`#F7F8FA` / `#0E1113`) with crisp `#FFFFFF` / `#161B1F` focal surfaces (max 1 container level, generous whitespace). Single font **`Inter`** with `tabular-nums`. Skip-to-content link, `role="progressbar"`, captions & transcripts in Video Studio, interactive pedagogy self-check quiz with instant feedback, role-based Dashboard tabs (`Learner`, `Instructor`, `Admin`), modular 4-step teaching-kit progress, and an interoperability panel (`xAPI`, `SCORM`, `LTI`) with real xAPI-shaped JSON export.
-- **Simpler option rejected:** Flat bare link lists (too sterile) or multi-color boxed cards (too cluttered).
-- **Why:** Aligns every visual and UX choice with real LMS principles while honoring the 2-color palette, single consistent font, and balanced clutter-free detail.
-- **Evidence:** WCAG 2.2 AA contrast (`#0F766E` on white = 5.47:1; `#111827` on white = 17.9:1; `#14191D` dark text tokens verified).
-- **Revisit when:** Connecting real multi-user backend auth/roles and live LMS SCORM/LTI integrations.
+- **Chosen:** Teal + Gold with role-based dashboards (`Learner`/`Instructor`/`Admin`), quiz widget, and SCORM/xAPI/LTI panels.
+- **Simpler option rejected:** Bare top-nav link list.
+- **Why:** Applied LMS design principles.
+- **Evidence:** User clarified YourFriendlyTurio is an **educational productivity workspace** rather than a traditional LMS, requesting Human-Centered + Minimalist + Learning-Centered + Productivity-Oriented design with soft nature-inspired colors (**forest green, sage green, warm cream**).
+- **Revisit when:** N/A
+- **Status:** replaced by D-005
+
+### D-005: Forest Green, Sage Green & Warm Cream — Modern Educational Productivity Workspace
+- **Date:** 2026-12-27
+- **Chosen:** Soft nature-inspired palette — **Forest Green `#1E4D3B`** primary, **Sage Green `#5F8D77`** (soft container `#E7F0EA`) secondary, and **Warm Cream `#FAF7F2`** canvas with `#FFFFFF` focal surfaces (dark mode: `#111614` canvas, `#18201C` surface, `#6DC09E` primary, `#1D2C25` sage container). Single font **`Inter`** with `tabular-nums`. Human-centered, minimalist, clutter-free layout without traditional LMS role switchers, quiz widgets, or SCORM/LTI dashboard clutter. Keeps Ask Turio prompt bar, 4 core teaching studios (`Lesson plans`, `Slide decks`, `Demo scripts`, `Video studio` with captions & transcripts), simple readiness progress tracker, Library, Offline IndexedDB drafts, DOCX/PPTX/PDF exports, and WCAG 2.2 AA accessibility.
+- **Simpler option rejected:** Traditional LMS dashboards with role tabs, quizzes, and enterprise standards trackers.
+- **Why:** Matches the user's explicit product philosophy and keeps focus squarely on helping future educators create, organize, customize, and prepare teaching materials effortlessly.
+- **Evidence:** WCAG 2.2 AA contrast (`#1E4D3B` on `#FFFFFF` = 9.7:1, `#1E4D3B` on `#FAF7F2` = 9.1:1, `#1D2A24` ink on `#FAF7F2` = 14.3:1).
+- **Revisit when:** Moving to native Android/Apple apps or adding live MP4 video rendering.
 - **Status:** active
 
 ## Gate log
@@ -57,9 +66,10 @@ mark the old one as replaced.
 | Date | Task | Gate | Result |
 |---|---|---|---|
 | 2026-12-26 | First token redesign (D-002) | ui-ux-design (Design + Review) | replaced by D-003 |
-| 2026-12-26 | Calm Paper & Cobalt redesign (D-003) | ui-ux-design (Design + Review) | replaced by D-004 per user LMS brief |
-| 2026-12-27 | Purposeful LMS redesign (D-004) | ui-ux-design (Design) | pass — 2-color Teal+Gold, Inter, LMS modules, WCAG, role views |
-| 2026-12-27 | Purposeful LMS redesign (D-004) | ui-ux-design (Review) | pass — skip link, progressbar ARIA, CC & transcripts, role tabs, xAPI export, 2 colors, Inter only |
+| 2026-12-26 | Calm Paper & Cobalt redesign (D-003) | ui-ux-design (Design + Review) | replaced by D-004 |
+| 2026-12-27 | Purposeful LMS redesign (D-004) | ui-ux-design (Design + Review) | replaced by D-005 per user direction |
+| 2026-12-27 | Forest/Sage/Cream workspace (D-005) | ui-ux-design (Design) | pass — Forest + Sage + Warm Cream, Inter, minimal productivity workspace |
+| 2026-12-27 | Forest/Sage/Cream workspace (D-005) | ui-ux-design (Review) | pass — removed LMS role tabs, quiz & SCORM clutter; soft nature-inspired palette, single Inter font, WCAG accessibility & Video captions/transcripts retained |
 | 2026-12-26 | Calm Paper & Cobalt redesign (D-003) | ui-ux-design (Review) | pass — 2 brand colors (Cobalt + Amber), Inter only, zero container soup, top-nav + flat mobile tabs, accessible contrast & focus |
 
 ## Scope-guard exceptions

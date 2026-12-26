@@ -1,31 +1,30 @@
-# YourFriendlyTurio Design System (v4 — Purposeful LMS)
+# YourFriendlyTurio Design System (v5 — Forest, Sage & Warm Cream)
 
-Built around learner-centric LMS usability, **WCAG 2.2 AA** accessibility, bite-sized modular structure, active learning feedback, role-based dashboards, and long-term interoperability (`SCORM`, `xAPI`, `LTI`).
+A **Human-Centered, Minimalist, Learning-Centered, Productivity-Oriented** educational workspace — calm, warm, welcoming, and built for future teachers rather than a traditional LMS.
 
-## 1. Two-Color Palette (+ Balanced Neutrals)
+## 1. Nature-Inspired Palette (Forest + Sage + Warm Cream)
 
 | Token | Light | Dark | Role |
 |---|---|---|---|
-| `surface` | `#F7F8FA` | `#0E1113` | Soft calm page canvas |
-| `surface-card` | `#FFFFFF` | `#161B1F` | Focal content surface (max 1 layer) |
-| `surface-muted` | `#EEF1F4` | `#1E252A` | Subtle hover / bar track |
-| `border` | `#E2E7EC` | `#283138` | Crisp `1px` hairline divider |
-| `ink` | `#131A1F` | `#EEF2F5` | Primary text |
-| `ink-muted` | `#52606A` | `#96A5B0` | Secondary copy & meta |
-| **`primary` (Color 1)** | `#0F766E` | `#2DD4BF` | Academic Teal — main actions, active progress, nav state |
-| `primary-soft` | `#E6F4F2` | `#123431` | Active tint & completed steps |
-| `on-primary` | `#FFFFFF` | `#062421` | Text on primary |
-| **`accent` (Color 2)** | `#B45309` | `#FBBF24` | Warm Gold — streaks, milestones, quiz feedback, offline alert |
-| `accent-soft` | `#FEF3C7` | `#33260F` | Subtle highlight badge |
+| `surface` | `#FAF7F2` | `#111614` | Warm cream canvas |
+| `surface-card` | `#FFFFFF` | `#18201C` | Clean focal panel (max 1 layer) |
+| `surface-muted` | `#F0ECE4` | `#202B26` | Subtle hover & progress track |
+| `border` | `#E4DDD2` | `#2A3731` | Gentle hairline divider |
+| `ink` | `#1D2A24` | `#EEF3F0` | Primary readable text |
+| `ink-muted` | `#55645C` | `#9CB0A6` | Supporting copy & metadata |
+| **`primary` (Forest Green)** | `#1E4D3B` | `#6DC09E` | Main actions, active links, progress |
+| `primary-hover` | `#163B2D` | `#8BD1B4` | Hover state |
+| `primary-soft` (Sage wash) | `#E7F0EA` | `#1D2C25` | Active nav tint & completed steps |
+| `on-primary` | `#FFFFFF` | `#092219` | Text on primary button |
+| **`accent` (Muted Sage)** | `#4B7561` | `#98C4AE` | Secondary subtle badges & markers |
+| `accent-soft` | `#EDF3EF` | `#223029` | Soft neutral-sage highlight |
 
-## 2. Single Consistent Font: `Inter`
-- Headings, modules, body, inputs, labels, and tabular numeric metrics (`tabular-nums`) all use `Inter`.
-- Strict hierarchy: Page title `26–30px / 700` → Section `17px / 600` → Module title `15px / 600` → Body `14px / 400` → Meta `12px / 500`.
+## 2. Typography
+- Single font family everywhere: **`Inter`** (`400 / 500 / 600 / 700`) with `tabular-nums` for timers, durations, and progress percentages.
+- Clear hierarchy, left-aligned body copy (`≤68ch`), consistent sentence case.
 
-## 3. Core LMS Experience Elements
-- **Navigation:** Calm `w-60` grouped LMS sidebar on desktop (`Dashboard`, `Ask Turio`, `Learning Modules`, `Workspace`), flat bottom tab bar on mobile (`Home`, `Ask`, `Plans`, `Slides`, `More`).
-- **Role-Based Dashboards (`/`):** Interactive switcher for `Learner` (student teacher), `Instructor` (adviser review), and `Admin` (workspace health & standards).
-- **Modular Progress & Gamification:** Visual 4-step readiness bar (`Plan → Slides → Demo → Video`), daily prep streak, and milestone badges.
-- **Active Learning:** Interactive quick self-check quiz on Home with instant explanatory feedback and live score tracking.
-- **WCAG Accessibility:** Skip-to-content link, `role="progressbar"` with ARIA values, `aria-live="polite"` notifications, visible focus rings, light/dark mode, reduced motion, and **Video Studio Captions + Synced Transcripts**.
-- **Interoperability (`/offline`):** `SCORM 1.2/2004`, `xAPI`, and `LTI 1.3` readiness panel with live **xAPI-shaped JSON export**.
+## 3. Workspace Structure
+- **Desktop (`>= md`):** Calm `w-60` sidebar (`Home`, `Ask Turio`, `Lesson plans`, `Slide decks`, `Demo scripts`, `Video studio`, `Library`, `Feedback survey`, `Sync & settings`).
+- **Mobile (`< md`):** Slim sticky top header + flat bottom tab bar (`Home`, `Ask`, `Plans`, `Slides`, `More`).
+- **AI Philosophy:** Supportive co-pilot — users always edit, customize, and personalize every generated plan, deck, demo script, and video storyboard.
+- **Accessibility:** WCAG 2.2 AA contrast, skip-to-content link, visible focus rings, `role="progressbar"`, light/dark mode, reduced motion, and captions/transcripts in Video Studio.

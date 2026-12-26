@@ -25,7 +25,7 @@ import { useWorkspace } from "@/context/WorkspaceContext";
 import { cn } from "@/lib/utils";
 
 const MAIN_NAV = [
-  { href: "/", label: "Dashboard", icon: LayoutDashboard },
+  { href: "/", label: "Home", icon: LayoutDashboard },
   { href: "/studio", label: "Ask Turio", icon: Sparkles },
 ];
 
@@ -39,7 +39,7 @@ const MODULE_NAV = [
 const WORKSPACE_NAV = [
   { href: "/library", label: "Library", icon: FolderKanban },
   { href: "/evaluate", label: "Feedback survey", icon: ClipboardCheck },
-  { href: "/offline", label: "Sync & standards", icon: SlidersHorizontal },
+  { href: "/offline", label: "Sync & settings", icon: SlidersHorizontal },
 ];
 
 const MOBILE_TABS = [
@@ -126,7 +126,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
           <div className="space-y-0.5">
             <p className="px-3 pb-1 text-[11px] font-semibold text-ink-muted uppercase tracking-wider">
-              Modules
+              Studios
             </p>
             {MODULE_NAV.map(renderNavLink)}
           </div>

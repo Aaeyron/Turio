@@ -3,45 +3,45 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  /* Light — Academic Teal + Warm Gold on Soft Neutral Canvas */
-  --surface: #f7f8fa;
+  /* Light — Forest Green, Sage Green & Warm Cream */
+  --surface: #faf7f2;
   --surface-card: #ffffff;
-  --surface-muted: #edf1f4;
-  --border: #e1e6eb;
-  --ink: #131a1f;
-  --ink-muted: #52606a;
+  --surface-muted: #f0ece4;
+  --border: #e4ddd2;
+  --ink: #1d2a24;
+  --ink-muted: #55645c;
 
-  /* Color 1: Deep Academic Teal */
-  --primary: #0f766e;
-  --primary-hover: #0b5d57;
-  --primary-soft: #e6f4f2;
+  /* Forest Green (Primary) */
+  --primary: #1e4d3b;
+  --primary-hover: #163b2d;
+  --primary-soft: #e7f0ea;
   --on-primary: #ffffff;
 
-  /* Color 2: Warm Gold / Amber */
-  --accent: #b45309;
-  --accent-soft: #fef3c7;
-  --on-accent: #78350f;
+  /* Sage Green (Soft Secondary Accent) */
+  --accent: #4b7561;
+  --accent-soft: #edf3ef;
+  --on-accent: #234235;
 }
 
 .dark {
-  /* Dark — Calm Slate + Bright Teal + Warm Gold */
-  --surface: #0e1113;
-  --surface-card: #161b1f;
-  --surface-muted: #1e252a;
-  --border: #283138;
-  --ink: #eef2f5;
-  --ink-muted: #96a5b0;
+  /* Dark — Evening Forest & Soft Sage */
+  --surface: #111614;
+  --surface-card: #18201c;
+  --surface-muted: #202b26;
+  --border: #2a3731;
+  --ink: #eef3f0;
+  --ink-muted: #9cb0a6;
 
-  /* Color 1: Bright Teal */
-  --primary: #2dd4bf;
-  --primary-hover: #5eead4;
-  --primary-soft: #123431;
-  --on-primary: #05221f;
+  /* Bright Sage-Mint Primary */
+  --primary: #6dc09e;
+  --primary-hover: #8bd1b4;
+  --primary-soft: #1d2c25;
+  --on-primary: #092219;
 
-  /* Color 2: Warm Gold */
-  --accent: #fbbf24;
-  --accent-soft: #33260f;
-  --on-accent: #fde68a;
+  /* Soft Sage Secondary */
+  --accent: #98c4ae;
+  --accent-soft: #223029;
+  --on-accent: #cde4d8;
 }
 
 @theme inline {
