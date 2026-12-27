@@ -183,14 +183,14 @@ function StudioInner() {
           <FieldLabel htmlFor="studio-prompt">Topic & instructions</FieldLabel>
 
           {/* White elevated AI chat composer box */}
-          <div className="rounded-2xl border border-border bg-surface-card shadow-[0_1px_3px_rgba(29,42,36,0.05)] transition focus-within:border-primary/70 focus-within:ring-3 focus-within:ring-primary/10">
+          <div className="rounded-2xl border border-border bg-surface-card shadow-[0_1px_3px_rgba(29,42,36,0.05)] transition focus-within:border-primary/35">
             <textarea
               id="studio-prompt"
               rows={4}
               value={prompt}
               onChange={(e) => setPrompt(e.target.value)}
               placeholder="Tell Turio your lesson topic, grade level, preferred tone, and any real-life examples you want included..."
-              className="w-full resize-none rounded-t-2xl bg-transparent px-4 pt-4 pb-2 text-sm sm:text-[15px] text-ink placeholder:text-ink-muted/75 focus:outline-none leading-relaxed"
+              className="w-full resize-none rounded-t-2xl bg-transparent px-4 pt-4 pb-2 text-sm sm:text-[15px] text-ink placeholder:text-ink-muted/75 outline-none focus:outline-none focus-visible:outline-none leading-relaxed"
             />
             <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/70 px-3.5 py-2.5">
               <div className="flex items-center gap-3 text-xs text-ink-muted">
