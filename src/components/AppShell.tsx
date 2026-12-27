@@ -19,7 +19,6 @@ import {
   X,
 } from "lucide-react";
 import { TurioMascot } from "./TurioMascot";
-import { StatusPill } from "./StatusPill";
 import { CreateModal } from "./CreateModal";
 import { useWorkspace } from "@/context/WorkspaceContext";
 import { cn } from "@/lib/utils";
@@ -134,7 +133,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </div>
         </nav>
 
-        <div className="border-t border-border p-3 space-y-2.5">
+        <div className="border-t border-border p-3">
           <div className="flex items-center justify-between gap-2 px-1">
             <div className="min-w-0">
               <div className="text-xs font-semibold text-ink truncate">
@@ -144,9 +143,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 {settings.streakDays}-day streak
               </div>
             </div>
-          </div>
-          <div className="px-1">
-            <StatusPill />
           </div>
         </div>
       </aside>
@@ -160,7 +156,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </span>
         </Link>
         <div className="flex items-center gap-1.5">
-          <StatusPill compact />
           <button
             type="button"
             onClick={() => setCreateOpen(true)}
