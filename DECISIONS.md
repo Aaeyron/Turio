@@ -79,6 +79,16 @@ mark the old one as replaced.
 - **Revisit when:** If future user testing strongly requests dark mode (would require transparent PNG/SVG mascot cutouts).
 - **Status:** active
 
+### D-008: Friendly Photo-Upload + Typed-Details Ingestion & Cute Cartoon Video Player
+- **Date:** 2026-12-27
+- **Chosen:** Friendly MVP scope — users **upload photos/images** (PNG/JPEG/WebP, max 5, client-resized ≤ 1600px, no camera capture yet) OR **type lesson plan details** directly in Ask Turio. `POST /api/ingest` uses Gemini 2.5 Flash multimodal vision (with honest server template notice if no API key is configured) to return an editable `SourceBrief` with explicit RA 10173 / NPC 2024-04 / 2023-04 unchecked consent and zero raw file retention. Verified `SourceBrief` grounds `POST /api/generate` for Lesson Plan, Slide Deck, Demo Script, and `CartoonVideoPlan`, played inside the upgraded `/videos` **live cute cartoon player** with animated blinking Turio moods, cozy classroom backdrops, props, CC captions, clickable transcript, and optional browser voiceover preview.
+- **Deferred (Later):** PDF/DOCX file ingestion, live phone camera capture button, `pgvector` textbook RAG, and Phase 2 Remotion downloadable MP4 backend.
+- **Simpler option rejected:** Building PDF/DOCX + camera capture + OCR server + diffusion AI video all at once.
+- **Why:** Ships the friendliest, lowest-cost, web-first classroom flow quickly while keeping 100% Turio brand consistency and zero garbled text.
+- **Evidence:** Implemented for live review on `http://localhost:3000`.
+- **Revisit when:** Photo upload + cartoon player validation passes with pilot students.
+- **Status:** active
+
 ## Gate log
 
 | Date | Task | Gate | Result |
@@ -90,6 +100,9 @@ mark the old one as replaced.
 | 2026-12-27 | Forest/Sage/Cream workspace (D-005) | ui-ux-design (Review) | pass — removed LMS role tabs, quiz & SCORM clutter; soft nature-inspired palette, single Inter font, WCAG accessibility & Video captions/transcripts retained |
 | 2026-12-26 | Calm Paper & Cobalt redesign (D-003) | ui-ux-design (Review) | pass — 2 brand colors (Cobalt + Amber), Inter only, zero container soup, top-nav + flat mobile tabs, accessible contrast & focus |
 | 2026-12-27 | Online-only pivot (D-006) | scope-guard + output-auditor | pass — removed SW, `/offline`, syncQueue, and offline simulation; replaced with `/settings` & online guard banner |
+| 2026-12-27 | Doc-to-cartoon-video arch (D-008) | ai-ladder | pass — L1 multimodal extraction + grounded JSON generation (no RAG/agents yet) |
+| 2026-12-27 | Doc-to-cartoon-video arch (D-008) | scope-guard | pass with cuts — cut separate OCR server, vector DB & diffusion video; use Gemini + Remotion/SVG |
+| 2026-12-27 | Doc-to-cartoon-video arch (D-008) | privacy-check | pass with requirements — NPC 2024-04 / 2026-01 / 2023-04 / 16-03 checked; zero raw retention + unchecked consent required |
 
 ## Scope-guard exceptions
 

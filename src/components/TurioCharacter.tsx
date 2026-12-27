@@ -3,19 +3,26 @@
 import React, { useState } from "react";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
+import type { CartoonMood } from "@/lib/types";
 
 /**
  * Pure transparent animated SVG of Turio the sprout-owl mascot.
  * No border, card, circle, or background frame — blends naturally on any surface.
- * Includes smooth blinking eyes, gentle breathing float, swaying sprout, and waving wing.
+ * Includes smooth blinking eyes, gentle breathing float, swaying sprout, waving wing,
+ * and optional mood expressions for the cute cartoon video player.
  */
 export function TurioCharacter({
   size = 104,
+  mood = "wave",
   className,
 }: {
   size?: number;
+  mood?: CartoonMood;
   className?: string;
 }) {
+  const isCelebrate = mood === "celebrate";
+  const isThink = mood === "think" || mood === "curious";
+  const tilt = mood === "curious" ? -5 : mood === "think" ? 3 : 0;
   return (
     <svg
       width={size}
@@ -35,7 +42,7 @@ export function TurioCharacter({
         </clipPath>
       </defs>
 
-      <g className="turio-breathe">
+      <g className="turio-breathe" transform={tilt ? `rotate(${tilt} 80 95)` : undefined}>
         {/* Two-leaf sage sprout (gentle sway) */}
         <g className="turio-sprout-sway">
           <path
@@ -174,33 +181,44 @@ export function TurioCharacter({
 
         {/* Blinking Left Eye */}
         <g clipPath="url(#turio-eye-left)">
-          <circle cx="65" cy="70" r="6.4" fill="#1E4D3B" />
-          <circle cx="63" cy="67.5" r="2.2" fill="#FFFFFF" />
-          <circle cx="67.5" cy="72.4" r="1" fill="#FFFFFF" opacity="0.7" />
-          <rect
-            x="48"
-            y="55"
-            width="30"
-            height="30"
-            fill="#FFFDF8"
-            className="turio-eyelid"
-          />
-          {/* Tiny closed-eye smile arc when eyelid descends */}
+          {isCelebrate ? (
+            <path d="M56 72 Q63 63 70 72" stroke="#1E4D3B" strokeWidth="3.5" strokeLinecap="round" fill="none" />
+          ) : (
+            <>
+              <circle cx={isThink ? 63 : 65} cy={isThink ? 68 : 70} r="6.4" fill="#1E4D3B" />
+              <circle cx={isThink ? 61 : 63} cy={isThink ? 65.5 : 67.5} r="2.2" fill="#FFFFFF" />
+              <circle cx={isThink ? 65.5 : 67.5} cy={isThink ? 70.4 : 72.4} r="1" fill="#FFFFFF" opacity="0.7" />
+              <rect
+                x="48"
+                y="55"
+                width="30"
+                height="30"
+                fill="#FFFDF8"
+                className="turio-eyelid"
+              />
+            </>
+          )}
         </g>
 
         {/* Blinking Right Eye */}
         <g clipPath="url(#turio-eye-right)">
-          <circle cx="95" cy="70" r="6.4" fill="#1E4D3B" />
-          <circle cx="93" cy="67.5" r="2.2" fill="#FFFFFF" />
-          <circle cx="97.5" cy="72.4" r="1" fill="#FFFFFF" opacity="0.7" />
-          <rect
-            x="82"
-            y="55"
-            width="30"
-            height="30"
-            fill="#FFFDF8"
-            className="turio-eyelid"
-          />
+          {isCelebrate ? (
+            <path d="M90 72 Q97 63 104 72" stroke="#1E4D3B" strokeWidth="3.5" strokeLinecap="round" fill="none" />
+          ) : (
+            <>
+              <circle cx={isThink ? 95 : 95} cy={isThink ? 68 : 70} r="6.4" fill="#1E4D3B" />
+              <circle cx={isThink ? 93 : 93} cy={isThink ? 65.5 : 67.5} r="2.2" fill="#FFFFFF" />
+              <circle cx={isThink ? 97.5 : 97.5} cy={isThink ? 70.4 : 72.4} r="1" fill="#FFFFFF" opacity="0.7" />
+              <rect
+                x="82"
+                y="55"
+                width="30"
+                height="30"
+                fill="#FFFDF8"
+                className="turio-eyelid"
+              />
+            </>
+          )}
         </g>
 
         {/* Thin round scholar glasses */}

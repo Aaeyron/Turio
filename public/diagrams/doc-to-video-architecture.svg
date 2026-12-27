@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 420" width="980" height="420" fill="none">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1 1.5L8.5 5L1 8.5" stroke="#1E4D3B" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arr-m" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1 1.5L8.5 5L1 8.5" stroke="#5F8D77" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect width="980" height="420" fill="#FFFFFF"/>
+
+  <text x="490" y="34" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="700" fill="#1D2A24">Turio Document-to-Cartoon-Video Architecture</text>
+  <text x="490" y="54" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#55645C">Upload PDF, text, or photos → grounded Lesson Plan, PPT, Demo Script &amp; Cute Cartoon Video</text>
+
+  <!-- Stage 1: Upload -->
+  <rect x="24" y="92" width="166" height="196" rx="12" fill="#FFFFFF" stroke="#1D2A24" stroke-width="1.4"/>
+  <text x="107" y="114" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#1E4D3B">1 · INPUT &amp; CONSENT</text>
+  <rect x="38" y="128" width="138" height="34" rx="7" fill="#FAF7F2" stroke="#D5CCC0"/>
+  <text x="107" y="149" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600" fill="#1D2A24">PDF Handout / Module</text>
+  <rect x="38" y="170" width="138" height="34" rx="7" fill="#FAF7F2" stroke="#D5CCC0"/>
+  <text x="107" y="191" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600" fill="#1D2A24">Image / Phone Photo</text>
+  <rect x="38" y="212" width="138" height="34" rx="7" fill="#FAF7F2" stroke="#D5CCC0"/>
+  <text x="107" y="233" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600" fill="#1D2A24">TXT / MD / DOCX</text>
+  <text x="107" y="269" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9.5" fill="#55645C">RA 10173 notice · 10 MB max</text>
+
+  <line x1="190" y1="190" x2="218" y2="190" stroke="#1E4D3B" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <!-- Stage 2: Extract -->
+  <rect x="220" y="92" width="184" height="196" rx="12" fill="#E7F0EA" stroke="#1E4D3B" stroke-width="1.6"/>
+  <text x="312" y="114" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#1E4D3B">2 · READ &amp; EXTRACT</text>
+  <rect x="234" y="130" width="156" height="50" rx="8" fill="#FFFFFF" stroke="#1E4D3B" stroke-width="1.2"/>
+  <text x="312" y="151" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#1E4D3B">POST /api/ingest</text>
+  <text x="312" y="168" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#2A4C3E">Gemini 2.5 Flash Multimodal</text>
+  <text x="312" y="200" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9.5" fill="#2A4C3E">(PDF + OCR/Vision in 1 call)</text>
+  <rect x="234" y="216" width="156" height="52" rx="8" fill="#FFFFFF" stroke="#4B7561" stroke-width="1.2"/>
+  <text x="312" y="238" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600" fill="#1D2A24">SourceBrief + Review</text>
+  <text x="312" y="255" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9.5" fill="#55645C">User edits facts &amp; picks examples</text>
+
+  <line x1="404" y1="190" x2="432" y2="190" stroke="#1E4D3B" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <!-- Stage 3: Generate -->
+  <rect x="434" y="92" width="194" height="196" rx="12" fill="#FFFFFF" stroke="#1D2A24" stroke-width="1.4"/>
+  <text x="531" y="114" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#1E4D3B">3 · GROUNDED KIT</text>
+  <text x="531" y="131" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9.5" fill="#55645C">POST /api/generate (JSON)</text>
+
+  <rect x="448" y="142" width="166" height="30" rx="7" fill="#E7F0EA" stroke="#4B7561"/>
+  <text x="531" y="161" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600" fill="#1E4D3B">Lesson Plan (DOCX / PDF)</text>
+  <rect x="448" y="178" width="166" height="30" rx="7" fill="#E7F0EA" stroke="#4B7561"/>
+  <text x="531" y="197" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600" fill="#1E4D3B">Slide Deck (PPTX / PDF)</text>
+  <rect x="448" y="214" width="166" height="30" rx="7" fill="#E7F0EA" stroke="#4B7561"/>
+  <text x="531" y="233" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600" fill="#1E4D3B">Demo Script + Timer</text>
+  <rect x="448" y="250" width="166" height="30" rx="7" fill="#FAF7F2" stroke="#C99A5B" stroke-width="1.3"/>
+  <text x="531" y="269" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600" fill="#1D2A24">CartoonVideoPlan JSON</text>
+
+  <!-- Arrow from CartoonVideoPlan to Stage 4 -->
+  <line x1="628" y1="265" x2="656" y2="265" stroke="#1E4D3B" stroke-width="1.5"/>
+  <line x1="656" y1="265" x2="656" y2="190" stroke="#1E4D3B" stroke-width="1.5"/>
+  <line x1="656" y1="190" x2="674" y2="190" stroke="#1E4D3B" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <!-- Stage 4: Cute Cartoon Video Engine -->
+  <rect x="676" y="92" width="280" height="196" rx="12" fill="#FFFFFF" stroke="#1E4D3B" stroke-width="1.5"/>
+  <text x="816" y="114" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#1E4D3B">4 · CUTE CARTOON VIDEO ENGINE</text>
+
+  <rect x="692" y="128" width="248" height="66" rx="8" fill="#E7F0EA" stroke="#1E4D3B" stroke-width="1.2"/>
+  <text x="816" y="149" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#1E4D3B">Phase 1 · Live Cartoon Player (/videos)</text>
+  <text x="816" y="166" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#2A4C3E">Animated Turio SVG · Blink · Expressions</text>
+  <text x="816" y="182" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#2A4C3E">Props · Speech Bubbles · CC Captions · TTS</text>
+
+  <line x1="816" y1="194" x2="816" y2="210" stroke="#5F8D77" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arr-m)"/>
+
+  <rect x="692" y="212" width="248" height="64" rx="8" fill="#FFFFFF" stroke="#5F8D77" stroke-width="1.3" stroke-dasharray="5 3"/>
+  <text x="816" y="233" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#1D2A24">Phase 2 · Remotion MP4 Renderer</text>
+  <text x="816" y="249" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#55645C">Same React/Turio Scenes + TTS Audio</text>
+  <text x="816" y="264" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9.5" fill="#55645C">9:16 &amp; 16:9 MP4 → Supabase Signed URL</text>
+
+  <!-- Bottom Retention & Eval Bar -->
+  <rect x="24" y="316" width="932" height="58" rx="10" fill="#FAF7F2" stroke="#D5CCC0"/>
+  <text x="490" y="340" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#1D2A24">Privacy, Cost &amp; Quality Guardrails (Solo-Founder Safe)</text>
+  <text x="490" y="358" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#55645C">Zero raw file retention after extraction · No separate OCR/Vector DB · Editable review before generation · Exact source citations in SourceBrief · 20-doc eval set before shipping</text>
+
+  <!-- Legend -->
+  <line x1="290" y1="398" x2="320" y2="398" stroke="#1E4D3B" stroke-width="1.6"/>
+  <text x="328" y="402" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#55645C">Phase 1 (Build Next — One Next.js App)</text>
+  <line x1="575" y1="398" x2="605" y2="398" stroke="#5F8D77" stroke-width="1.4" stroke-dasharray="5 3"/>
+  <text x="613" y="402" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#55645C">Phase 2 (Downloadable MP4 Worker)</text>
+</svg>

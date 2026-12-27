@@ -1,291 +1,446 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Play, Pause, X, SkipForward, CheckSquare, Square, Film } from "lucide-react";
+import {
+  Play,
+  Pause,
+  SkipBack,
+  SkipForward,
+  Volume2,
+  VolumeX,
+  Trash2,
+  Plus,
+  Loader2,
+  X,
+  BookOpen,
+  Lightbulb,
+  Leaf,
+  Star,
+  BarChart3,
+  Heart,
+  HelpCircle,
+  Pencil,
+} from "lucide-react";
 import { Badge, Button, FieldLabel, PageHeader, fieldBaseClass } from "@/components/ui";
+import { TurioCharacter } from "@/components/TurioCharacter";
 import { useWorkspace } from "@/context/WorkspaceContext";
 import { useToast } from "@/components/ToastProvider";
-import type { LessonPlanDoc } from "@/lib/types";
+import { generateCartoonVideoAI } from "@/lib/ai-client";
+import {
+  deleteCartoonVideo,
+  loadCartoonVideos,
+  saveCartoonVideo,
+} from "@/lib/cartoon-store";
+import type {
+  CartoonBackdrop,
+  CartoonProp,
+  CartoonVideoPlan,
+  LanguageOption,
+} from "@/lib/types";
 import { cn } from "@/lib/utils";
 
-interface SceneItem {
-  id: string;
-  label: string;
-  durationSec: number;
-  caption: string;
-  narration: string;
-}
+const BACKDROP_STYLES: Record<
+  CartoonBackdrop,
+  { bg: string; label: string; accentBar: string; hill1: string; hill2: string }
+> = {
+  sunny_meadow: {
+    bg: "linear-gradient(180deg, #E8F3EC 0%, #FAF7F2 68%, #DCE8D9 100%)",
+    label: "Sunny meadow",
+    accentBar: "#5F8D77",
+    hill1: "#CFE0CE",
+    hill2: "#B9D1B9",
+  },
+  forest_classroom: {
+    bg: "linear-gradient(180deg, #E7F0EA 0%, #F4EFE6 100%)",
+    label: "Forest classroom",
+    accentBar: "#1E4D3B",
+    hill1: "#DDE8DF",
+    hill2: "#C7DBCC",
+  },
+  warm_chalkboard: {
+    bg: "linear-gradient(180deg, #FAF7F2 0%, #F1EBE0 100%)",
+    label: "Chalkboard corner",
+    accentBar: "#1E4D3B",
+    hill1: "#E4DDD2",
+    hill2: "#D8CFC0",
+  },
+  notebook_desk: {
+    bg: "linear-gradient(180deg, #FFFFFF 0%, #FAF7F2 100%)",
+    label: "Storybook desk",
+    accentBar: "#C99A5B",
+    hill1: "#F2ECE0",
+    hill2: "#E7DFCF",
+  },
+};
 
-interface VideoCardSpec {
-  id: string;
-  kind: "overall" | "example";
-  title: string;
-  subtitle: string;
-  audience: "Elementary" | "High School";
-  totalSec: number;
-  selected: boolean;
-  scenes: SceneItem[];
-}
-
-const SAMPLE_VIDEOS: VideoCardSpec[] = [
-  {
-    id: "vid_overall",
-    kind: "overall",
-    title: "Overall topic demo video — Photosynthesis",
-    subtitle: "Full 2-minute walkthrough covering hook, key process, and wrap-up.",
-    audience: "High School",
-    totalSec: 120,
-    selected: true,
-    scenes: [
-      { id: "sc_o1", label: "Hook", durationSec: 25, caption: "Does a mango tree visit the canteen for lunch?", narration: "\"Good day, Grade 7! Ever wondered how trees eat and grow tall without visiting a canteen?\"" },
-      { id: "sc_o2", label: "Inputs", durationSec: 35, caption: "Sunlight + water + carbon dioxide enter the leaf.", narration: "\"Three ingredients power the leaf: sunlight, water from roots, and carbon dioxide from air.\"" },
-      { id: "sc_o3", label: "Outputs", durationSec: 35, caption: "Glucose (plant food) + fresh oxygen released.", narration: "\"Inside chlorophyll, plants produce glucose energy and release the oxygen we breathe.\"" },
-      { id: "sc_o4", label: "Wrap-up", durationSec: 25, caption: "Sun, water, air go in — sugar and oxygen win.", narration: "\"Repeat with me! Sun, water, air go in — sugar and oxygen win!\"" },
-    ],
-  },
-  {
-    id: "vid_ex_1",
-    kind: "example",
-    title: "Example 1: The mango tree's kitchen",
-    subtitle: "Simple animated story explaining chlorophyll for younger learners.",
-    audience: "Elementary",
-    totalSec: 40,
-    selected: true,
-    scenes: [
-      { id: "sc_e1a", label: "Meet Chef Leaf", durationSec: 20, caption: "Chef Leaf cooks using bright sunlight.", narration: "\"Meet Chef Chlorophyll! No stove needed — just sunshine through the green leaf.\"" },
-      { id: "sc_e1b", label: "Plant energy", durationSec: 20, caption: "Sweet glucose + fresh oxygen bubbles.", narration: "\"Chef Leaf whips up glucose so the mango tree grows strong and shares clean air.\"" },
-    ],
-  },
-  {
-    id: "vid_ex_2",
-    kind: "example",
-    title: "Example 2: Why indoor plants lean to windows",
-    subtitle: "Short relatable curiosity clip showing sunlight chasing.",
-    audience: "High School",
-    totalSec: 35,
-    selected: true,
-    scenes: [
-      { id: "sc_e2a", label: "Observation", durationSec: 18, caption: "Why does a houseplant tilt toward the window?", narration: "\"Your houseplant isn't shy — it's leaning closer to capture sunlight.\"" },
-      { id: "sc_e2b", label: "Try it", durationSec: 17, caption: "Rotate the pot 180° and watch for three days.", narration: "\"Turn the pot around today and observe the direction it grows by Friday.\"" },
-    ],
-  },
-  {
-    id: "vid_ex_3",
-    kind: "example",
-    title: "Example 3: Local rice & banana farms",
-    subtitle: "Community example linking plants to daily food and clean air.",
-    audience: "Elementary",
-    totalSec: 45,
-    selected: false,
-    scenes: [
-      { id: "sc_e3a", label: "Harvest", durationSec: 22, caption: "From sunshine to warm rice on our table.", narration: "\"Every grain of rice starts with sunshine, rain, and green leaves in our farms.\"" },
-      { id: "sc_e3b", label: "Reflection", durationSec: 23, caption: "One tree gives shade, food, and clean air.", narration: "\"Next time you pass a banana or mango tree, thank it for keeping the air fresh.\"" },
-    ],
-  },
-];
+const PROP_ICONS: Record<CartoonProp, React.ComponentType<{ className?: string }>> = {
+  book: BookOpen,
+  pencil: Pencil,
+  bulb: Lightbulb,
+  leaf: Leaf,
+  star: Star,
+  chart: BarChart3,
+  heart: Heart,
+  question: HelpCircle,
+};
 
 export default function VideosPage() {
-  const { documents } = useWorkspace();
+  const { settings } = useWorkspace();
   const { notify } = useToast();
-  const plans = documents.filter((d): d is LessonPlanDoc => d.type === "lesson_plan");
 
-  const [videos, setVideos] = useState<VideoCardSpec[]>(SAMPLE_VIDEOS);
-  const [selectedPlanId, setSelectedPlanId] = useState(plans[0]?.id ?? "");
-  const [visualStyle, setVisualStyle] = useState("Clean illustrated");
-  const [voiceTone, setVoiceTone] = useState("Warm teacher");
-  const [aspect, setAspect] = useState<"9:16" | "16:9">("9:16");
-
-  const [activeVideo, setActiveVideo] = useState<VideoCardSpec | null>(null);
+  const [videos, setVideos] = useState<CartoonVideoPlan[]>([]);
+  const [activeId, setActiveId] = useState<string>("");
   const [sceneIdx, setSceneIdx] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [captionsOn, setCaptionsOn] = useState(true);
-  const [showTranscript, setShowTranscript] = useState(false);
+  const [voiceOn, setVoiceOn] = useState(false);
+  const [showTranscript, setShowTranscript] = useState(true);
+  const [aspect, setAspect] = useState<"16:9" | "9:16">("16:9");
+
+  const [showCreator, setShowCreator] = useState(false);
+  const [newTopic, setNewTopic] = useState("");
+  const [newSubject, setNewSubject] = useState("Science");
+  const [newGrade, setNewGrade] = useState("Grade 7");
+  const [newAudience, setNewAudience] = useState<"Elementary" | "High School">("Elementary");
+  const [newKind, setNewKind] = useState<"overall_demo" | "example_clip">("overall_demo");
+  const [newLang, setNewLang] = useState<LanguageOption>(settings.defaultLanguage);
+  const [creating, setCreating] = useState(false);
 
   useEffect(() => {
-    if (!playing || !activeVideo) return;
-    const t = setTimeout(() => {
+    const loaded = loadCartoonVideos();
+    setVideos(loaded);
+    if (loaded[0]) {
+      setActiveId(loaded[0].id);
+      setAspect(loaded[0].aspectRatio);
+    }
+  }, []);
+
+  const activeVideo = videos.find((v) => v.id === activeId) ?? videos[0] ?? null;
+  const activeScene = activeVideo?.scenes[sceneIdx] ?? activeVideo?.scenes[0] ?? null;
+
+  // Speak narration using browser Web Speech API when enabled
+  useEffect(() => {
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    if (playing && voiceOn && activeScene) {
+      const utter = new SpeechSynthesisUtterance(activeScene.narration);
+      utter.rate = 0.98;
+      utter.pitch = 1.08;
+      window.speechSynthesis.speak(utter);
+    }
+    return () => {
+      window.speechSynthesis.cancel();
+    };
+  }, [playing, voiceOn, activeScene]);
+
+  // Auto-advance cartoon scenes while playing
+  useEffect(() => {
+    if (!playing || !activeVideo || !activeScene) return;
+    const ms = Math.max(3800, Math.min(7000, activeScene.durationSeconds * 450));
+    const timer = window.setTimeout(() => {
       setSceneIdx((prev) => {
         if (prev + 1 >= activeVideo.scenes.length) {
           setPlaying(false);
-          return 0;
+          return prev;
         }
         return prev + 1;
       });
-    }, 3600);
-    return () => clearTimeout(t);
-  }, [playing, activeVideo, sceneIdx]);
+    }, ms);
+    return () => window.clearTimeout(timer);
+  }, [playing, activeVideo, activeScene]);
 
-  const toggleSelect = (id: string) => {
-    setVideos((prev) => prev.map((v) => (v.id === id ? { ...v, selected: !v.selected } : v)));
+  const selectVideo = (v: CartoonVideoPlan) => {
+    setPlaying(false);
+    setActiveId(v.id);
+    setSceneIdx(0);
+    setAspect(v.aspectRatio);
   };
 
-  const selectedCount = videos.filter((v) => v.selected).length;
+  const handleCreate = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newTopic.trim()) return;
+    setCreating(true);
+    try {
+      const res = await generateCartoonVideoAI({
+        kind: "cartoon_video",
+        topic: newTopic.trim(),
+        subject: newSubject,
+        gradeLevel: newGrade,
+        audience: newAudience,
+        language: newLang,
+        videoKind: newKind,
+        apiKeyOverride: settings.aiApiKeyOverride || undefined,
+      });
+      const updated = saveCartoonVideo(res.data);
+      setVideos(updated);
+      selectVideo(res.data);
+      setShowCreator(false);
+      setNewTopic("");
+      notify("Cute cartoon demo created and ready to play!");
+    } catch (err) {
+      notify(err instanceof Error ? err.message : "Could not create cartoon video.", "warning");
+    } finally {
+      setCreating(false);
+    }
+  };
+
+  const handleDelete = (id: string) => {
+    const updated = deleteCartoonVideo(id);
+    setVideos(updated);
+    if (activeId === id) {
+      setActiveId(updated[0]?.id ?? "");
+      setSceneIdx(0);
+      setPlaying(false);
+    }
+    notify("Removed cartoon video.", "info");
+  };
+
+  const backdrop = activeScene ? BACKDROP_STYLES[activeScene.backdrop] ?? BACKDROP_STYLES.sunny_meadow : BACKDROP_STYLES.sunny_meadow;
+  const PropIcon = activeScene?.propIcon ? PROP_ICONS[activeScene.propIcon] ?? Star : Star;
 
   return (
     <div className="space-y-8">
       <PageHeader
         title="Video studio"
-        subtitle="Preview an overall topic demo video plus optional short clips per lesson example — no video editing required."
+        subtitle="Play cute Turio cartoon demo videos and short example clips with captions, transcripts, and optional voiceover."
         action={
-          <Button
-            onClick={() =>
-              notify(`Queued ${selectedCount} storyboard(s) (${aspect}, ${voiceTone}). MP4 rendering arrives in Phase 2.`)
-            }
-          >
-            <Film className="w-4 h-4" />
-            <span>Queue selected ({selectedCount})</span>
+          <Button onClick={() => setShowCreator((v) => !v)}>
+            {showCreator ? <X className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
+            <span>{showCreator ? "Close" : "New cartoon clip"}</span>
           </Button>
         }
       />
 
-      <p className="text-xs text-on-accent bg-accent-soft px-3.5 py-2.5 rounded-lg inline-block">
-        UI preview: Interactive storyboard flow ready before automated MP4 rendering is connected.
-      </p>
-
-      {/* Clean Open Settings Row */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pb-6 border-b border-border">
-        <div>
-          <FieldLabel htmlFor="vid-plan">Source lesson plan</FieldLabel>
-          <select id="vid-plan" value={selectedPlanId} onChange={(e) => setSelectedPlanId(e.target.value)} className={fieldBaseClass}>
-            {plans.length === 0 ? <option>Sample Photosynthesis plan</option> : plans.map((p) => <option key={p.id} value={p.id}>{p.title}</option>)}
-          </select>
-        </div>
-        <div>
-          <FieldLabel htmlFor="vid-style">Visual style</FieldLabel>
-          <select id="vid-style" value={visualStyle} onChange={(e) => setVisualStyle(e.target.value)} className={fieldBaseClass}>
-            <option>Clean illustrated</option>
-            <option>Storybook</option>
-            <option>Whiteboard</option>
-          </select>
-        </div>
-        <div>
-          <FieldLabel htmlFor="vid-voice">Narrator voice</FieldLabel>
-          <select id="vid-voice" value={voiceTone} onChange={(e) => setVoiceTone(e.target.value)} className={fieldBaseClass}>
-            <option>Warm teacher</option>
-            <option>Cheerful kuya/ate</option>
-            <option>Energetic narrator</option>
-          </select>
-        </div>
-        <div>
-          <FieldLabel>Aspect ratio</FieldLabel>
-          <div className="grid grid-cols-2 gap-2">
-            {(["9:16", "16:9"] as const).map((ratio) => (
-              <button
-                key={ratio}
-                type="button"
-                aria-pressed={aspect === ratio}
-                onClick={() => setAspect(ratio)}
-                className={cn(
-                  "h-10 rounded-lg border text-xs font-medium transition cursor-pointer",
-                  aspect === ratio
-                    ? "border-primary bg-primary-soft text-primary"
-                    : "border-border bg-surface text-ink-muted hover:text-ink"
-                )}
-              >
-                {ratio === "9:16" ? "9:16 Phone" : "16:9 Screen"}
-              </button>
-            ))}
+      {showCreator && (
+        <form
+          onSubmit={handleCreate}
+          className="animate-fade-in rounded-2xl border border-border bg-surface-card p-5 space-y-4 max-w-2xl"
+        >
+          <h2 className="text-base font-semibold text-ink">Create a cute cartoon video</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="sm:col-span-2">
+              <FieldLabel htmlFor="cv-topic">Topic or lesson example</FieldLabel>
+              <input
+                id="cv-topic"
+                required
+                value={newTopic}
+                onChange={(e) => setNewTopic(e.target.value)}
+                placeholder="e.g., Water cycle, Simile vs Metaphor, or Sharing bibingka"
+                className={fieldBaseClass}
+              />
+            </div>
+            <div>
+              <FieldLabel htmlFor="cv-subject">Subject</FieldLabel>
+              <input id="cv-subject" value={newSubject} onChange={(e) => setNewSubject(e.target.value)} className={fieldBaseClass} />
+            </div>
+            <div>
+              <FieldLabel htmlFor="cv-grade">Grade level</FieldLabel>
+              <input id="cv-grade" value={newGrade} onChange={(e) => setNewGrade(e.target.value)} className={fieldBaseClass} />
+            </div>
+            <div>
+              <FieldLabel htmlFor="cv-aud">Audience style</FieldLabel>
+              <select id="cv-aud" value={newAudience} onChange={(e) => setNewAudience(e.target.value as "Elementary" | "High School")} className={fieldBaseClass}>
+                <option value="Elementary">Elementary (playful)</option>
+                <option value="High School">High school (friendly & crisp)</option>
+              </select>
+            </div>
+            <div>
+              <FieldLabel htmlFor="cv-kind">Video type</FieldLabel>
+              <select id="cv-kind" value={newKind} onChange={(e) => setNewKind(e.target.value as "overall_demo" | "example_clip")} className={fieldBaseClass}>
+                <option value="overall_demo">Overall topic demo (5 scenes)</option>
+                <option value="example_clip">Short example clip (3–4 scenes)</option>
+              </select>
+            </div>
+            <div>
+              <FieldLabel htmlFor="cv-lang">Language</FieldLabel>
+              <select id="cv-lang" value={newLang} onChange={(e) => setNewLang(e.target.value as LanguageOption)} className={fieldBaseClass}>
+                <option>English</option>
+                <option>Filipino</option>
+                <option>Bilingual</option>
+              </select>
+            </div>
           </div>
-        </div>
-      </div>
+          <Button type="submit" disabled={creating}>
+            {creating ? <Loader2 className="w-4 h-4 animate-spin" /> : <Play className="w-4 h-4 fill-current" />}
+            <span>{creating ? "Scripting cartoon..." : "Create cartoon video"}</span>
+          </Button>
+        </form>
+      )}
 
-      {/* Clean Hairline List of Videos */}
-      <div className="divide-y divide-border border-b border-border">
-        {videos.map((v) => (
-          <div key={v.id} className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-5">
-            <div className="flex items-start gap-3 min-w-0 flex-1">
-              <button
-                type="button"
-                onClick={() => toggleSelect(v.id)}
-                className="mt-0.5 text-primary cursor-pointer shrink-0"
-                aria-label={v.selected ? `Deselect ${v.title}` : `Select ${v.title}`}
-                aria-pressed={v.selected}
-              >
-                {v.selected ? <CheckSquare className="w-5 h-5" /> : <Square className="w-5 h-5 text-ink-muted" />}
-              </button>
-              <div className="min-w-0 space-y-1">
-                <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="text-[15px] font-semibold text-ink">{v.title}</h2>
-                  <Badge tone={v.kind === "overall" ? "primary" : "neutral"}>
-                    {v.kind === "overall" ? "Overall demo" : "Example clip"}
-                  </Badge>
-                  <Badge tone="accent">{v.audience}</Badge>
+      {/* Main Live Cartoon Stage */}
+      {activeVideo && activeScene && (
+        <section className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="space-y-0.5">
+              <div className="flex flex-wrap items-center gap-2">
+                <h2 className="text-lg font-semibold text-ink">{activeVideo.title}</h2>
+                <Badge tone="primary">
+                  {activeVideo.videoKind === "overall_demo" ? "Overall demo" : "Example clip"}
+                </Badge>
+                <Badge tone="accent">{activeVideo.audience}</Badge>
+              </div>
+              <p className="text-xs text-ink-muted tabular-nums">
+                {activeVideo.scenes.length} scenes · {activeVideo.totalSeconds}s planned · Phase 2 adds MP4 download
+              </p>
+            </div>
+            <div className="flex items-center gap-2">
+              {(["16:9", "9:16"] as const).map((r) => (
+                <button
+                  key={r}
+                  type="button"
+                  onClick={() => setAspect(r)}
+                  className={cn(
+                    "h-8 rounded-lg border px-2.5 text-xs font-medium cursor-pointer transition",
+                    aspect === r
+                      ? "border-primary bg-primary-soft text-primary"
+                      : "border-border bg-surface-card text-ink-muted hover:text-ink"
+                  )}
+                >
+                  {r === "16:9" ? "16:9 Class" : "9:16 Phone"}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div
+            className={cn(
+              "mx-auto relative overflow-hidden rounded-2xl border border-border shadow-xs transition-all",
+              aspect === "9:16" ? "max-w-xs aspect-[9/16]" : "w-full aspect-[16/9]"
+            )}
+            style={{ background: backdrop.bg }}
+          >
+            {/* Soft cute layered landscape hills */}
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 800 220"
+              preserveAspectRatio="none"
+              className="absolute inset-x-0 bottom-0 w-full h-[38%] pointer-events-none"
+            >
+              <path d="M0 110 Q220 40 440 100 T800 85 L800 220 L0 220 Z" fill={backdrop.hill1} opacity="0.75" />
+              <path d="M0 140 Q180 95 390 138 T800 120 L800 220 L0 220 Z" fill={backdrop.hill2} opacity="0.85" />
+            </svg>
+
+            {/* Scene header chip */}
+            <div className="absolute top-3.5 left-4 right-4 flex items-center justify-between gap-2 z-10">
+              <span className="rounded-full bg-surface-card/90 border border-border px-2.5 py-1 text-[11px] font-semibold text-primary">
+                Scene {sceneIdx + 1}/{activeVideo.scenes.length} · {activeScene.title}
+              </span>
+              <span className="rounded-full bg-surface-card/90 border border-border px-2 py-1 text-[10px] font-medium text-ink-muted tabular-nums">
+                {activeScene.durationSeconds}s
+              </span>
+            </div>
+
+            {/* Scene actors: Cute Board Card + Animated Blinking Turio */}
+            <div
+              key={`${activeVideo.id}-${activeScene.id}`}
+              className={cn(
+                "relative z-10 h-full w-full flex items-center justify-center px-5 pt-12 pb-16",
+                aspect === "9:16" ? "flex-col gap-3 text-center" : "flex-row gap-6 sm:gap-10"
+              )}
+            >
+              {/* Animated Turio */}
+              <div className="turio-hop-in shrink-0">
+                <TurioCharacter
+                  mood={activeScene.mood}
+                  size={aspect === "9:16" ? 116 : 148}
+                  className={aspect === "9:16" ? "w-28 h-28" : "w-24 h-24 sm:w-36 sm:h-36"}
+                />
+              </div>
+
+              {/* Clean Cute Educational Chalkboard Card */}
+              <div className="turio-bubble-pop max-w-sm rounded-2xl border-2 border-primary/20 bg-surface-card/95 p-4 sm:p-5 shadow-xs space-y-2">
+                <div className="flex items-center gap-2 text-primary justify-center sm:justify-start">
+                  <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary-soft">
+                    <PropIcon className="w-4 h-4" />
+                  </span>
+                  <span className="text-xs font-semibold uppercase tracking-wider">
+                    {activeScene.title}
+                  </span>
                 </div>
-                <p className="text-sm text-ink-muted">{v.subtitle}</p>
-                <p className="text-xs text-ink-muted">
-                  {v.totalSec}s • {v.scenes.length} scenes
+                {activeScene.boardText && (
+                  <p className="text-lg sm:text-2xl font-bold text-ink leading-snug">
+                    {activeScene.boardText}
+                  </p>
+                )}
+                <p className="text-xs sm:text-sm text-ink-muted leading-snug">
+                  {activeScene.captionText}
                 </p>
               </div>
             </div>
-            <Button
-              variant="secondary"
-              size="sm"
-              className="shrink-0 self-start sm:self-center"
-              onClick={() => {
-                setActiveVideo(v);
-                setSceneIdx(0);
-                setPlaying(true);
-              }}
-            >
-              <Play className="w-3.5 h-3.5 fill-current" />
-              <span>Preview</span>
-            </Button>
-          </div>
-        ))}
-      </div>
 
-      {/* Minimal Scene Player Modal */}
-      {activeVideo && activeVideo.scenes[sceneIdx] && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={activeVideo.title}
-          className="fixed inset-0 z-50 bg-black/65 flex items-center justify-center p-4"
-        >
-          <div className="animate-fade-in w-full max-w-xl rounded-2xl border border-border bg-surface p-6 space-y-5">
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <p className="text-xs text-ink-muted">{visualStyle} • {voiceTone} • {aspect}</p>
-                <h3 className="text-base font-semibold text-ink mt-0.5">{activeVideo.title}</h3>
-              </div>
-              <button
-                type="button"
-                onClick={() => { setPlaying(false); setActiveVideo(null); }}
-                className="h-8 w-8 flex items-center justify-center rounded-lg text-ink-muted hover:bg-surface-muted cursor-pointer"
-                aria-label="Close preview"
+            {/* Synced Closed Captions */}
+            {captionsOn && (
+              <div
+                aria-live="polite"
+                className="absolute inset-x-4 bottom-3 z-20 mx-auto max-w-lg rounded-lg bg-ink/85 px-3.5 py-2 text-center text-xs sm:text-[13px] font-medium text-white leading-snug"
               >
-                <X className="w-4 h-4" />
-              </button>
+                {activeScene.narration}
+              </div>
+            )}
+          </div>
+
+          {/* Player Controls & Progress Scrubber */}
+          <div className="rounded-xl border border-border bg-surface-card p-4 space-y-3">
+            <div className="flex gap-1.5">
+              {activeVideo.scenes.map((sc, i) => (
+                <button
+                  key={sc.id}
+                  type="button"
+                  onClick={() => setSceneIdx(i)}
+                  className={cn(
+                    "h-2 flex-1 rounded-full transition cursor-pointer",
+                    i === sceneIdx ? "bg-primary" : i < sceneIdx ? "bg-primary/40" : "bg-surface-muted"
+                  )}
+                  aria-label={`Jump to scene ${i + 1}: ${sc.title}`}
+                />
+              ))}
             </div>
 
-            <div className="rounded-xl bg-surface-muted aspect-[16/9] p-6 flex flex-col items-center justify-center text-center space-y-3 relative">
-              <span className="text-xs font-semibold text-primary">
-                Scene {sceneIdx + 1} of {activeVideo.scenes.length} — {activeVideo.scenes[sceneIdx].label}
-              </span>
-              <p className="text-xl font-semibold text-ink max-w-md leading-snug">
-                {activeVideo.scenes[sceneIdx].caption}
-              </p>
-              {captionsOn && (
-                <div
-                  aria-live="polite"
-                  className="absolute inset-x-4 bottom-3 rounded-md bg-black/80 px-3 py-1.5 text-xs font-medium text-white"
-                >
-                  {activeVideo.scenes[sceneIdx].narration}
-                </div>
-              )}
-            </div>
-
-            <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2">
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  onClick={() => setSceneIdx((i) => Math.max(0, i - 1))}
+                  disabled={sceneIdx === 0}
+                  aria-label="Previous scene"
+                >
+                  <SkipBack className="w-3.5 h-3.5" />
+                </Button>
+                <Button size="sm" onClick={() => setPlaying((p) => !p)}>
+                  {playing ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5 fill-current" />}
+                  <span>{playing ? "Pause" : "Play cartoon"}</span>
+                </Button>
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  onClick={() => setSceneIdx((i) => (i + 1) % activeVideo.scenes.length)}
+                  aria-label="Next scene"
+                >
+                  <SkipForward className="w-3.5 h-3.5" />
+                </Button>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  aria-pressed={voiceOn}
+                  onClick={() => setVoiceOn((v) => !v)}
+                  className={cn(
+                    "inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium cursor-pointer transition",
+                    voiceOn ? "border-primary bg-primary-soft text-primary" : "border-border text-ink-muted hover:text-ink"
+                  )}
+                >
+                  {voiceOn ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
+                  <span>Voice {voiceOn ? "On" : "Off"}</span>
+                </button>
                 <button
                   type="button"
                   aria-pressed={captionsOn}
                   onClick={() => setCaptionsOn((v) => !v)}
                   className={cn(
-                    "h-8 rounded-md border px-2.5 text-xs font-semibold transition cursor-pointer",
-                    captionsOn
-                      ? "border-primary bg-primary-soft text-primary"
-                      : "border-border text-ink-muted hover:text-ink"
+                    "h-8 rounded-lg border px-2.5 text-xs font-medium cursor-pointer transition",
+                    captionsOn ? "border-primary bg-primary-soft text-primary" : "border-border text-ink-muted hover:text-ink"
                   )}
                 >
                   CC {captionsOn ? "On" : "Off"}
@@ -295,74 +450,85 @@ export default function VideosPage() {
                   aria-pressed={showTranscript}
                   onClick={() => setShowTranscript((v) => !v)}
                   className={cn(
-                    "h-8 rounded-md border px-2.5 text-xs font-semibold transition cursor-pointer",
-                    showTranscript
-                      ? "border-primary bg-primary-soft text-primary"
-                      : "border-border text-ink-muted hover:text-ink"
+                    "h-8 rounded-lg border px-2.5 text-xs font-medium cursor-pointer transition",
+                    showTranscript ? "border-primary bg-primary-soft text-primary" : "border-border text-ink-muted hover:text-ink"
                   )}
                 >
-                  {showTranscript ? "Hide transcript" : "Show transcript"}
+                  {showTranscript ? "Hide script" : "Show script"}
                 </button>
               </div>
-              <span className="text-xs text-ink-muted">WCAG captions & transcript</span>
             </div>
 
             {showTranscript && (
-              <div className="max-h-36 overflow-y-auto rounded-lg border border-border bg-surface p-3 space-y-2 text-xs">
+              <div className="pt-2 border-t border-border grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                 {activeVideo.scenes.map((sc, i) => (
                   <button
                     key={sc.id}
                     type="button"
                     onClick={() => setSceneIdx(i)}
                     className={cn(
-                      "block w-full rounded-md p-2 text-left transition cursor-pointer",
-                      i === sceneIdx ? "bg-primary-soft text-ink" : "text-ink-muted hover:bg-surface-muted"
+                      "rounded-lg border p-2.5 text-left transition cursor-pointer",
+                      i === sceneIdx
+                        ? "border-primary/40 bg-primary-soft/60 text-ink"
+                        : "border-transparent bg-surface text-ink-muted hover:bg-surface-muted"
                     )}
                   >
                     <strong className="text-primary">
-                      {i + 1}. {sc.label} ({sc.durationSec}s):
-                    </strong>{" "}
-                    {sc.narration}
+                      {i + 1}. {sc.title} ({sc.durationSeconds}s)
+                    </strong>
+                    <p className="mt-0.5 leading-snug">{sc.narration}</p>
                   </button>
                 ))}
               </div>
             )}
+          </div>
+        </section>
+      )}
 
-            <div className="flex gap-1.5">
-              {activeVideo.scenes.map((sc, i) => (
-                <button
-                  key={sc.id}
-                  type="button"
-                  onClick={() => setSceneIdx(i)}
-                  className={cn(
-                    "h-1.5 flex-1 rounded-full transition cursor-pointer",
-                    i === sceneIdx ? "bg-primary" : i < sceneIdx ? "bg-primary/35" : "bg-border"
-                  )}
-                  aria-label={`Jump to scene ${i + 1}`}
-                />
-              ))}
-            </div>
-
-            <div className="flex items-center justify-between">
-              <span className="text-xs text-ink-muted">{activeVideo.scenes[sceneIdx].durationSec}s scene</span>
-              <div className="flex items-center gap-2">
-                <Button size="sm" onClick={() => setPlaying((p) => !p)}>
-                  {playing ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5 fill-current" />}
-                  <span>{playing ? "Pause" : "Play"}</span>
+      {/* Saved Cartoon Videos Library */}
+      <section className="space-y-3 pt-2">
+        <h2 className="text-base font-semibold text-ink">Your cartoon videos ({videos.length})</h2>
+        <div className="divide-y divide-border border-y border-border">
+          {videos.map((v) => (
+            <div key={v.id} className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 py-4">
+              <div className="min-w-0 space-y-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => selectVideo(v)}
+                    className="text-sm font-semibold text-ink hover:text-primary transition cursor-pointer text-left"
+                  >
+                    {v.title}
+                  </button>
+                  <Badge tone={v.videoKind === "overall_demo" ? "primary" : "neutral"}>
+                    {v.videoKind === "overall_demo" ? "Demo" : "Example clip"}
+                  </Badge>
+                  <Badge tone="accent">{v.audience}</Badge>
+                </div>
+                <p className="text-xs text-ink-muted tabular-nums">
+                  {v.topic} · {v.scenes.length} scenes · {v.totalSeconds}s
+                </p>
+              </div>
+              <div className="flex items-center gap-2 shrink-0">
+                <Button variant={v.id === activeVideo?.id ? "primary" : "secondary"} size="sm" onClick={() => selectVideo(v)}>
+                  <Play className="w-3.5 h-3.5 fill-current" />
+                  <span>{v.id === activeVideo?.id ? "Playing" : "Open"}</span>
                 </Button>
-                <Button
-                  variant="secondary"
-                  size="sm"
-                  onClick={() => setSceneIdx((i) => (i + 1) % activeVideo.scenes.length)}
-                >
-                  <SkipForward className="w-3.5 h-3.5" />
-                  <span>Next</span>
-                </Button>
+                {videos.length > 1 && (
+                  <button
+                    type="button"
+                    onClick={() => handleDelete(v.id)}
+                    aria-label={`Delete ${v.title}`}
+                    className="h-8 w-8 flex items-center justify-center rounded-lg text-ink-muted hover:bg-surface-muted hover:text-ink cursor-pointer"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </button>
+                )}
               </div>
             </div>
-          </div>
+          ))}
         </div>
-      )}
+      </section>
     </div>
   );
 }

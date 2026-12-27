@@ -209,6 +209,56 @@ export interface SlideThemeSpec {
   pptxMuted: string;
 }
 
+export interface SourceBrief {
+  id: string;
+  fileNames: string[];
+  detectedTitle: string;
+  detectedSubject: string;
+  suggestedGradeLevel: string;
+  language: LanguageOption;
+  summary: string;
+  keyConcepts: { heading: string; explanation: string; sourceLabel: string }[];
+  selectableExamples: {
+    id: string;
+    title: string;
+    text: string;
+    sourceLabel: string;
+    selectedForVideo: boolean;
+  }[];
+  warnings: string[];
+  source: "gemini" | "template";
+  createdAt: string;
+}
+
+export type CartoonMood = "wave" | "explain" | "think" | "point" | "celebrate" | "curious";
+export type CartoonBackdrop = "forest_classroom" | "warm_chalkboard" | "notebook_desk" | "sunny_meadow";
+export type CartoonProp = "book" | "pencil" | "bulb" | "leaf" | "star" | "chart" | "heart" | "question";
+
+export interface CartoonScene {
+  id: string;
+  order: number;
+  title: string;
+  durationSeconds: number;
+  mood: CartoonMood;
+  backdrop: CartoonBackdrop;
+  narration: string;
+  captionText: string;
+  boardText?: string;
+  propIcon?: CartoonProp;
+}
+
+export interface CartoonVideoPlan {
+  id: string;
+  videoKind: "overall_demo" | "example_clip";
+  audience: "Elementary" | "High School";
+  aspectRatio: "9:16" | "16:9";
+  title: string;
+  topic: string;
+  scenes: CartoonScene[];
+  totalSeconds: number;
+  createdAt: string;
+}
+
 export interface GenerateLessonPlanRequest {
   kind: "lesson_plan";
   templateId: TemplateId;
@@ -222,6 +272,7 @@ export interface GenerateLessonPlanRequest {
   customObjectives?: string;
   quarterOrTerm?: string;
   extraNotes?: string;
+  sourceContext?: string;
   apiKeyOverride?: string;
 }
 
@@ -236,6 +287,7 @@ export interface GeneratePresentationRequest {
   objectives?: string[];
   outlineHints?: string;
   sourcePlanTitle?: string;
+  sourceContext?: string;
   apiKeyOverride?: string;
 }
 
@@ -250,6 +302,20 @@ export interface GenerateDemoRequest {
   objectives?: string[];
   sectionTitles?: string[];
   slideTitles?: string[];
+  sourceContext?: string;
+  apiKeyOverride?: string;
+}
+
+export interface GenerateCartoonVideoRequest {
+  kind: "cartoon_video";
+  topic: string;
+  subject: string;
+  gradeLevel: string;
+  audience: "Elementary" | "High School";
+  language: LanguageOption;
+  videoKind: "overall_demo" | "example_clip";
+  selectedExamples?: { title: string; text: string }[];
+  sourceContext?: string;
   apiKeyOverride?: string;
 }
 
@@ -269,4 +335,5 @@ export type GenerateRequest =
   | GenerateLessonPlanRequest
   | GeneratePresentationRequest
   | GenerateDemoRequest
+  | GenerateCartoonVideoRequest
   | RefineSectionRequest;
