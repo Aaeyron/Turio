@@ -95,11 +95,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         className="no-print hidden md:fixed md:inset-y-0 md:left-0 md:flex md:w-60 md:flex-col border-r border-border bg-surface-card z-30"
         aria-label="Sidebar navigation"
       >
-        <div className="flex items-center gap-2.5 px-4 h-14 border-b border-border shrink-0">
+        <div className="flex items-center gap-2.5 px-4 h-16 border-b border-border shrink-0">
           <Link href="/" className="flex items-center gap-2.5 min-w-0">
-            <TurioMascot size={38} />
-            <span className="text-sm font-bold tracking-tight text-ink truncate">
-              YourFriendlyTurio
+            <TurioMascot size={44} />
+            <span className="text-xl font-bold tracking-[-0.025em] text-ink truncate">
+              Turio
             </span>
           </Link>
         </div>
@@ -148,11 +148,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </aside>
 
       {/* Mobile Slim Sticky Header */}
-      <header className="no-print sticky top-0 z-20 flex md:hidden h-14 items-center justify-between gap-2 border-b border-border bg-surface-card/95 px-4 backdrop-blur-sm">
+      <header className="no-print sticky top-0 z-20 flex md:hidden h-15 items-center justify-between gap-2 border-b border-border bg-surface-card/95 px-4 backdrop-blur-sm">
         <Link href="/" className="flex items-center gap-2 min-w-0">
-          <TurioMascot size={34} />
-          <span className="text-sm font-bold tracking-tight text-ink truncate">
-            YourFriendlyTurio
+          <TurioMascot size={38} />
+          <span className="text-lg font-bold tracking-[-0.025em] text-ink truncate">
+            Turio
           </span>
         </Link>
         <div className="flex items-center gap-1.5">
