@@ -178,19 +178,42 @@ function StudioInner() {
         subtitle="Send your topic details once to generate a linked lesson plan, slide deck, demo script, and optional video plan."
       />
 
-      <form onSubmit={handleGenerate} className="space-y-8">
-        <div className="space-y-2.5">
+      <form onSubmit={handleGenerate} className="space-y-7">
+        <div className="space-y-3">
           <FieldLabel htmlFor="studio-prompt">Topic & instructions</FieldLabel>
-          <textarea
-            id="studio-prompt"
-            rows={4}
-            value={prompt}
-            onChange={(e) => setPrompt(e.target.value)}
-            placeholder="Describe your topic, grade level, tone, and any examples you want included..."
-            className={cn(fieldBaseClass, "py-3 resize-none")}
-          />
-          <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-ink-muted">
-            <span>Examples:</span>
+
+          {/* White elevated AI chat composer box */}
+          <div className="rounded-2xl border border-border bg-surface-card shadow-[0_1px_3px_rgba(29,42,36,0.05)] transition focus-within:border-primary/70 focus-within:ring-3 focus-within:ring-primary/10">
+            <textarea
+              id="studio-prompt"
+              rows={4}
+              value={prompt}
+              onChange={(e) => setPrompt(e.target.value)}
+              placeholder="Tell Turio your lesson topic, grade level, preferred tone, and any real-life examples you want included..."
+              className="w-full resize-none rounded-t-2xl bg-transparent px-4 pt-4 pb-2 text-sm sm:text-[15px] text-ink placeholder:text-ink-muted/75 focus:outline-none leading-relaxed"
+            />
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/70 px-3.5 py-2.5">
+              <div className="flex items-center gap-3 text-xs text-ink-muted">
+                <span className="tabular-nums">{prompt.length} chars</span>
+                {prompt.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setPrompt("")}
+                    className="font-medium text-ink-muted hover:text-ink transition cursor-pointer"
+                  >
+                    Clear
+                  </button>
+                )}
+              </div>
+              <Button type="submit" size="sm" disabled={generating}>
+                {generating ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Send className="w-3.5 h-3.5" />}
+                <span>{generating ? stepText || "Preparing..." : "Generate bundle"}</span>
+              </Button>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 text-xs text-ink-muted">
+            <span className="mr-0.5">Try:</span>
             {STARTER_PROMPTS.map((s) => (
               <button
                 type="button"
@@ -202,7 +225,7 @@ function StudioInner() {
                   setTemplateId(s.template);
                   setVideoAudience(["Grade 1", "Grade 2", "Grade 3", "Grade 4", "Grade 5", "Grade 6"].includes(s.grade) ? "Elementary" : "High School");
                 }}
-                className="text-primary hover:underline cursor-pointer"
+                className="rounded-full border border-border bg-surface-card px-3 py-1 font-medium text-ink-muted hover:border-primary/40 hover:text-primary transition cursor-pointer"
               >
                 {s.label}
               </button>
@@ -230,7 +253,7 @@ function StudioInner() {
                   "inline-flex h-9 items-center gap-1.5 rounded-lg border px-3 text-xs font-medium transition cursor-pointer",
                   item.on
                     ? "border-primary bg-primary-soft text-primary"
-                    : "border-border bg-surface text-ink-muted hover:text-ink"
+                    : "border-border bg-surface-card text-ink-muted hover:text-ink"
                 )}
               >
                 {item.on && <Check className="w-3.5 h-3.5" />}
@@ -244,29 +267,29 @@ function StudioInner() {
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-4 border-t border-border">
           <div>
             <FieldLabel htmlFor="studio-subject">Subject</FieldLabel>
-            <input id="studio-subject" list="st-sub" value={subject} onChange={(e) => setSubject(e.target.value)} className={fieldBaseClass} />
+            <input id="studio-subject" list="st-sub" value={subject} onChange={(e) => setSubject(e.target.value)} className={cn(fieldBaseClass, "bg-surface-card")} />
             <datalist id="st-sub">{SUBJECT_SUGGESTIONS.map((s) => <option key={s} value={s} />)}</datalist>
           </div>
           <div>
             <FieldLabel htmlFor="studio-grade">Grade level</FieldLabel>
-            <input id="studio-grade" list="st-grd" value={gradeLevel} onChange={(e) => setGradeLevel(e.target.value)} className={fieldBaseClass} />
+            <input id="studio-grade" list="st-grd" value={gradeLevel} onChange={(e) => setGradeLevel(e.target.value)} className={cn(fieldBaseClass, "bg-surface-card")} />
             <datalist id="st-grd">{GRADE_LEVEL_SUGGESTIONS.map((g) => <option key={g} value={g} />)}</datalist>
           </div>
           <div>
             <FieldLabel htmlFor="studio-template">Template</FieldLabel>
-            <select id="studio-template" value={templateId} onChange={(e) => setTemplateId(e.target.value as TemplateId)} className={fieldBaseClass}>
+            <select id="studio-template" value={templateId} onChange={(e) => setTemplateId(e.target.value as TemplateId)} className={cn(fieldBaseClass, "bg-surface-card")}>
               {LESSON_TEMPLATES.map((t) => <option key={t.id} value={t.id}>{t.shortName} — {t.category}</option>)}
             </select>
           </div>
           <div>
             <FieldLabel htmlFor="studio-theme">Slide theme</FieldLabel>
-            <select id="studio-theme" value={themeId} onChange={(e) => setThemeId(e.target.value as SlideThemeId)} className={fieldBaseClass}>
+            <select id="studio-theme" value={themeId} onChange={(e) => setThemeId(e.target.value as SlideThemeId)} className={cn(fieldBaseClass, "bg-surface-card")}>
               {SLIDE_THEMES.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
             </select>
           </div>
           <div>
             <FieldLabel htmlFor="studio-lang">Language</FieldLabel>
-            <select id="studio-lang" value={language} onChange={(e) => setLanguage(e.target.value as LanguageOption)} className={fieldBaseClass}>
+            <select id="studio-lang" value={language} onChange={(e) => setLanguage(e.target.value as LanguageOption)} className={cn(fieldBaseClass, "bg-surface-card")}>
               <option>English</option>
               <option>Filipino</option>
               <option>Bilingual</option>
@@ -274,18 +297,11 @@ function StudioInner() {
           </div>
           <div>
             <FieldLabel htmlFor="studio-audience">Video style</FieldLabel>
-            <select id="studio-audience" value={videoAudience} onChange={(e) => setVideoAudience(e.target.value as "Elementary" | "High School")} className={fieldBaseClass}>
+            <select id="studio-audience" value={videoAudience} onChange={(e) => setVideoAudience(e.target.value as "Elementary" | "High School")} className={cn(fieldBaseClass, "bg-surface-card")}>
               <option value="Elementary">Elementary</option>
               <option value="High School">High school</option>
             </select>
           </div>
-        </div>
-
-        <div className="pt-2">
-          <Button type="submit" size="lg" disabled={generating}>
-            {generating ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
-            <span>{generating ? stepText || "Preparing..." : "Generate bundle"}</span>
-          </Button>
         </div>
       </form>
 
