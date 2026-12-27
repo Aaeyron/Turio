@@ -29,7 +29,7 @@
 - [Current Tech Stack](#current-tech-stack)
 - [Getting Started (Local Development)](#getting-started-local-development)
   - [Optional: Enable Live Google Gemini AI](#optional-enable-live-google-gemini-ai)
-  - [Optional: Enable Supabase Cloud Sync](#optional-enable-supabase-cloud-sync)
+  - [Planned: Direct PostgreSQL Backend](#planned-direct-postgresql-backend)
 - [Repository Structure](#repository-structure)
 - [Notes](#notes)
 
@@ -70,10 +70,10 @@ YourFriendlyTurio uses an **online-only, web-first modular architecture** design
 | Layer | Responsibility |
 | --- | --- |
 | **Presentation (Web UI)** | Mobile-first responsive pages, Light/Dark mode, WCAG 2.2 AA accessibility, online connection guard banner, and installable web manifest. |
-| **Workspace Store & Cloud DB** | Stores lesson plans, slide decks, demo scripts, folders, and settings via **Supabase** (`supabase/schema.sql`) when configured (with browser IndexedDB persistence only for local demo previews). |
-| **API & AI Orchestration** | `/api/generate` sends structured JSON prompts to **Google Gemini** and falls back to the server template engine (`src/lib/ai-fallback.ts`) when no API key is configured. |
+| **Workspace Store & Planned DB** | Frontend phase stores lesson plans, slide decks, demo scripts, folders, and settings locally in the browser; planned backend uses **direct PostgreSQL** (`db/schema.sql`) behind Next.js API routes. |
+| **API & AI Orchestration** | `/api/generate` and `/api/ingest` send structured JSON prompts to **Google Gemini** and fall back to the server template engine (`src/lib/ai/ai-fallback.ts`) when no API key is configured. |
 | **Document Export Engine** | Generates formatted **DOCX** (`docx`), **PPTX** (`pptxgenjs`), and **PDF** (`jspdf` + `jspdf-autotable`) directly in the browser. |
-| **Cloud Sync (Optional)** | Connects to **Supabase** (`supabase/schema.sql`) when credentials are provided, enabling accounts and multi-device sync across web and future mobile apps. |
+| **Backend Persistence (Planned)** | Standard **PostgreSQL 15+** (`db/schema.sql`, see [`docs/architecture/backend-postgresql.md`](./docs/architecture/backend-postgresql.md)) accessed strictly server-side for accounts and multi-device sync across web and future mobile apps. |
 | **Video Generation Pipeline** *(planned rendering backend)* | Currently delivers an interactive **Storyboard & Scene Preview Studio** (`/videos`) with captions and transcripts; future backend connects TTS narration, visual scene rendering, and MP4 export. |
 
 [↑ Back to top](#top)
@@ -173,7 +173,7 @@ YourFriendlyTurio aligns with specific targets in the **United Nations 2030 Agen
 ## Platform Strategy
 
 1. **Web-First, Online-Only (Current Focus):** Responsive Next.js web application requiring an internet connection so students can use it immediately from phone and laptop browsers.
-2. **Future Mobile Expansion (Android & Apple):** Shared TypeScript data models (`src/lib/types.ts`), API routes, and optional Supabase schema (`supabase/schema.sql`) ready for future Google Play and Apple App Store apps.
+2. **Future Mobile Expansion (Android & Apple):** Shared TypeScript data models (`src/lib/core/types.ts`), Next.js API routes, and standard PostgreSQL schema (`db/schema.sql`) ready for future Google Play and Apple App Store apps.
 
 ---
 
@@ -182,7 +182,7 @@ YourFriendlyTurio aligns with specific targets in the **United Nations 2030 Agen
 - **Framework:** Next.js 15 (App Router, TypeScript)
 - **Styling:** Tailwind CSS v4 (CSS-first theme tokens, Light & Dark mode), `Inter` font, `lucide-react` icons
 - **AI Layer:** Pluggable `/api/generate` endpoint supporting **Google Gemini** (`gemini-2.5-flash` by default) with a server-side template engine fallback when no API key is configured
-- **Workspace Storage & Cloud DB:** Optional **Supabase** Postgres (`@supabase/supabase-js`, `supabase/schema.sql`) for live cloud persistence (browser IndexedDB retained for local demo previews only)
+- **Workspace Storage & Planned DB:** Browser workspace storage for the frontend preview; **direct PostgreSQL 15+** (`db/schema.sql`) planned behind Next.js API routes (no client-side DB SDK)
 - **Document Exports (Browser-Side):** `docx`, `pptxgenjs`, `jspdf` + `jspdf-autotable`
 
 ---
@@ -204,9 +204,10 @@ GEMINI_MODEL=gemini-2.5-flash
 ```
 *(You can also enter a temporary key inside **Settings** for quick demos. Without a key, the server template engine is used.)*
 
-### Optional: Enable Supabase Cloud Sync
-1. Run [`supabase/schema.sql`](./supabase/schema.sql) in your Supabase SQL Editor.
-2. Add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` to `.env.local` (or inside **Settings**).
+### Planned: Direct PostgreSQL Backend
+1. Provision a PostgreSQL 15+ database and run [`db/schema.sql`](./db/schema.sql).
+2. Add server-only `DATABASE_URL` and `SESSION_SECRET` variables to `.env.local` (never prefixed with `NEXT_PUBLIC_`).
+3. See [`docs/architecture/backend-postgresql.md`](./docs/architecture/backend-postgresql.md) for the planned API route map and security rules.
 
 ---
 
@@ -225,16 +226,16 @@ src/
   lib/
     ai/                # AI API client & server template fallback
     core/              # Shared types, templates, exporters, utilities
-    storage/           # Browser persistence, Supabase helpers, seed & cartoon store
+    storage/           # Browser persistence, seed & cartoon video store
 public/
   diagrams/            # Architecture & workflow SVG diagrams
   mascot/              # Turio hero & pose sheet artwork
   icon.svg             # App favicon mark
 docs/
-  architecture/        # System & feature architecture specs
+  architecture/        # System & PostgreSQL backend architecture specs
   design/              # Design system documentation
   research/            # Capstone/startup paper (.docx & .md) & writing terms
-supabase/              # Optional Postgres schema & RLS policies
+db/                    # Standard PostgreSQL 15+ schema (db/schema.sql)
 ```
 
 ---

@@ -74,19 +74,19 @@
   <text x="785" y="295" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="700" fill="#55645C">OPTIONAL &amp; PLANNED SERVICES</text>
 
   <rect x="665" y="318" width="240" height="62" rx="8" fill="#FFFFFF" stroke="#6B7F75" stroke-width="1.2" stroke-dasharray="4 3"/>
-  <text x="785" y="340" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#1D2A24">Supabase Cloud Sync</text>
-  <text x="785" y="357" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#55645C">Auth · Postgres · Storage</text>
-  <text x="785" y="371" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9.5" fill="#6B7F75">(Optional via supabase/schema.sql)</text>
+  <text x="785" y="340" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#1D2A24">Direct PostgreSQL DB</text>
+  <text x="785" y="357" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#55645C">Users · Plans · Videos · Surveys</text>
+  <text x="785" y="371" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9.5" fill="#6B7F75">(Planned via db/schema.sql)</text>
 
   <rect x="665" y="398" width="240" height="68" rx="8" fill="#FFFFFF" stroke="#6B7F75" stroke-width="1.2" stroke-dasharray="4 3"/>
   <text x="785" y="420" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#1D2A24">AI Video Pipeline</text>
   <text x="785" y="437" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#55645C">TTS · Scenes · Captions → MP4</text>
   <text x="785" y="452" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9.5" fill="#6B7F75">(UI preview live · Backend planned)</text>
 
-  <!-- Sync arrow between IndexedDB and Supabase -->
+  <!-- Sync arrow between workspace and PostgreSQL backend -->
   <path d="M295 393 L315 393 L315 510 L785 510 L785 380" stroke="#6B7F75" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arrow-muted)"/>
-  <rect x="442" y="499" width="160" height="20" fill="#FFFFFF"/>
-  <text x="522" y="513" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#55645C">Direct cloud save when configured</text>
+  <rect x="434" y="499" width="176" height="20" fill="#FFFFFF"/>
+  <text x="522" y="513" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#55645C">Via server API routes (planned)</text>
 
   <!-- Legend -->
   <line x1="295" y1="540" x2="325" y2="540" stroke="#1E4D3B" stroke-width="1.6"/>

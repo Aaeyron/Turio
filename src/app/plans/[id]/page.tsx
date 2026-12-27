@@ -7,11 +7,12 @@ import {
   ArrowLeft,
   BookOpen,
   Calendar,
+  CheckCircle2,
+  Clapperboard,
   Clock,
   Compass,
   GraduationCap,
   Loader2,
-  Mic,
   Package,
   Plus,
   Presentation,
@@ -24,9 +25,10 @@ import { ExportMenu } from "@/components/workspace/ExportMenu";
 import { Badge, Button, FieldLabel, SurfacePanel, fieldBaseClass } from "@/components/ui";
 import { useWorkspace } from "@/context/WorkspaceContext";
 import { useToast } from "@/components/providers/ToastProvider";
-import { generateDemoScriptAI, generatePresentationAI, refineSectionAI } from "@/lib/ai/ai-client";
+import { generateCartoonVideoAI, generatePresentationAI, refineSectionAI } from "@/lib/ai/ai-client";
+import { saveCartoonVideo } from "@/lib/storage/cartoon-store";
 import { getTemplateSpec } from "@/lib/core/templates";
-import type { DemoScriptDoc, LessonPlanDoc, PresentationDoc } from "@/lib/core/types";
+import type { LessonPlanDoc, PresentationDoc } from "@/lib/core/types";
 import { cn, createId } from "@/lib/core/utils";
 
 const SEGMENT_TONES = [
@@ -48,7 +50,7 @@ export default function PlanEditorPage({ params }: { params: Promise<{ id: strin
   const [draft, setDraft] = useState<LessonPlanDoc | null>(null);
   const [dirty, setDirty] = useState(false);
   const [refiningId, setRefiningId] = useState<string | null>(null);
-  const [converting, setConverting] = useState<"slides" | "demo" | null>(null);
+  const [converting, setConverting] = useState<"slides" | "video" | null>(null);
 
   useEffect(() => {
     if (existing && existing.type === "lesson_plan" && !draft) setDraft(structuredClone(existing));
@@ -153,45 +155,37 @@ export default function PlanEditorPage({ params }: { params: Promise<{ id: strin
     }
   };
 
-  const handleToDemo = async () => {
-    setConverting("demo");
+  const handleToVideo = async () => {
+    setConverting("video");
     try {
-      const res = await generateDemoScriptAI({
-        kind: "demo_script",
-        topic: draft.title.replace(/\s*\([^)]*\)\s*$/, ""),
+      const cleanTopic = draft.title.replace(/\s*\([^)]*\)\s*$/, "");
+      const audience = /^Grade\s*[1-6]\b/i.test(c.gradeLevel) ? "Elementary" : "High School";
+      const res = await generateCartoonVideoAI({
+        kind: "cartoon_video",
+        topic: cleanTopic,
         subject: c.subject,
         gradeLevel: c.gradeLevel,
-        totalMinutes: Math.min(45, c.durationMinutes || 30),
-        teachingStyle: c.instructionalApproach,
+        audience,
         language: c.language,
-        objectives: c.objectives,
-        sectionTitles: c.sections.map((s) => s.title),
+        videoKind: "overall_demo",
+        sourceContext: `Learning Competency: ${c.learningCompetency}\nObjectives:\n${c.objectives.map((o) => `- ${o}`).join("\n")}\nLesson Flow:\n${c.sections.map((s) => `- ${s.title}: ${s.items.slice(0, 2).join("; ")}`).join("\n")}`,
         apiKeyOverride: settings.aiApiKeyOverride || undefined,
       });
-      const now = new Date().toISOString();
-      const demo: DemoScriptDoc = {
-        id: createId("demo"),
-        type: "demo_script",
-        title: `${draft.title.replace(/\s*\([^)]*\)\s*$/, "")} — demo script`,
-        description: `Timed script linked from ${draft.title}`,
-        folderId: draft.folderId,
-        tags: ["Demo", c.subject],
-        favorite: false,
-        status: "draft",
-        source: res.source,
-        createdAt: now,
-        updatedAt: now,
-        syncStatus: "pending",
-        version: 1,
-        content: { ...res.data, linkedPlanId: draft.id },
-      };
-      await saveDocument(demo, true);
-      notify("Demo script created.");
-      router.push(`/demos/${demo.id}`);
+      saveCartoonVideo(res.data);
+      notify("Full lesson demo video ready!");
+      router.push(`/videos?id=${encodeURIComponent(res.data.id)}`);
     } finally {
       setConverting(null);
     }
   };
+
+  const readinessChecks = [
+    { label: "Competency set", ok: c.learningCompetency.trim().length > 8 },
+    { label: "2+ SMART objectives", ok: c.objectives.filter((o) => o.trim().length > 4).length >= 2 },
+    { label: "Pacing filled", ok: totalSectionMins > 0 },
+    { label: "Assessment included", ok: c.assessmentNotes.trim().length > 8 },
+  ];
+  const passedChecks = readinessChecks.filter((item) => item.ok).length;
 
   return (
     <div className="max-w-4xl space-y-6">
@@ -220,13 +214,13 @@ export default function PlanEditorPage({ params }: { params: Promise<{ id: strin
           >
             <Star className={cn("w-4 h-4", draft.favorite ? "fill-primary text-primary" : "text-ink-muted")} />
           </button>
-          <Button variant="secondary" size="sm" onClick={handleToSlides} disabled={Boolean(converting)}>
+          <Button variant="primary" size="sm" onClick={handleToSlides} disabled={Boolean(converting)}>
             {converting === "slides" ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Presentation className="w-3.5 h-3.5" />}
-            <span>Slides</span>
+            <span>Next: Build PPT</span>
           </Button>
-          <Button variant="secondary" size="sm" onClick={handleToDemo} disabled={Boolean(converting)}>
-            {converting === "demo" ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Mic className="w-3.5 h-3.5" />}
-            <span>Demo</span>
+          <Button variant="secondary" size="sm" onClick={handleToVideo} disabled={Boolean(converting)}>
+            {converting === "video" ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Clapperboard className="w-3.5 h-3.5" />}
+            <span>Demo video</span>
           </Button>
           <Button variant={dirty ? "danger" : "secondary"} size="sm" onClick={handleSave}>
             <Save className="w-3.5 h-3.5" />
@@ -234,6 +228,30 @@ export default function PlanEditorPage({ params }: { params: Promise<{ id: strin
           </Button>
           <ExportMenu doc={draft} />
         </div>
+      </div>
+
+      {/* Future Educator Readiness Checklist */}
+      <div className="rounded-xl border border-border bg-surface-card px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs">
+          <span className="font-semibold text-ink">
+            Step 1 Guide Check ({passedChecks}/{readinessChecks.length}):
+          </span>
+          {readinessChecks.map((chk) => (
+            <span
+              key={chk.label}
+              className={cn(
+                "inline-flex items-center gap-1 font-medium",
+                chk.ok ? "text-primary" : "text-ink-muted"
+              )}
+            >
+              <CheckCircle2 className={cn("w-3.5 h-3.5", chk.ok ? "text-primary" : "text-border")} />
+              <span>{chk.label}</span>
+            </span>
+          ))}
+        </div>
+        <span className="text-[11px] text-ink-muted">
+          Ready? Click <strong className="text-ink">Next: Build PPT</strong> above.
+        </span>
       </div>
 
       {/* Document Sheet — Header, Competency, Objectives & Pacing */}

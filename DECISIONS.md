@@ -10,9 +10,9 @@ mark the old one as replaced.
 |---|---|---|
 | Product | web (online-only, mobile-first) | Next.js App Router web app for phones and desktops (requires internet); Android/iOS planned later |
 | AI level | L2 (structured prompt generation with server template fallback) | `/api/generate` calls Gemini when configured; falls back to server template engine |
-| Data | personal (optional profile & cloud drafts, student survey) | Online workspace with optional Supabase Postgres persistence |
+| Data | personal (optional profile & drafts, student survey) | Online workspace with planned direct PostgreSQL backend (`db/schema.sql`) |
 | Scale | demo / real users (pilot testing with Education students) | Startup prototype evaluated via ISO/IEC 25010 survey |
-| Size of this request | feature (full UI/UX redesign) | Complete simplification to a 2-color palette, single font (`Inter`), and open container-free layout |
+| Size of this request | feature (3-step scope focus) | Narrow active UX to Lesson Planning Guide → PPT Slide Deck → Full Lesson Demo Video; defer extra studios to Later |
 
 ## Decision log
 
@@ -23,7 +23,7 @@ mark the old one as replaced.
 - **Why:** Runs immediately on smartphones and laptops, works offline, exports real DOCX/PPTX/PDF files, and keeps shared types (`src/lib/types.ts`) ready for future mobile apps.
 - **Evidence:** All 16 routes build cleanly and serve HTTP 200.
 - **Revisit when:** Native iOS/Android apps or real MP4 video rendering move to production.
-- **Status:** partially replaced by D-006 (offline-first removed)
+- **Status:** partially replaced by D-006 (offline-first removed) and D-009 (Supabase replaced with direct PostgreSQL)
 
 ### D-002: Unified Material 3 Expressive + Apple HIG Design System (Sage + Cream)
 - **Date:** 2026-12-26
@@ -89,6 +89,25 @@ mark the old one as replaced.
 - **Revisit when:** Photo upload + cartoon player validation passes with pilot students.
 - **Status:** active
 
+### D-009: Replace Supabase with Direct PostgreSQL Backend
+- **Date:** 2026-12-27
+- **Chosen:** Removed Supabase (`@supabase/supabase-js`, `src/lib/storage/supabase.ts`, `supabase/schema.sql`, and browser-side DB keys). Added plain PostgreSQL 15+ schema at `db/schema.sql` and server-only architecture spec at `docs/architecture/backend-postgresql.md` (`DATABASE_URL`, `SESSION_SECRET`). Database driver (`pg`) and CRUD API routes are intentionally deferred until frontend validation completes.
+- **Simpler option rejected:** Retaining unused Supabase client SDK and client-entered anon keys creates extra vendor lock-in and unnecessary settings clutter.
+- **Why:** Explicit founder direction — keep all DB access strictly server-side behind Next.js API routes using standard PostgreSQL, ready for web and future mobile clients without BaaS lock-in.
+- **Evidence:** Zero leftover `supabase` references across code and docs; `/api/health` now reports `databaseConfigured` from `DATABASE_URL`; `tsc --noEmit` and `npm run build` verified.
+- **Revisit when:** Ready to install `pg` and wire auth/CRUD routes in the backend phase.
+- **Status:** active
+
+### D-010: Focused 3-Step Core Scope (Lesson Planning Guide → PPT → Full Lesson Demo Video)
+- **Date:** 2026-12-27
+- **Chosen:** Focus the active product flow strictly on three connected steps for future educators: (1) **Lesson Planning Guide** (`/plans`, `/plans/new`, `/plans/[id]`) with educator guidance & tips, (2) **PPT Slide Deck** (`/slides`, `/slides/[id]`) with `.PPTX`/`.PDF` export, and (3) **Full Lesson Demo Video** (`/videos`) with animated Turio scenes, captions, transcript, and voiceover so learners deeply understand the lesson. Streamlined `AppShell`, Home (`/`), `CreateModal`, `Ask Turio` (`/studio`), and cross-studio handoffs (`Plan → PPT → Full Demo Video`) around these three pillars.
+- **Deferred (Later):** Separate **Demo scripts** studio (`/demos`), **Feedback survey** (`/evaluate`) in primary navigation, and standalone **Short example clips** (examples are now folded into the Full Lesson Demo Video). Existing routes remain intact on disk so nothing is lost when re-enabled later.
+- **Simpler option rejected:** Keeping 4 studios + survey + 5 Ask Turio checkboxes visible at once dilutes the core workflow during early validation.
+- **Why:** Explicit founder direction to nail the core 3-step teaching prep loop before adding extra features.
+- **Evidence:** `scope-guard` approved with cuts; typecheck, production build, and UI review verified.
+- **Revisit when:** Future educators validate the 3-step Lesson Plan → PPT → Full Demo Video flow and request rehearsal scripts or survey tools.
+- **Status:** active
+
 ## Gate log
 
 | Date | Task | Gate | Result |
@@ -103,6 +122,8 @@ mark the old one as replaced.
 | 2026-12-27 | Doc-to-cartoon-video arch (D-008) | ai-ladder | pass — L1 multimodal extraction + grounded JSON generation (no RAG/agents yet) |
 | 2026-12-27 | Doc-to-cartoon-video arch (D-008) | scope-guard | pass with cuts — cut separate OCR server, vector DB & diffusion video; use Gemini + Remotion/SVG |
 | 2026-12-27 | Doc-to-cartoon-video arch (D-008) | privacy-check | pass with requirements — NPC 2024-04 / 2026-01 / 2023-04 / 16-03 checked; zero raw retention + unchecked consent required |
+| 2026-12-27 | 3-step core scope focus (D-010) | scope-guard | pass with cuts — focused UX on Lesson Planning Guide → PPT → Full Demo Video; moved Demo scripts, Feedback survey, and separate Example clips to Later |
+| 2026-12-27 | 3-step core scope focus (D-010) | output-auditor | pass — `tsc --noEmit` and `next build` (17/17 routes) green; 1 → 2 → 3 flow verified across nav, Home, Ask Turio, Plans, Slides, and Videos |
 
 ## Scope-guard exceptions
 
@@ -111,4 +132,4 @@ None.
 ## Open questions
 
 - Future AI video rendering provider & hosting budget (Phase 2).
-- Manual cloud auth & sync rollout with Supabase when ready.
+- Wire direct PostgreSQL (`pg`) driver, `HttpOnly` session auth, and CRUD API routes (`db/schema.sql`) after frontend validation.

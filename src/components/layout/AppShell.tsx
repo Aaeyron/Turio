@@ -8,11 +8,9 @@ import {
   Sparkles,
   BookOpenCheck,
   Presentation,
-  Mic,
   Clapperboard,
   FolderKanban,
   SlidersHorizontal,
-  ClipboardCheck,
   Plus,
   Menu,
   WifiOff,
@@ -29,23 +27,21 @@ const MAIN_NAV = [
 ];
 
 const MODULE_NAV = [
-  { href: "/plans", label: "Lesson plans", icon: BookOpenCheck },
-  { href: "/slides", label: "Slide decks", icon: Presentation },
-  { href: "/demos", label: "Demo scripts", icon: Mic },
-  { href: "/videos", label: "Video studio", icon: Clapperboard },
+  { href: "/plans", label: "1. Lesson guide", icon: BookOpenCheck },
+  { href: "/slides", label: "2. PPT slides", icon: Presentation },
+  { href: "/videos", label: "3. Demo video", icon: Clapperboard },
 ];
 
 const WORKSPACE_NAV = [
   { href: "/library", label: "Library", icon: FolderKanban },
-  { href: "/evaluate", label: "Feedback survey", icon: ClipboardCheck },
   { href: "/settings", label: "Settings", icon: SlidersHorizontal },
 ];
 
 const MOBILE_TABS = [
   { href: "/", label: "Home", icon: LayoutDashboard },
-  { href: "/studio", label: "Ask", icon: Sparkles },
-  { href: "/plans", label: "Plans", icon: BookOpenCheck },
-  { href: "/slides", label: "Slides", icon: Presentation },
+  { href: "/plans", label: "Guide", icon: BookOpenCheck },
+  { href: "/slides", label: "PPT", icon: Presentation },
+  { href: "/videos", label: "Video", icon: Clapperboard },
 ];
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -120,7 +116,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
           <div className="space-y-0.5">
             <p className="px-3 pb-1 text-[11px] font-semibold text-ink-muted uppercase tracking-wider">
-              Studios
+              3-Step Lesson Kit
             </p>
             {MODULE_NAV.map(renderNavLink)}
           </div>
@@ -241,7 +237,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               </button>
             </div>
             <div className="divide-y divide-border">
-              {[...MODULE_NAV.slice(2), ...WORKSPACE_NAV].map((item) => {
+              {[MAIN_NAV[1], ...WORKSPACE_NAV].map((item) => {
                 const Icon = item.icon;
                 return (
                   <Link

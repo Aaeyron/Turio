@@ -3,15 +3,16 @@
 import React, { use, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, Save, Play, Plus, Trash2, ArrowUp, ArrowDown, Copy, X, ChevronLeft, ChevronRight, Mic, Loader2 } from "lucide-react";
+import { ArrowLeft, Save, Play, Plus, Trash2, ArrowUp, ArrowDown, Copy, X, ChevronLeft, ChevronRight, Clapperboard, Loader2 } from "lucide-react";
 import { ExportMenu } from "@/components/workspace/ExportMenu";
 import { SlideCanvas } from "@/components/workspace/SlideCanvas";
 import { Button, FieldLabel, fieldBaseClass } from "@/components/ui";
 import { useWorkspace } from "@/context/WorkspaceContext";
 import { useToast } from "@/components/providers/ToastProvider";
-import { generateDemoScriptAI } from "@/lib/ai/ai-client";
+import { generateCartoonVideoAI } from "@/lib/ai/ai-client";
+import { saveCartoonVideo } from "@/lib/storage/cartoon-store";
 import { SLIDE_THEMES } from "@/lib/core/templates";
-import type { DemoScriptDoc, PresentationDoc, SlideItem, SlideLayout } from "@/lib/core/types";
+import type { PresentationDoc, SlideItem, SlideLayout } from "@/lib/core/types";
 import { cn, createId } from "@/lib/core/utils";
 
 const LAYOUTS: { id: SlideLayout; label: string }[] = [
@@ -35,7 +36,7 @@ export default function SlideEditorPage({ params }: { params: Promise<{ id: stri
   const [activeIdx, setActiveIdx] = useState(0);
   const [dirty, setDirty] = useState(false);
   const [presenting, setPresenting] = useState(false);
-  const [makingDemo, setMakingDemo] = useState(false);
+  const [makingVideo, setMakingVideo] = useState(false);
 
   useEffect(() => {
     if (existing && existing.type === "presentation" && !draft) setDraft(structuredClone(existing));
@@ -94,24 +95,30 @@ export default function SlideEditorPage({ params }: { params: Promise<{ id: stri
     setActiveIdx(Math.max(0, safeIdx - 1));
   };
 
-  const handleMakeDemo = async () => {
-    setMakingDemo(true);
+  const handleMakeDemoVideo = async () => {
+    setMakingVideo(true);
     try {
-      const res = await generateDemoScriptAI({
-        kind: "demo_script", topic: draft.title.replace(/deck|—\s*slides/gi, "").trim(), subject: draft.content.subject, gradeLevel: draft.content.gradeLevel, totalMinutes: 30, teachingStyle: "Interactive & Slide-Guided", language: draft.content.language, slideTitles: slides.map((s) => s.title), apiKeyOverride: settings.aiApiKeyOverride || undefined,
+      const cleanTopic = draft.title.replace(/deck|—\s*slides/gi, "").trim();
+      const audience = /^Grade\s*[1-6]\b/i.test(draft.content.gradeLevel) ? "Elementary" : "High School";
+      const slideOutline = slides
+        .map((s, idx) => `Slide ${idx + 1} (${s.title}): ${s.bullets.slice(0, 3).join("; ")}`)
+        .join("\n");
+      const res = await generateCartoonVideoAI({
+        kind: "cartoon_video",
+        topic: cleanTopic,
+        subject: draft.content.subject,
+        gradeLevel: draft.content.gradeLevel,
+        audience,
+        language: draft.content.language,
+        videoKind: "overall_demo",
+        sourceContext: `PPT Slide Outline:\n${slideOutline}`,
+        apiKeyOverride: settings.aiApiKeyOverride || undefined,
       });
-      const now = new Date().toISOString();
-      const demo: DemoScriptDoc = {
-        id: createId("demo"), type: "demo_script", title: `${draft.title} — demo script`,
-        description: `30-min script synced with ${slides.length} slides`, folderId: draft.folderId, tags: ["Demo", draft.content.subject],
-        favorite: false, status: "draft", source: res.source, createdAt: now, updatedAt: now, syncStatus: "pending", version: 1,
-        content: { ...res.data, linkedPresentationId: draft.id, linkedPlanId: draft.content.linkedPlanId },
-      };
-      await saveDocument(demo, true);
-      notify("Demo script created.");
-      router.push(`/demos/${demo.id}`);
+      saveCartoonVideo(res.data);
+      notify("Full lesson demo video created from your PPT!");
+      router.push(`/videos?id=${encodeURIComponent(res.data.id)}`);
     } finally {
-      setMakingDemo(false);
+      setMakingVideo(false);
     }
   };
 
@@ -133,9 +140,9 @@ export default function SlideEditorPage({ params }: { params: Promise<{ id: stri
           <Button variant="secondary" size="sm" onClick={() => setPresenting(true)}>
             <Play className="w-3.5 h-3.5 fill-current" /> <span>Present</span>
           </Button>
-          <Button variant="secondary" size="sm" onClick={handleMakeDemo} disabled={makingDemo}>
-            {makingDemo ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Mic className="w-3.5 h-3.5" />}
-            <span>Demo</span>
+          <Button variant="primary" size="sm" onClick={handleMakeDemoVideo} disabled={makingVideo}>
+            {makingVideo ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Clapperboard className="w-3.5 h-3.5" />}
+            <span>Next: Demo Video</span>
           </Button>
           <Button variant={dirty ? "danger" : "secondary"} size="sm" onClick={async () => { await saveDocument(draft); setDirty(false); }}>
             <Save className="w-3.5 h-3.5" /> <span>Save</span>

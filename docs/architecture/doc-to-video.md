@@ -20,7 +20,7 @@
   - **L4 (autonomous multi-agent loop):** Unnecessary — the steps are fixed and predictable (`upload → extract → user review → generate kit → cartoon video`).
 - **Wrong-output cost:** **Medium** (a misread formula, blurred word, or fabricated fact could enter a student teacher's lesson plan). **Mitigation:** Users MUST review and can edit the extracted `SourceBrief` (showing source page/image tags and unreadable warnings) before clicking **Generate Kit**.
 - **Eval plan (before shipping):** 20 real sample inputs (8 digital PDFs, 5 phone photos of printed handouts, 3 whiteboard/handwritten photos, 4 `.txt`/`.docx` files) checked for fact accuracy, missed examples, valid JSON rate (≥ 95%), and zero invented definitions.
-- **Climb when:** Users routinely upload full textbooks (> 30 pages) across multi-lesson courses → add Supabase `pgvector` chunking (L2).
+- **Climb when:** Users routinely upload full textbooks (> 30 pages) across multi-lesson courses → add PostgreSQL `pgvector` chunking (L2).
 
 ### Scope Guard (`scope-guard`)
 - **Scope verdict:** **APPROVE WITH CUTS**
@@ -45,8 +45,8 @@
 | Data | Classification | Why Needed | Where Stored | Who Can See | Retention |
 | --- | --- | --- | --- | --- | --- |
 | Uploaded PDF / Image / DOCX / TXT | Personal or Sensitive (if handout contains student names/grades) | Extract topic content for lesson prep | In-memory during `/api/ingest` only (**not persisted by default**) | User & Gemini API processor (HTTPS) | Discarded immediately after JSON extraction |
-| Extracted `SourceBrief` & generated kit | User academic content | Edit, export, and reuse lesson plans/slides/videos | Supabase Postgres (RLS per `user_id`) when configured | Owning user only | Until user deletes item or account |
-| Rendered MP4 video (Phase 2) | Derived educational asset | Playback & download | Supabase Storage (private bucket, signed URL) | Owning user only | 30 days (or until deleted) |
+| Extracted `SourceBrief` & generated kit | User academic content | Edit, export, and reuse lesson plans/slides/videos | PostgreSQL (`db/schema.sql`, scoped by `user_id` in server API routes) when backend phase is wired | Owning user only | Until user deletes item or account |
+| Rendered MP4 video (Phase 2) | Derived educational asset | Playback & download | Private S3-compatible object storage (signed URL) | Owning user only | 30 days (or until deleted) |
 
 - **Required UX safeguards before upload:**
   - Plain-word notice directly inside the uploader: *"Uploaded files are sent to Google Gemini to read text and build your teaching materials. Please do not upload student names, grades, IDs, or private school records."*
@@ -157,7 +157,7 @@ export interface CartoonVideoPlan {
 - Accepts a validated `CartoonVideoPlan` (capped at ≤ 90s).
 - Generates TTS narration MP3 per scene (e.g., Google Cloud TTS / Gemini TTS / ElevenLabs) and computes exact duration per scene.
 - Renders deterministic **Remotion** React composition reusing `TurioCharacter` + cute classroom SVG backdrops + animated props + burned-in `CC` captions.
-- Uploads MP4 to private Supabase Storage bucket and returns a signed expiring download URL.
+- Uploads MP4 to private S3-compatible object storage and returns a signed expiring download URL.
 
 ---
 
@@ -196,4 +196,4 @@ export interface CartoonVideoPlan {
 1. **Milestone A — File Ingestion (`/api/ingest` + Studio UI):** Upload PDF/TXT/MD/DOCX/Images + consent box + editable `SourceBrief` preview + 20-doc evaluation run.
 2. **Milestone B — Grounded Kit Generation:** Pass `sourceBrief` into `/api/generate` for Plans, Slides, Demos, and `cartoon_video` storyboard JSON.
 3. **Milestone C — Live Cute Cartoon Player (`/videos`):** Expand `TurioCharacter` with mood variants (`explain`, `think`, `point`, `celebrate`, `curious`), cute 2D backdrops (`forest_classroom`, `warm_chalkboard`, `notebook_desk`, `sunny_meadow`), animated props, subtle SFX toggle, and browser TTS voiceover preview.
-4. **Milestone D — Phase 2 MP4 Export:** Add server TTS audio + Remotion composition worker + Supabase Storage signed download URLs.
+4. **Milestone D — Phase 2 MP4 Export:** Add server TTS audio + Remotion composition worker + private object storage signed download URLs.

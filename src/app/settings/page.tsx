@@ -11,7 +11,7 @@ export default function SettingsPage() {
     settings,
     health,
     isBrowserOnline,
-    isCloudConfigured,
+    isDatabaseConfigured,
     updateSettings,
   } = useWorkspace();
   const { notify } = useToast();
@@ -19,8 +19,6 @@ export default function SettingsPage() {
   const [studentName, setStudentName] = useState(settings.studentName);
   const [school, setSchool] = useState(settings.schoolOrProgram);
   const [geminiKey, setGeminiKey] = useState(settings.aiApiKeyOverride);
-  const [supaUrl, setSupaUrl] = useState(settings.supabaseUrl);
-  const [supaAnon, setSupaAnon] = useState(settings.supabaseAnonKey);
 
   const savePrefs = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -28,8 +26,6 @@ export default function SettingsPage() {
       studentName: studentName.trim() || "Future Educator",
       schoolOrProgram: school.trim() || "BSED / BEED",
       aiApiKeyOverride: geminiKey.trim(),
-      supabaseUrl: supaUrl.trim(),
-      supabaseAnonKey: supaAnon.trim(),
     });
     notify("Settings saved.");
   };
@@ -38,7 +34,7 @@ export default function SettingsPage() {
     <div className="max-w-3xl space-y-6">
       <PageHeader
         title="Settings"
-        subtitle="Manage your profile, AI assistant key, and Supabase cloud connection."
+        subtitle="Manage your profile, AI assistant key, and backend database status."
       />
 
       {/* Online Status Summary */}
@@ -56,15 +52,15 @@ export default function SettingsPage() {
           <div className="text-xs text-ink-muted">Plans, slides & scripts</div>
         </SurfacePanel>
         <SurfacePanel className="space-y-1 p-5">
-          <div className="text-xs font-medium text-ink-muted">Cloud database</div>
+          <div className="text-xs font-medium text-ink-muted">Database</div>
           <div className="text-xl font-bold text-ink">
-            {isCloudConfigured ? "Connected" : "Not set"}
+            {isDatabaseConfigured ? "Configured" : "Frontend mode"}
           </div>
-          <div className="text-xs text-ink-muted">Supabase integration</div>
+          <div className="text-xs text-ink-muted">Direct PostgreSQL backend</div>
         </SurfacePanel>
       </div>
 
-      {/* Profile, AI & Cloud */}
+      {/* Profile, AI & Backend */}
       <SurfacePanel>
         <form onSubmit={savePrefs} className="space-y-6">
           <h2 className="text-base font-semibold text-ink">Profile & integrations</h2>
@@ -90,22 +86,18 @@ export default function SettingsPage() {
             <input id="pref-gemini" type="password" value={geminiKey} onChange={(e) => setGeminiKey(e.target.value)} placeholder="AIza... (used for live Gemini generation)" className={fieldBaseClass} />
           </div>
 
-          <div className="pt-4 border-t border-border space-y-2.5">
+          <div className="pt-4 border-t border-border space-y-1.5">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-medium text-ink">Supabase cloud database (optional)</span>
-              <Badge tone={isCloudConfigured ? "primary" : "neutral"}>
-                {isCloudConfigured ? "Configured" : "Set credentials to enable"}
+              <span className="text-xs font-medium text-ink">PostgreSQL backend</span>
+              <Badge tone={isDatabaseConfigured ? "primary" : "neutral"}>
+                {isDatabaseConfigured ? "DATABASE_URL detected" : "Planned (backend phase)"}
               </Badge>
             </div>
-            <p className="text-xs text-ink-muted">
-              Run <code className="text-ink bg-surface-muted px-1 py-0.5 rounded">supabase/schema.sql</code> in Supabase, then enter your URL and anon key.
+            <p className="text-xs text-ink-muted leading-relaxed">
+              Credentials stay strictly on the server via{" "}
+              <code className="text-ink bg-surface-muted px-1 py-0.5 rounded">DATABASE_URL</code> and{" "}
+              <code className="text-ink bg-surface-muted px-1 py-0.5 rounded">db/schema.sql</code> — never entered in the browser.
             </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <label htmlFor="supa-url" className="sr-only">Supabase URL</label>
-              <input id="supa-url" value={supaUrl} onChange={(e) => setSupaUrl(e.target.value)} placeholder="https://xyz.supabase.co" className={fieldBaseClass} />
-              <label htmlFor="supa-anon" className="sr-only">Supabase anon key</label>
-              <input id="supa-anon" type="password" value={supaAnon} onChange={(e) => setSupaAnon(e.target.value)} placeholder="Supabase anon key" className={fieldBaseClass} />
-            </div>
           </div>
 
           <Button type="submit">Save settings</Button>

@@ -20,7 +20,7 @@ RA 10173
 Next.js
 Tailwind CSS
 IndexedDB
-Supabase
+PostgreSQL
 PostgreSQL
 DOCX
 PPTX

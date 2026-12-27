@@ -105,8 +105,8 @@ export function PageHeader({
         className
       )}
     >
-      <div className="flex items-center justify-between gap-4">
-        <div className="space-y-1 max-w-xl min-w-0">
+      <div className="flex flex-col-reverse items-start gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+        <div className="space-y-1 w-full sm:max-w-xl min-w-0">
           <h1 className="text-[26px] sm:text-[30px] font-bold tracking-[-0.025em] text-ink leading-tight">
             {title}
           </h1>

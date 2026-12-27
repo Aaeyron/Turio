@@ -281,14 +281,12 @@ export function TurioCharacter({
 }
 
 const ROUTE_CHAT: { prefix: string; message: string }[] = [
-  { prefix: "/studio", message: "Share your topic and I'll draft your kit!" },
-  { prefix: "/plans/new", message: "Pick a template to start — edit freely!" },
-  { prefix: "/plans", message: "Ready to organize your lesson plans?" },
-  { prefix: "/slides", message: "Let's build crisp slides for class!" },
-  { prefix: "/demos", message: "You've got this! Time your demo here." },
-  { prefix: "/videos", message: "Pick examples to turn into short clips." },
-  { prefix: "/library", message: "All your teaching materials in one spot." },
-  { prefix: "/evaluate", message: "Thanks for sharing your feedback!" },
+  { prefix: "/studio", message: "Share your topic — I'll build your Guide, PPT & Demo Video!" },
+  { prefix: "/plans/new", message: "Step 1: Pick a DepEd or CHED template to begin!" },
+  { prefix: "/plans", message: "Step 1: Let's shape your lesson planning guide!" },
+  { prefix: "/slides", message: "Step 2: Build crisp PPT slides for your class!" },
+  { prefix: "/videos", message: "Step 3: Watch & refine your full lesson demo video!" },
+  { prefix: "/library", message: "All your lesson guides and PPT decks in one spot." },
   { prefix: "/settings", message: "Manage your profile & AI key here." },
 ];
 
@@ -321,7 +319,7 @@ export function TurioHeaderCompanion({
     <div
       key={pathname}
       className={cn(
-        "no-print flex items-center gap-1.5 sm:gap-2 shrink-0",
+        "no-print flex flex-row-reverse sm:flex-row justify-end sm:justify-start items-center gap-2.5 sm:gap-2 w-full sm:w-auto shrink-0",
         className
       )}
     >
@@ -329,13 +327,13 @@ export function TurioHeaderCompanion({
       <div
         role="status"
         aria-live="polite"
-        className="turio-bubble-pop relative max-w-[155px] sm:max-w-[190px] rounded-2xl rounded-br-sm border border-border bg-surface-card px-3 py-2 text-[11px] sm:text-xs font-medium text-ink leading-snug shadow-[0_1px_2px_rgba(29,42,36,0.04)]"
+        className="turio-bubble-pop relative max-w-[260px] sm:max-w-[190px] rounded-2xl rounded-bl-sm sm:rounded-bl-2xl sm:rounded-br-sm border border-border/75 bg-surface-card px-3 py-2 text-xs font-medium text-ink leading-snug shadow-[0_1px_2px_rgba(29,42,36,0.04)]"
       >
         <span>{text}</span>
         {/* Small speech bubble tail */}
         <span
           aria-hidden="true"
-          className="absolute -right-[5px] bottom-2.5 h-2.5 w-2.5 rotate-45 border-r border-t border-border bg-surface-card"
+          className="absolute -left-[5px] bottom-2.5 h-2.5 w-2.5 rotate-45 border-l border-b border-border/75 bg-surface-card sm:left-auto sm:-right-[5px] sm:border-l-0 sm:border-b-0 sm:border-r sm:border-t"
         />
       </div>
 
@@ -348,7 +346,7 @@ export function TurioHeaderCompanion({
         className="turio-hop-in shrink-0 bg-transparent border-0 p-0 cursor-pointer focus-visible:rounded-xl"
       >
         <div key={hopKey} className={hopKey > 0 ? "turio-happy-hop" : ""}>
-          <TurioCharacter size={size} className="w-[70px] h-[70px] sm:w-[92px] sm:h-[92px]" />
+          <TurioCharacter size={size} className="w-[56px] h-[56px] sm:w-[90px] sm:h-[90px]" />
         </div>
       </button>
     </div>

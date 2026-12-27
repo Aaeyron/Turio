@@ -50,18 +50,50 @@ export default function PlansPage() {
   return (
     <div className="space-y-10">
       <PageHeader
-        title="Lesson plans"
-        subtitle="Structured DepEd and CHED lesson plans — organized, editable online, and ready to export."
+        title="Lesson planning guide"
+        subtitle="Step 1 of 3 — Guided DepEd & CHED lesson planning for future educators. Structure your objectives and pacing, then turn your plan into PPT slides."
         action={
           <Link
             href="/plans/new"
             className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-primary px-4 text-sm font-medium text-on-primary hover:bg-primary-hover transition"
           >
             <Plus className="w-4 h-4" />
-            <span>New lesson plan</span>
+            <span>New lesson guide</span>
           </Link>
         }
       />
+
+      {/* Future Educator Quick Guide Strip */}
+      <section className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        {[
+          {
+            num: "01",
+            title: "Start with SMART objectives",
+            tip: "Use clear action verbs (identify, explain, solve) matched to your learning competency.",
+          },
+          {
+            num: "02",
+            title: "Balance your class pacing",
+            tip: "Keep warm-up short, spend the core time on guided practice, and leave 5–10 mins for checks.",
+          },
+          {
+            num: "03",
+            title: "Flow straight to PPT & Video",
+            tip: "Once your lesson guide feels right, generate matching PPT slides and a full demo video in one click.",
+          },
+        ].map((g) => (
+          <div
+            key={g.num}
+            className="rounded-xl border border-border bg-surface-card p-4 space-y-1"
+          >
+            <div className="flex items-center gap-2">
+              <span className="text-[11px] font-bold text-primary tabular-nums">{g.num}</span>
+              <h2 className="text-xs font-semibold text-ink">{g.title}</h2>
+            </div>
+            <p className="text-xs text-ink-muted leading-relaxed">{g.tip}</p>
+          </div>
+        ))}
+      </section>
 
       {/* Saved Plans with Richer Document Preview Details */}
       <section className="space-y-4">

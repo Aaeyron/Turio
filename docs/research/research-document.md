@@ -129,7 +129,7 @@ The current functional scope covers the following:
 - **Slide Deck Studio (`/slides`):** Generates editable slides with themes, speaker notes, Present Mode, reorder controls, and PPTX/PDF export.
 - **Teaching Demo Studio (`/demos`):** Builds timed teaching scripts, board cues, checklists, and a rehearsal timer.
 - **Cute Cartoon Video Studio (`/videos`):** Plays animated blinking Turio scenes with cozy vector classroom backdrops, chalkboard text, props, closed captions (`CC`), clickable transcripts, 16:9 or 9:16 views, and optional browser voiceover preview.
-- **Centralized Library and Settings (`/library`, `/settings`):** Search, filter, duplicate, star, organize folders, configure optional Gemini API keys, and connect optional Supabase cloud storage.
+- **Centralized Library and Settings (`/library`, `/settings`):** Search, filter, duplicate, star, organize folders, configure optional Gemini API keys, and view backend PostgreSQL database status.
 - **Feedback Survey (`/evaluate`):** Built in ISO/IEC 25010 evaluation form with CSV export for pilot testing.
 
 To maintain feasibility, the current build is intentionally limited by the following delimitations:
@@ -277,7 +277,7 @@ Statistical treatment uses:
 | Styling and Icons | Tailwind CSS v4, `Inter`, `lucide-react` | Light mode UI tokens and responsive layout |
 | AI Orchestration | Google Gemini (`gemini-2.5-flash`) + server fallback | Photo reading and grounded JSON generation |
 | Document Exporters | `docx`, `pptxgenjs`, `jspdf`, `jspdf-autotable` | Browser side DOCX, PPTX, and PDF downloads |
-| Optional Cloud DB | Supabase (`@supabase/supabase-js`, PostgreSQL) | Multi device account storage when configured |
+| Planned Backend DB | Direct PostgreSQL (`db/schema.sql`) | Server-side multi device account storage (planned backend phase) |
 | Mascot & Video | Custom SVG `TurioCharacter` + Web Speech API | Blinking cartoon character and voice preview |
 | Version Control | Git and GitHub (`github.com/Aaeyron/Turio`) | Source history and collaboration |
 
@@ -311,7 +311,7 @@ All core Phase 1 modules are implemented and compile cleanly with zero TypeScrip
 | Video Studio (`/videos`) | Implemented | Live cute Turio cartoon player with blinking mood expressions, four classroom backdrops, board cards, props, CC captions, clickable script, 16:9 / 9:16 toggle, and optional voice preview. |
 | Library (`/library`) | Implemented | Search, folder organization, starring, duplication, and deletion of saved materials. |
 | Feedback Survey (`/evaluate`) | Implemented | Built in ISO/IEC 25010 rating form with CSV export. |
-| Settings (`/settings`) | Implemented | Profile, optional Gemini API key, and optional Supabase cloud connection settings. |
+| Settings (`/settings`) | Implemented | Profile, optional Gemini API key, and direct PostgreSQL backend status. |
 
 ### Evaluation Results
 
@@ -344,8 +344,8 @@ All core Phase 1 modules are implemented and compile cleanly with zero TypeScrip
 1. **Pilot Evaluation:** Conduct ISO/IEC 25010 testing with BSEd English majors and other Education programs, then analyze real ratings and timing savings.
 2. **Downloadable MP4 Video Backend (Phase 2):** Pair the existing animated `TurioCharacter` React scenes with **Remotion** rendering and server text to speech audio so educators can download MP4 clips directly.
 3. **Additional File Inputs:** Add PDF and DOCX text extraction and optional smartphone camera capture once photo upload validation is complete.
-4. **Cloud Accounts and Privacy Review:** Complete a Privacy Impact Assessment per NPC Circular No. 2026-01, roll out live Supabase authentication and storage, and upgrade Next.js security patches before public launch.
-5. **Native Mobile Expansion:** Reuse shared TypeScript models (`src/lib/core/types.ts`) and Supabase endpoints for future Android and Apple mobile apps.
+4. **Cloud Accounts and Privacy Review:** Complete a Privacy Impact Assessment per NPC Circular No. 2026-01, wire the direct PostgreSQL API routes and session authentication (`db/schema.sql`), and upgrade Next.js security patches before public launch.
+5. **Native Mobile Expansion:** Reuse shared TypeScript models (`src/lib/core/types.ts`) and Next.js REST API endpoints backed by PostgreSQL for future Android and Apple mobile apps.
 
 ---
 

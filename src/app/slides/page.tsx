@@ -65,12 +65,12 @@ function SlidesPageInner() {
   return (
     <div className="space-y-8">
       <PageHeader
-        title="Slide decks"
-        subtitle="Generate editable presentations from a topic or lesson plan, and download as .PPTX or .PDF."
+        title="PPT slide decks"
+        subtitle="Step 2 of 3 — Turn your lesson planning guide into editable classroom slides (.PPTX & .PDF), then build your full demo video."
         action={
           <Button onClick={() => setShowForm((v) => !v)}>
             {showForm ? <X className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
-            <span>{showForm ? "Close" : "New deck"}</span>
+            <span>{showForm ? "Close" : "New PPT deck"}</span>
           </Button>
         }
       />

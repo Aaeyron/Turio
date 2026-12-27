@@ -37,8 +37,6 @@ export const DEFAULT_SETTINGS: WorkspaceSettings = {
   defaultLanguage: "English",
   preferredTemplate: "4as",
   aiApiKeyOverride: "",
-  supabaseUrl: "",
-  supabaseAnonKey: "",
   streakDays: 3,
   lastActiveDate: new Date().toISOString().slice(0, 10),
 };

@@ -168,8 +168,6 @@ export interface WorkspaceSettings {
   defaultLanguage: LanguageOption;
   preferredTemplate: TemplateId;
   aiApiKeyOverride: string;
-  supabaseUrl: string;
-  supabaseAnonKey: string;
   streakDays: number;
   lastActiveDate: string;
 }

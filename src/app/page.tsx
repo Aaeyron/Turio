@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -8,7 +8,6 @@ import {
   BookOpenCheck,
   CheckCircle2,
   Clapperboard,
-  Mic,
   Presentation,
   Send,
   Star,
@@ -16,6 +15,7 @@ import {
 import { Badge, Button, ProgressBar, SurfacePanel } from "@/components/ui";
 import { TurioHeaderCompanion } from "@/components/mascot/TurioCharacter";
 import { useWorkspace } from "@/context/WorkspaceContext";
+import { loadCartoonVideos } from "@/lib/storage/cartoon-store";
 import { LESSON_TEMPLATES } from "@/lib/core/templates";
 import { cn, docTypeMeta, formatRelativeDate } from "@/lib/core/utils";
 
@@ -23,20 +23,26 @@ export default function HomePage() {
   const router = useRouter();
   const { ready, documents, settings, isBrowserOnline } = useWorkspace();
   const [quickPrompt, setQuickPrompt] = useState("");
-  const [includeVideos, setIncludeVideos] = useState(true);
+  const [videoCount, setVideoCount] = useState(0);
+
+  useEffect(() => {
+    setVideoCount(loadCartoonVideos().length);
+  }, []);
 
   const planCount = documents.filter((d) => d.type === "lesson_plan").length;
   const slideCount = documents.filter((d) => d.type === "presentation").length;
-  const demoCount = documents.filter((d) => d.type === "demo_script").length;
+  const coreDocuments = useMemo(
+    () => documents.filter((d) => d.type === "lesson_plan" || d.type === "presentation"),
+    [documents]
+  );
 
   const kitSteps = useMemo(
     () => [
-      { label: "Lesson plan", done: planCount > 0, href: "/plans" },
-      { label: "Slide deck", done: slideCount > 0, href: "/slides" },
-      { label: "Demo script", done: demoCount > 0, href: "/demos" },
-      { label: "Video plan", done: false, href: "/videos" },
+      { label: "1. Lesson planning guide", done: planCount > 0, href: "/plans" },
+      { label: "2. PPT slide deck", done: slideCount > 0, href: "/slides" },
+      { label: "3. Full demo video", done: videoCount > 0, href: "/videos" },
     ],
-    [planCount, slideCount, demoCount]
+    [planCount, slideCount, videoCount]
   );
 
   const completed = kitSteps.filter((s) => s.done).length;
@@ -46,7 +52,6 @@ export default function HomePage() {
     e.preventDefault();
     const params = new URLSearchParams();
     if (quickPrompt.trim()) params.set("q", quickPrompt.trim());
-    if (includeVideos) params.set("videos", "1");
     router.push(`/studio${params.toString() ? `?${params.toString()}` : ""}`);
   };
 
@@ -54,8 +59,8 @@ export default function HomePage() {
     <div className="space-y-8">
       {/* Welcoming Minimal Header + Frameless Animated Turio + Chat Bubble */}
       <section className="space-y-5">
-        <div className="flex items-center justify-between gap-4">
-          <div className="space-y-1.5 max-w-xl min-w-0">
+        <div className="flex flex-col-reverse items-start gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+          <div className="space-y-1.5 w-full sm:max-w-xl min-w-0">
             <div className="flex flex-wrap items-center gap-2">
               <h1 className="text-[28px] sm:text-[32px] font-bold tracking-[-0.025em] text-ink leading-tight">
                 Welcome back, {settings.studentName}
@@ -63,8 +68,8 @@ export default function HomePage() {
               {!isBrowserOnline && <Badge tone="accent">No internet</Badge>}
             </div>
             <p className="text-sm sm:text-[15px] text-ink-muted leading-relaxed">
-              Your calm workspace to draft, organize, and personalize lesson plans,
-              presentations, and teaching demonstrations.
+              Your focused 3-step workspace for future educators: build a guided lesson
+              plan, turn it into a PPT deck, and watch a full lesson demo video.
             </p>
           </div>
           <TurioHeaderCompanion size={104} />
@@ -88,20 +93,7 @@ export default function HomePage() {
             </Button>
           </form>
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-ink-muted px-0.5">
-            <div className="flex flex-wrap items-center gap-3">
-              <span>Prepares: Plan, Slides, Demo script</span>
-              <button
-                type="button"
-                aria-pressed={includeVideos}
-                onClick={() => setIncludeVideos((v) => !v)}
-                className={cn(
-                  "font-medium transition cursor-pointer",
-                  includeVideos ? "text-primary" : "text-ink-muted hover:text-ink"
-                )}
-              >
-                {includeVideos ? "✓ Short videos included" : "+ Short videos"}
-              </button>
-            </div>
+            <span>Prepares: 1. Lesson planning guide · 2. PPT slides · 3. Full demo video</span>
             <Link href="/studio" className="text-primary font-medium hover:underline">
               Customize options →
             </Link>
@@ -109,36 +101,32 @@ export default function HomePage() {
         </SurfacePanel>
       </section>
 
-      {/* Core Studios + Readiness Tracker */}
+      {/* 3-Step Focused Workflow + Readiness Tracker */}
       <section className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="lg:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-4">
           {[
             {
+              step: "Step 1",
               href: "/plans",
-              title: "Lesson plans",
+              title: "Lesson planning guide",
               meta: `${planCount} saved`,
-              desc: "Structured DepEd & CHED templates ready to edit and export.",
+              desc: "Guided DepEd & CHED templates with educator tips, objectives, and pacing.",
               icon: BookOpenCheck,
             },
             {
+              step: "Step 2",
               href: "/slides",
-              title: "Slide decks",
+              title: "PPT slide decks",
               meta: `${slideCount} decks`,
-              desc: "Customizable classroom slides with .PPTX and .PDF export.",
+              desc: "Turn your lesson guide into editable classroom slides (.PPTX & .PDF).",
               icon: Presentation,
             },
             {
-              href: "/demos",
-              title: "Demo scripts",
-              meta: `${demoCount} scripts`,
-              desc: "Timed talking points, checklists, and live rehearsal timer.",
-              icon: Mic,
-            },
-            {
+              step: "Step 3",
               href: "/videos",
-              title: "Video studio",
-              meta: "Preview",
-              desc: "Demo & short example clips with captions and transcripts.",
+              title: "Full demo video",
+              meta: `${videoCount} demos`,
+              desc: "Complete animated lesson walkthrough with captions, transcript & voiceover.",
               icon: Clapperboard,
             },
           ].map((item) => {
@@ -147,22 +135,26 @@ export default function HomePage() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="group rounded-xl border border-border bg-surface-card p-5 transition hover:border-primary/45 space-y-2.5"
+                className="group flex flex-col justify-between rounded-xl border border-border bg-surface-card p-5 transition hover:border-primary/45 space-y-3"
               >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary-soft text-primary">
-                    <Icon className="w-4 h-4" />
-                  </span>
-                  <span className="text-xs font-medium text-ink-muted tabular-nums">
-                    {item.meta}
-                  </span>
+                <div className="space-y-2.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary-soft text-primary">
+                      <Icon className="w-4 h-4" />
+                    </span>
+                    <Badge tone="primary">{item.step}</Badge>
+                  </div>
+                  <h2 className="text-[15px] font-semibold text-ink group-hover:text-primary transition">
+                    {item.title}
+                  </h2>
+                  <p className="text-xs text-ink-muted leading-relaxed">
+                    {item.desc}
+                  </p>
                 </div>
-                <h2 className="text-[15px] font-semibold text-ink group-hover:text-primary transition">
-                  {item.title}
-                </h2>
-                <p className="text-xs text-ink-muted leading-relaxed">
-                  {item.desc}
-                </p>
+                <div className="flex items-center justify-between pt-2 border-t border-border text-xs font-medium text-ink-muted">
+                  <span className="tabular-nums">{item.meta}</span>
+                  <span className="text-primary group-hover:translate-x-0.5 transition">Open →</span>
+                </div>
               </Link>
             );
           })}
@@ -239,7 +231,7 @@ export default function HomePage() {
           <div className="py-6 text-sm text-ink-muted">Loading workspace...</div>
         ) : (
           <div className="divide-y divide-border border-t border-border">
-            {documents.slice(0, 5).map((doc) => {
+            {coreDocuments.slice(0, 5).map((doc) => {
               const meta = docTypeMeta(doc.type);
               return (
                 <Link

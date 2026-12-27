@@ -19,7 +19,6 @@ import { useWorkspace } from "@/context/WorkspaceContext";
 import { useToast } from "@/components/providers/ToastProvider";
 import {
   generateCartoonVideoAI,
-  generateDemoScriptAI,
   generateLessonPlanAI,
   generatePresentationAI,
   ingestPhotosAI,
@@ -33,7 +32,6 @@ import {
 } from "@/lib/core/templates";
 import type {
   CartoonVideoPlan,
-  DemoScriptDoc,
   LanguageOption,
   LessonPlanDoc,
   PresentationDoc,
@@ -46,21 +44,21 @@ import { cn, createId } from "@/lib/core/utils";
 const STARTER_PROMPTS = [
   {
     label: "Photosynthesis (Grade 7, 4As)",
-    prompt: "Make a Grade 7 Science lesson on Photosynthesis using DepEd 4As, slides, a 30-min demo script, and a cute cartoon video.",
+    prompt: "Make a Grade 7 Science lesson planning guide on Photosynthesis using DepEd 4As, a matching PPT slide deck, and a full lesson demo video.",
     subject: "Science",
     grade: "Grade 7",
     template: "4as" as TemplateId,
   },
   {
     label: "Similar fractions (Grade 4, 5Es)",
-    prompt: "Create a bilingual Grade 4 Math lesson on Adding Similar Fractions with bibingka and pizza examples, slides, and a short cartoon clip.",
+    prompt: "Create a bilingual Grade 4 Math lesson planning guide on Adding Similar Fractions with bibingka and pizza examples, PPT slides, and a full demo video.",
     subject: "Mathematics",
     grade: "Grade 4",
     template: "5es" as TemplateId,
   },
   {
     label: "Figures of speech (Grade 10, DLP)",
-    prompt: "Build a Grade 10 English DLP lesson on Simile, Metaphor, and Personification with high-school examples and a cute cartoon demo.",
+    prompt: "Build a Grade 10 English DLP lesson planning guide on Simile, Metaphor, and Personification with PPT slides and a full lesson demo video.",
     subject: "English",
     grade: "Grade 10",
     template: "dlp" as TemplateId,
@@ -76,9 +74,7 @@ interface AttachedPhoto {
 interface GeneratedBundle {
   plan?: LessonPlanDoc;
   deck?: PresentationDoc;
-  demo?: DemoScriptDoc;
   cartoon?: CartoonVideoPlan;
-  exampleClip?: CartoonVideoPlan;
 }
 
 function inferTopic(text: string): string {
@@ -112,21 +108,18 @@ function StudioInner() {
 
   const [wantPlan, setWantPlan] = useState(true);
   const [wantSlides, setWantSlides] = useState(true);
-  const [wantDemoScript, setWantDemoScript] = useState(true);
   const [wantCartoonDemo, setWantCartoonDemo] = useState(true);
-  const [wantExampleClip, setWantExampleClip] = useState(true);
 
   const [generating, setGenerating] = useState(false);
   const [stepText, setStepText] = useState("");
   const [bundle, setBundle] = useState<GeneratedBundle | null>(null);
-  const [activeTab, setActiveTab] = useState<"plan" | "slides" | "demo" | "videos">("plan");
+  const [activeTab, setActiveTab] = useState<"plan" | "slides" | "videos">("plan");
 
   useEffect(() => {
     const q = searchParams.get("q");
     if (q) setPrompt(q);
     if (searchParams.get("videos") === "1") {
       setWantCartoonDemo(true);
-      setWantExampleClip(true);
     }
   }, [searchParams]);
 
@@ -258,12 +251,10 @@ function StudioInner() {
     try {
       let planDoc: LessonPlanDoc | undefined;
       let deckDoc: PresentationDoc | undefined;
-      let demoDoc: DemoScriptDoc | undefined;
       let cartoonDoc: CartoonVideoPlan | undefined;
-      let exampleDoc: CartoonVideoPlan | undefined;
 
       if (wantPlan) {
-        setStepText("Drafting lesson plan...");
+        setStepText("Step 1/3: Drafting lesson planning guide...");
         const res = await generateLessonPlanAI({
           kind: "lesson_plan",
           templateId,
@@ -297,7 +288,7 @@ function StudioInner() {
       }
 
       if (wantSlides) {
-        setStepText("Creating slide deck...");
+        setStepText("Step 2/3: Creating PPT slide deck...");
         const res = await generatePresentationAI({
           kind: "presentation",
           topic,
@@ -330,47 +321,8 @@ function StudioInner() {
         await saveDocument(deckDoc, true);
       }
 
-      if (wantDemoScript) {
-        setStepText("Timing demo script...");
-        const res = await generateDemoScriptAI({
-          kind: "demo_script",
-          topic,
-          subject,
-          gradeLevel,
-          totalMinutes: 30,
-          teachingStyle: "Warm & Interactive",
-          language,
-          objectives: planDoc?.content.objectives,
-          sectionTitles: planDoc?.content.sections.map((s) => s.title),
-          slideTitles: deckDoc?.content.slides.map((s) => s.title),
-          sourceContext,
-          apiKeyOverride,
-        });
-        demoDoc = {
-          id: createId("demo"),
-          type: "demo_script",
-          title: `${topic} — demo script`,
-          description: "30-min timed script & checklist",
-          folderId,
-          tags: ["Demo", subject],
-          favorite: false,
-          status: "draft",
-          source: res.source,
-          createdAt: now,
-          updatedAt: now,
-          syncStatus: "pending",
-          version: 1,
-          content: {
-            ...res.data,
-            linkedPlanId: planDoc?.id,
-            linkedPresentationId: deckDoc?.id,
-          },
-        };
-        await saveDocument(demoDoc, true);
-      }
-
       if (wantCartoonDemo) {
-        setStepText("Scripting cute cartoon video...");
+        setStepText("Step 3/3: Scripting full lesson demo video...");
         const res = await generateCartoonVideoAI({
           kind: "cartoon_video",
           topic,
@@ -379,6 +331,7 @@ function StudioInner() {
           audience: videoAudience,
           language,
           videoKind: "overall_demo",
+          selectedExamples,
           sourceContext,
           apiKeyOverride,
         });
@@ -386,33 +339,13 @@ function StudioInner() {
         saveCartoonVideo(res.data);
       }
 
-      if (wantExampleClip) {
-        setStepText("Creating example cartoon clip...");
-        const res = await generateCartoonVideoAI({
-          kind: "cartoon_video",
-          topic,
-          subject,
-          gradeLevel,
-          audience: videoAudience,
-          language,
-          videoKind: "example_clip",
-          selectedExamples,
-          sourceContext,
-          apiKeyOverride,
-        });
-        exampleDoc = res.data;
-        saveCartoonVideo(res.data);
-      }
-
       setBundle({
         plan: planDoc,
         deck: deckDoc,
-        demo: demoDoc,
         cartoon: cartoonDoc,
-        exampleClip: exampleDoc,
       });
-      setActiveTab(planDoc ? "plan" : deckDoc ? "slides" : demoDoc ? "demo" : "videos");
-      notify("Your teaching bundle and cute cartoon video are ready!");
+      setActiveTab(planDoc ? "plan" : deckDoc ? "slides" : "videos");
+      notify("Your 3-step lesson kit (Guide, PPT & Full Demo Video) is ready!");
     } catch (err) {
       notify(err instanceof Error ? err.message : "Could not generate bundle.", "warning");
     } finally {
@@ -425,7 +358,7 @@ function StudioInner() {
     <div className="max-w-3xl space-y-8">
       <PageHeader
         title="Ask Turio"
-        subtitle="Type your lesson details or upload photos of your notes to create a lesson plan, slide deck, demo script, and cute cartoon video."
+        subtitle="Type your lesson topic or upload photos of your notes to build your 3-step kit: Lesson Planning Guide, PPT Slide Deck, and Full Lesson Demo Video."
       />
 
       <form onSubmit={handleGenerate} className="space-y-6">
@@ -695,16 +628,14 @@ function StudioInner() {
           </section>
         )}
 
-        {/* Outputs — Clean Inline Checklist Row */}
+        {/* Outputs — 3-Step Core Scope */}
         <div className="space-y-3 pt-4 border-t border-border">
-          <div className="text-xs font-medium text-ink">Outputs to prepare</div>
+          <div className="text-xs font-medium text-ink">3-step lesson kit to prepare</div>
           <div className="flex flex-wrap gap-2">
             {[
-              { label: "Lesson plan", on: wantPlan, toggle: () => setWantPlan((v) => !v) },
-              { label: "Slide deck (PPT)", on: wantSlides, toggle: () => setWantSlides((v) => !v) },
-              { label: "Demo script", on: wantDemoScript, toggle: () => setWantDemoScript((v) => !v) },
-              { label: "Cartoon demo video", on: wantCartoonDemo, toggle: () => setWantCartoonDemo((v) => !v) },
-              { label: "Short example cartoon", on: wantExampleClip, toggle: () => setWantExampleClip((v) => !v) },
+              { label: "1. Lesson planning guide", on: wantPlan, toggle: () => setWantPlan((v) => !v) },
+              { label: "2. PPT slide deck", on: wantSlides, toggle: () => setWantSlides((v) => !v) },
+              { label: "3. Full lesson demo video", on: wantCartoonDemo, toggle: () => setWantCartoonDemo((v) => !v) },
             ].map((item) => (
               <button
                 type="button"
@@ -774,14 +705,13 @@ function StudioInner() {
             <h2 className="text-lg font-semibold text-ink">Generated bundle</h2>
             <div className="flex items-center gap-4 border-b border-border">
               {[
-                bundle.plan && { id: "plan" as const, label: "Plan" },
-                bundle.deck && { id: "slides" as const, label: "Slides" },
-                bundle.demo && { id: "demo" as const, label: "Demo" },
-                (bundle.cartoon || bundle.exampleClip) && { id: "videos" as const, label: "Cartoon videos" },
+                bundle.plan && { id: "plan" as const, label: "1. Lesson guide" },
+                bundle.deck && { id: "slides" as const, label: "2. PPT slides" },
+                bundle.cartoon && { id: "videos" as const, label: "3. Full demo video" },
               ]
                 .filter(Boolean)
                 .map((tab) => {
-                  const t = tab as { id: "plan" | "slides" | "demo" | "videos"; label: string };
+                  const t = tab as { id: "plan" | "slides" | "videos"; label: string };
                   return (
                     <button
                       type="button"
@@ -839,57 +769,21 @@ function StudioInner() {
             </div>
           )}
 
-          {activeTab === "demo" && bundle.demo && (
+          {activeTab === "videos" && bundle.cartoon && (
             <div className="space-y-3">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="text-base font-semibold text-ink">{bundle.demo.title}</h3>
-                <Link href={`/demos/${bundle.demo.id}`} className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">
-                  Open script & timer <ArrowRight className="w-3.5 h-3.5" />
+              <div className="rounded-xl border border-border bg-surface-card p-4 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <Badge tone="primary">Full lesson demo video</Badge>
+                  <h3 className="text-sm font-semibold text-ink mt-1">{bundle.cartoon.title}</h3>
+                  <p className="text-xs text-ink-muted tabular-nums">
+                    {bundle.cartoon.scenes.length} scenes · {bundle.cartoon.totalSeconds}s · {bundle.cartoon.audience}
+                  </p>
+                </div>
+                <Link href="/videos" className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-primary px-3.5 text-xs font-medium text-on-primary hover:bg-primary-hover transition">
+                  <Play className="w-3.5 h-3.5 fill-current" />
+                  <span>Watch full demo video</span>
                 </Link>
               </div>
-              <div className="divide-y divide-border border-y border-border">
-                {bundle.demo.content.phases.slice(0, 3).map((p, i) => (
-                  <div key={p.id} className="py-3 flex justify-between gap-4 text-sm">
-                    <span className="font-medium text-ink">{i + 1}. {p.phaseName}</span>
-                    <span className="text-ink-muted shrink-0">{p.minutes} min</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {activeTab === "videos" && (
-            <div className="space-y-3">
-              {bundle.cartoon && (
-                <div className="rounded-xl border border-border bg-surface-card p-4 flex flex-wrap items-center justify-between gap-3">
-                  <div>
-                    <Badge tone="primary">Overall cartoon demo</Badge>
-                    <h3 className="text-sm font-semibold text-ink mt-1">{bundle.cartoon.title}</h3>
-                    <p className="text-xs text-ink-muted tabular-nums">
-                      {bundle.cartoon.scenes.length} scenes · {bundle.cartoon.totalSeconds}s · {bundle.cartoon.audience}
-                    </p>
-                  </div>
-                  <Link href="/videos" className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-primary px-3.5 text-xs font-medium text-on-primary hover:bg-primary-hover transition">
-                    <Play className="w-3.5 h-3.5 fill-current" />
-                    <span>Watch in Video Studio</span>
-                  </Link>
-                </div>
-              )}
-              {bundle.exampleClip && (
-                <div className="rounded-xl border border-border bg-surface-card p-4 flex flex-wrap items-center justify-between gap-3">
-                  <div>
-                    <Badge tone="accent">Short example clip</Badge>
-                    <h3 className="text-sm font-semibold text-ink mt-1">{bundle.exampleClip.title}</h3>
-                    <p className="text-xs text-ink-muted tabular-nums">
-                      {bundle.exampleClip.scenes.length} scenes · {bundle.exampleClip.totalSeconds}s
-                    </p>
-                  </div>
-                  <Link href="/videos" className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border bg-surface px-3.5 text-xs font-medium text-ink hover:border-primary/40 transition">
-                    <Play className="w-3.5 h-3.5 fill-current" />
-                    <span>Open clip</span>
-                  </Link>
-                </div>
-              )}
             </div>
           )}
         </section>

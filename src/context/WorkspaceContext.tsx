@@ -19,11 +19,6 @@ import {
   removeFolder,
   resetDemoData,
 } from "@/lib/storage/db";
-import {
-  deleteDocumentInSupabase,
-  getSupabaseConfig,
-  upsertDocumentInSupabase,
-} from "@/lib/storage/supabase";
 import type {
   EvaluationResponse,
   WorkspaceDocument,
@@ -40,8 +35,8 @@ interface WorkspaceContextValue {
   settings: WorkspaceSettings;
   evaluations: EvaluationResponse[];
   isBrowserOnline: boolean;
-  isCloudConfigured: boolean;
-  health: { geminiConfigured: boolean; supabaseConfigured: boolean };
+  isDatabaseConfigured: boolean;
+  health: { geminiConfigured: boolean; databaseConfigured: boolean };
   getDocumentById: (id: string) => WorkspaceDocument | undefined;
   saveDocument: (doc: WorkspaceDocument, silent?: boolean) => Promise<void>;
   deleteDocumentById: (id: string) => Promise<void>;
@@ -66,7 +61,7 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
   const [isBrowserOnline, setIsBrowserOnline] = useState(true);
   const [health, setHealth] = useState({
     geminiConfigured: false,
-    supabaseConfigured: false,
+    databaseConfigured: false,
   });
 
   useEffect(() => {
@@ -92,7 +87,7 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
         if (json && active) {
           setHealth({
             geminiConfigured: Boolean(json.geminiConfigured),
-            supabaseConfigured: Boolean(json.supabaseConfigured),
+            databaseConfigured: Boolean(json.databaseConfigured),
           });
         }
       })
@@ -131,12 +126,7 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
-  const isCloudConfigured = useMemo(
-    () =>
-      health.supabaseConfigured ||
-      getSupabaseConfig(settings.supabaseUrl, settings.supabaseAnonKey).configured,
-    [health.supabaseConfigured, settings.supabaseAnonKey, settings.supabaseUrl]
-  );
+  const isDatabaseConfigured = health.databaseConfigured;
 
   const getDocumentById = useCallback(
     (id: string) => documents.find((d) => d.id === id),
@@ -155,34 +145,17 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
         ...doc,
         updatedAt: now,
         version: (doc.version || 0) + 1,
-        syncStatus: "pending",
+        syncStatus: isDatabaseConfigured ? "pending" : "synced",
       };
-
-      const cloud = await upsertDocumentInSupabase(
-        updated,
-        settings.supabaseUrl,
-        settings.supabaseAnonKey
-      );
-
-      if (cloud.synced) {
-        updated.syncStatus = "synced";
-        updated.lastSyncedAt = now;
-      } else if (cloud.error) {
-        updated.syncStatus = "error";
-      }
 
       await putDocument(updated);
       setDocuments((prev) => [updated, ...prev.filter((d) => d.id !== updated.id)]);
 
       if (!silent) {
-        if (cloud.error) {
-          notify(cloud.error, "warning");
-        } else {
-          notify("Saved to your workspace!", "success");
-        }
+        notify("Saved to your workspace!", "success");
       }
     },
-    [notify, settings.supabaseAnonKey, settings.supabaseUrl]
+    [isDatabaseConfigured, notify]
   );
 
   const deleteDocumentById = useCallback(
@@ -191,12 +164,11 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
         notify("Internet connection required to delete items.", "warning");
         return;
       }
-      await deleteDocumentInSupabase(id, settings.supabaseUrl, settings.supabaseAnonKey);
       await removeDocument(id);
       setDocuments((prev) => prev.filter((d) => d.id !== id));
       notify("Removed from your workspace.", "info");
     },
-    [notify, settings.supabaseAnonKey, settings.supabaseUrl]
+    [notify]
   );
 
   const duplicateDocument = useCallback(
@@ -296,7 +268,7 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
       settings,
       evaluations,
       isBrowserOnline,
-      isCloudConfigured,
+      isDatabaseConfigured,
       health,
       getDocumentById,
       saveDocument,
@@ -316,7 +288,7 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
       settings,
       evaluations,
       isBrowserOnline,
-      isCloudConfigured,
+      isDatabaseConfigured,
       health,
       getDocumentById,
       saveDocument,

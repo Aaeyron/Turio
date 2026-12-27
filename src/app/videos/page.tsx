@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { Suspense, useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import {
   Play,
   Pause,
@@ -36,6 +37,8 @@ import type {
   CartoonProp,
   CartoonVideoPlan,
   LanguageOption,
+  LessonPlanDoc,
+  PresentationDoc,
 } from "@/lib/core/types";
 import { cn } from "@/lib/core/utils";
 
@@ -84,9 +87,13 @@ const PROP_ICONS: Record<CartoonProp, React.ComponentType<{ className?: string }
   question: HelpCircle,
 };
 
-export default function VideosPage() {
-  const { settings } = useWorkspace();
+function VideosPageInner() {
+  const searchParams = useSearchParams();
+  const { settings, documents } = useWorkspace();
   const { notify } = useToast();
+
+  const plans = documents.filter((d): d is LessonPlanDoc => d.type === "lesson_plan");
+  const decks = documents.filter((d): d is PresentationDoc => d.type === "presentation");
 
   const [videos, setVideos] = useState<CartoonVideoPlan[]>([]);
   const [activeId, setActiveId] = useState<string>("");
@@ -97,23 +104,25 @@ export default function VideosPage() {
   const [showTranscript, setShowTranscript] = useState(true);
   const [aspect, setAspect] = useState<"16:9" | "9:16">("16:9");
 
-  const [showCreator, setShowCreator] = useState(false);
+  const [showCreator, setShowCreator] = useState(searchParams.get("new") === "1");
+  const [linkedSourceId, setLinkedSourceId] = useState("");
   const [newTopic, setNewTopic] = useState("");
   const [newSubject, setNewSubject] = useState("Science");
   const [newGrade, setNewGrade] = useState("Grade 7");
   const [newAudience, setNewAudience] = useState<"Elementary" | "High School">("Elementary");
-  const [newKind, setNewKind] = useState<"overall_demo" | "example_clip">("overall_demo");
   const [newLang, setNewLang] = useState<LanguageOption>(settings.defaultLanguage);
   const [creating, setCreating] = useState(false);
 
   useEffect(() => {
     const loaded = loadCartoonVideos();
     setVideos(loaded);
-    if (loaded[0]) {
-      setActiveId(loaded[0].id);
-      setAspect(loaded[0].aspectRatio);
+    const requestedId = searchParams.get("id");
+    const target = (requestedId && loaded.find((v) => v.id === requestedId)) || loaded[0];
+    if (target) {
+      setActiveId(target.id);
+      setAspect(target.aspectRatio);
     }
-  }, []);
+  }, [searchParams]);
 
   const activeVideo = videos.find((v) => v.id === activeId) ?? videos[0] ?? null;
   const activeScene = activeVideo?.scenes[sceneIdx] ?? activeVideo?.scenes[0] ?? null;
@@ -156,11 +165,40 @@ export default function VideosPage() {
     setAspect(v.aspectRatio);
   };
 
+  const handlePickSource = (id: string) => {
+    setLinkedSourceId(id);
+    const plan = plans.find((p) => p.id === id);
+    if (plan) {
+      setNewTopic(plan.title.replace(/\s*\([^)]*\)\s*$/, ""));
+      setNewSubject(plan.content.subject);
+      setNewGrade(plan.content.gradeLevel);
+      setNewAudience(/^Grade\s*[1-6]\b/i.test(plan.content.gradeLevel) ? "Elementary" : "High School");
+      setNewLang(plan.content.language);
+      return;
+    }
+    const deck = decks.find((d) => d.id === id);
+    if (deck) {
+      setNewTopic(deck.title.replace(/deck|—\s*slides/gi, "").trim());
+      setNewSubject(deck.content.subject);
+      setNewGrade(deck.content.gradeLevel);
+      setNewAudience(/^Grade\s*[1-6]\b/i.test(deck.content.gradeLevel) ? "Elementary" : "High School");
+      setNewLang(deck.content.language);
+    }
+  };
+
   const handleCreate = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!newTopic.trim()) return;
     setCreating(true);
     try {
+      const linkedPlan = plans.find((p) => p.id === linkedSourceId);
+      const linkedDeck = decks.find((d) => d.id === linkedSourceId);
+      const sourceContext = linkedPlan
+        ? `Learning Competency: ${linkedPlan.content.learningCompetency}\nObjectives:\n${linkedPlan.content.objectives.map((o) => `- ${o}`).join("\n")}`
+        : linkedDeck
+        ? `PPT Slide Outline:\n${linkedDeck.content.slides.map((s, idx) => `Slide ${idx + 1} (${s.title}): ${s.bullets.slice(0, 2).join("; ")}`).join("\n")}`
+        : undefined;
+
       const res = await generateCartoonVideoAI({
         kind: "cartoon_video",
         topic: newTopic.trim(),
@@ -168,7 +206,8 @@ export default function VideosPage() {
         gradeLevel: newGrade,
         audience: newAudience,
         language: newLang,
-        videoKind: newKind,
+        videoKind: "overall_demo",
+        sourceContext,
         apiKeyOverride: settings.aiApiKeyOverride || undefined,
       });
       const updated = saveCartoonVideo(res.data);
@@ -176,9 +215,10 @@ export default function VideosPage() {
       selectVideo(res.data);
       setShowCreator(false);
       setNewTopic("");
-      notify("Cute cartoon demo created and ready to play!");
+      setLinkedSourceId("");
+      notify("Full lesson demo video created and ready to play!");
     } catch (err) {
-      notify(err instanceof Error ? err.message : "Could not create cartoon video.", "warning");
+      notify(err instanceof Error ? err.message : "Could not create demo video.", "warning");
     } finally {
       setCreating(false);
     }
@@ -201,12 +241,12 @@ export default function VideosPage() {
   return (
     <div className="space-y-8">
       <PageHeader
-        title="Video studio"
-        subtitle="Play cute Turio cartoon demo videos and short example clips with captions, transcripts, and optional voiceover."
+        title="Full lesson demo video"
+        subtitle="Step 3 of 3 — Watch a complete animated Turio walkthrough of your lesson with synced captions, script, and optional voiceover so learners understand the topic deeply."
         action={
           <Button onClick={() => setShowCreator((v) => !v)}>
             {showCreator ? <X className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
-            <span>{showCreator ? "Close" : "New cartoon clip"}</span>
+            <span>{showCreator ? "Close" : "New demo video"}</span>
           </Button>
         }
       />
@@ -216,16 +256,39 @@ export default function VideosPage() {
           onSubmit={handleCreate}
           className="animate-fade-in rounded-2xl border border-border bg-surface-card p-5 space-y-4 max-w-2xl"
         >
-          <h2 className="text-base font-semibold text-ink">Create a cute cartoon video</h2>
+          <h2 className="text-base font-semibold text-ink">Create a full lesson demo video</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {(plans.length > 0 || decks.length > 0) && (
+              <div className="sm:col-span-2">
+                <FieldLabel htmlFor="cv-link" hint="Optional">Build from a saved Lesson Guide or PPT</FieldLabel>
+                <select
+                  id="cv-link"
+                  value={linkedSourceId}
+                  onChange={(e) => handlePickSource(e.target.value)}
+                  className={fieldBaseClass}
+                >
+                  <option value="">Start from a topic directly</option>
+                  {plans.map((p) => (
+                    <option key={p.id} value={p.id}>
+                      Lesson Guide: {p.title}
+                    </option>
+                  ))}
+                  {decks.map((d) => (
+                    <option key={d.id} value={d.id}>
+                      PPT Deck: {d.title}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
             <div className="sm:col-span-2">
-              <FieldLabel htmlFor="cv-topic">Topic or lesson example</FieldLabel>
+              <FieldLabel htmlFor="cv-topic">Lesson topic</FieldLabel>
               <input
                 id="cv-topic"
                 required
                 value={newTopic}
                 onChange={(e) => setNewTopic(e.target.value)}
-                placeholder="e.g., Water cycle, Simile vs Metaphor, or Sharing bibingka"
+                placeholder="e.g., Photosynthesis, Adding Similar Fractions, Figures of Speech"
                 className={fieldBaseClass}
               />
             </div>
@@ -245,13 +308,6 @@ export default function VideosPage() {
               </select>
             </div>
             <div>
-              <FieldLabel htmlFor="cv-kind">Video type</FieldLabel>
-              <select id="cv-kind" value={newKind} onChange={(e) => setNewKind(e.target.value as "overall_demo" | "example_clip")} className={fieldBaseClass}>
-                <option value="overall_demo">Overall topic demo (5 scenes)</option>
-                <option value="example_clip">Short example clip (3–4 scenes)</option>
-              </select>
-            </div>
-            <div>
               <FieldLabel htmlFor="cv-lang">Language</FieldLabel>
               <select id="cv-lang" value={newLang} onChange={(e) => setNewLang(e.target.value as LanguageOption)} className={fieldBaseClass}>
                 <option>English</option>
@@ -262,7 +318,7 @@ export default function VideosPage() {
           </div>
           <Button type="submit" disabled={creating}>
             {creating ? <Loader2 className="w-4 h-4 animate-spin" /> : <Play className="w-4 h-4 fill-current" />}
-            <span>{creating ? "Scripting cartoon..." : "Create cartoon video"}</span>
+            <span>{creating ? "Scripting full demo..." : "Create full demo video"}</span>
           </Button>
         </form>
       )}
@@ -274,9 +330,7 @@ export default function VideosPage() {
             <div className="space-y-0.5">
               <div className="flex flex-wrap items-center gap-2">
                 <h2 className="text-lg font-semibold text-ink">{activeVideo.title}</h2>
-                <Badge tone="primary">
-                  {activeVideo.videoKind === "overall_demo" ? "Overall demo" : "Example clip"}
-                </Badge>
+                <Badge tone="primary">Full lesson demo</Badge>
                 <Badge tone="accent">{activeVideo.audience}</Badge>
               </div>
               <p className="text-xs text-ink-muted tabular-nums">
@@ -409,7 +463,7 @@ export default function VideosPage() {
                 </Button>
                 <Button size="sm" onClick={() => setPlaying((p) => !p)}>
                   {playing ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5 fill-current" />}
-                  <span>{playing ? "Pause" : "Play cartoon"}</span>
+                  <span>{playing ? "Pause" : "Play full demo"}</span>
                 </Button>
                 <Button
                   variant="secondary"
@@ -487,7 +541,7 @@ export default function VideosPage() {
 
       {/* Saved Cartoon Videos Library */}
       <section className="space-y-3 pt-2">
-        <h2 className="text-base font-semibold text-ink">Your cartoon videos ({videos.length})</h2>
+        <h2 className="text-base font-semibold text-ink">Your lesson demo videos ({videos.length})</h2>
         <div className="divide-y divide-border border-y border-border">
           {videos.map((v) => (
             <div key={v.id} className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 py-4">
@@ -530,5 +584,13 @@ export default function VideosPage() {
         </div>
       </section>
     </div>
+  );
+}
+
+export default function VideosPage() {
+  return (
+    <Suspense fallback={<div className="py-12 text-sm text-ink-muted">Loading...</div>}>
+      <VideosPageInner />
+    </Suspense>
   );
 }

@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { Sparkles, BookOpenCheck, Presentation, Mic, Clapperboard, X, ArrowRight } from "lucide-react";
+import { Sparkles, BookOpenCheck, Presentation, Clapperboard, X, ArrowRight } from "lucide-react";
 
 interface CreateModalProps {
   open: boolean;
@@ -10,11 +10,10 @@ interface CreateModalProps {
 }
 
 const ITEMS = [
-  { href: "/studio", title: "Ask Turio", desc: "Generate a plan, slides, demo script, and video plan from one prompt", icon: Sparkles },
-  { href: "/plans/new", title: "Lesson plan", desc: "DepEd 4As, DLP, DLL, 5Es, UbD, OBE & Modular templates", icon: BookOpenCheck },
-  { href: "/slides?new=1", title: "Slide deck", desc: "Create editable slides and download as .PPTX or .PDF", icon: Presentation },
-  { href: "/demos?new=1", title: "Demo script", desc: "Timed script cues, checklist, and rehearsal timer", icon: Mic },
-  { href: "/videos", title: "Video studio", desc: "Preview overall demo and per-example short clips", icon: Clapperboard },
+  { href: "/studio", title: "Ask Turio (All 3 steps)", desc: "Generate a Lesson Guide, PPT deck, and Full Demo Video from one prompt", icon: Sparkles },
+  { href: "/plans/new", title: "1. Lesson planning guide", desc: "Guided DepEd & CHED templates built for future educators", icon: BookOpenCheck },
+  { href: "/slides?new=1", title: "2. PPT slide deck", desc: "Editable classroom slides with .PPTX and .PDF download", icon: Presentation },
+  { href: "/videos?new=1", title: "3. Full lesson demo video", desc: "Complete animated walkthrough with captions, transcript & voiceover", icon: Clapperboard },
 ];
 
 export function CreateModal({ open, onClose }: CreateModalProps) {
