@@ -1,275 +1,249 @@
 # YourFriendlyTurio: An AI-powered academic and teaching preparation workspace for future educators
 
-**Document Type:** Solo Capstone Research Document and Startup Concept Paper  
-**Proponent / Founder:** [Your Full Name]  
-**Degree Program:** [Your Degree Program, e.g., Bachelor of Science in Information Technology]  
-**Institution:** [Your University or College]  
-**Date:** December 2026  
-**Repository:** https://github.com/Aaeyron/Turio  
+A Capstone Project Proposal  
+Presented to the `[College / Department Name]`  
+`[University or College Name]`  
+`[City, Province]`  
+
+by  
+
+`[Your Full Name]`  
+
+December 2026  
 
 ---
 
-## Document Classification
+## TABLE OF CONTENTS
 
-This paper documents **YourFriendlyTurio**, a web software project built by a solo proponent for both academic capstone submission and early startup validation. The current build runs as an online only web app in mobile and desktop browsers. Native Android and Apple apps and server side video rendering are planned for a later phase.
-
----
-
-## Abstract
-
-Education students in the Philippines prepare lesson plans, presentation slides, instructional activities, and teaching demonstration scripts for every major subject. These tasks take hours and often require switching between separate apps. Students who rely mostly on smartphones, especially in provincial areas without steady laptop access, face extra barriers during editing and file formatting. **YourFriendlyTurio** addresses this gap with a single online workspace designed for phones first. It offers structured lesson plan templates, editable PowerPoint style slides, demo script tools, and browser based exports to DOCX, PPTX, and PDF. It also introduces a selective video studio where future teachers pick specific written examples to turn into captioned visual explanations. The current web prototype uses Next.js 15, optional Supabase cloud storage, browser side exporters, and a pluggable Google Gemini endpoint with a server template engine fallback. This paper presents the problem background, specific objectives, target users, alignment with the United Nations Sustainable Development Goals (SDGs), reviewed literature, development methodology, system design, and evaluation plan. Actual respondent survey ratings and software test counts will be inserted after pilot testing under ISO/IEC 25010.
-
-**Keywords:** teaching preparation, lesson planning, Education students, mobile access, online web app, generative AI, SDG 4
-
----
-
-## 1. Introduction and Background of the Study
-
-Future teachers spend a large share of their academic work preparing materials before they ever step into a classroom. In Philippine teacher education programs, students regularly create detailed lesson plans, slide decks, worksheets, visual aids, and scripts for practice demonstrations. Each requirement passes through several steps: choosing competencies, writing measurable objectives, sequencing classroom activities, preparing slides, and checking time pacing.
-
-Recent evidence shows that heavy preparation load extends beyond college into the actual teaching workforce. A policy brief and research review by the Second Congressional Commission on Education (EDCOM II) with IDinsight examined teacher work hours. It reported that Filipino public school teachers work an average of 52 hours per week, with heavy administrative and preparation tasks (EDCOM II, 2025). International randomized trials also report that structured AI support can save lesson preparation time while keeping resource quality steady when teachers stay in control of editing (Roy et al., 2024; Poet et al., 2026).
-
-At the same time, access to tools is uneven. Many Education students in provincial communities rely mainly on smartphones instead of laptops. Editing complex tables in word processors, arranging slide boxes on a small screen, and producing engaging visual explanations for elementary or high school learners are slow on a phone. When students must jump between a chatbot, a document editor, a slide maker, and a video editor, the workflow breaks into disconnected pieces.
-
-**YourFriendlyTurio** was conceived as a calm, practical workspace that brings those preparation steps into one place. Rather than acting as a traditional learning management system (LMS) focused on grades and quizzes, it focuses directly on helping future educators prepare classroom lessons. AI acts as a supportive drafting assistant while the student keeps full control over every word, slide, script, and selected video example.
-
----
-
-## 2. Statement of the Problem
-
-### 2.1 General Problem
-
-Education students who rely mostly on smartphones face extra barriers in preparing academic requirements. They lack an integrated, affordable, and phone friendly online platform for creating, editing, organizing, and exporting lesson plans, slide decks, and teaching demonstration resources.
-
-### 2.2 Background Context
-
-Education students are regularly required to prepare various teaching materials, including lesson plans, PowerPoint presentations, and teaching demonstration scripts. Preparing these requirements involves organizing lesson content, writing learning objectives, creating instructional activities, preparing visual materials, and structuring classroom demonstrations. Completing these steps can take significant time and effort, especially for students with limited access to laptops and productivity software.
-
-Students who rely primarily on smartphones face added difficulty due to small screen space, complex editing menus, app limits, and frequent switching between platforms. These barriers affect students from provincial communities who cannot easily buy or borrow personal computers. Existing general purpose AI apps and office suites rarely connect structured educational templates, slides, demo scripts, and visual example preparation in one workflow. Therefore, there is a clear need for an accessible and affordable digital platform built for phones first that simplifies preparing, editing, saving, and exporting teaching materials.
-
-### 2.3 Specific Research Questions
-
-Specifically, this study aims to answer the following questions:
-
-1. What challenges do Education students encounter when creating, editing, organizing, and exporting lesson plans, slide presentations, and teaching demonstration materials across their available devices?
-2. How can **YourFriendlyTurio** be designed and developed as an integrated online workspace with AI assisted lesson planning, slide deck generation, teaching demonstration tools, selective video example planning, cloud workspace storage, and standard file exports?
-3. What is the level of software quality of the developed platform when evaluated by selected Education students and reviewers in terms of functional suitability, performance efficiency, usability, reliability, compatibility, and overall user satisfaction?
-4. Based on evaluation findings, what technical and pedagogical improvements should be prioritized for later releases, including server side MP4 video rendering and native Android and Apple apps?
+- **Front Matter:** List of Figures · List of Tables
+- **I. INTRODUCTION**
+  - Background of the Study
+  - Statement of the Problem
+  - Objectives of the Study
+  - Significance of the Study
+  - Scope and Delimitations
+  - Related Literature and Studies
+  - Conceptual Framework
+- **II. METHODOLOGY**
+  - Research Design
+  - Respondents of the Study
+  - Research Locale
+  - System Development Life Cycle
+  - Data Collection
+  - System Pipeline and Photo Ingestion
+  - Evaluation Instruments
+  - Hardware and Software Specifications
+  - Ethical Considerations
+- **III. RESULTS AND DISCUSSION**
+  - Development and Implementation of YourFriendlyTurio
+  - Evaluation Results
+- **IV. CONCLUSION AND RECOMMENDATION**
+- **REFERENCE**
+- **APPENDIX A:** Validations and Evaluation Instrument
+- **APPENDIX B:** Curriculum Vitae
 
 ---
 
-## 3. Objectives of the Study
+## LIST OF FIGURES
 
-### 3.1 General Objective
+| Figure | Title | Page |
+| --- | --- | --- |
+| 1 | Conceptual Framework of YourFriendlyTurio (Input-Process-Output) | [Page] |
+| 2 | Core Teaching Preparation Workflow (`public/diagrams/core-workflow.svg`) | [Page] |
+| 3 | System Architecture of YourFriendlyTurio (`public/diagrams/system-architecture.svg`) | [Page] |
+| 4 | Photo Upload to Cute Cartoon Video Pipeline (`public/diagrams/doc-to-video-architecture.svg`) | [Page] |
 
-To design, develop, and evaluate **YourFriendlyTurio**, an accessible web workspace that helps Education students prepare, edit, organize, export, and manage lesson plans, presentations, and teaching demonstration materials, starting on mobile and desktop browsers.
+## LIST OF TABLES
 
-### 3.2 Specific Objectives
+| Table | Title | Page |
+| --- | --- | --- |
+| 1 | Alignment with the United Nations Sustainable Development Goals (SDGs) | [Page] |
+| 2 | Summary of Related Literature and Studies | [Page] |
+| 3 | Hardware Specifications | [Page] |
+| 4 | Software Specifications | [Page] |
+| 5 | Five Point Likert Scale Interpretation | [Page] |
+| 6 | Implemented Modules of YourFriendlyTurio | [Page] |
+| 7 | ISO/IEC 25010 Evaluation Results Template (Pending Pilot Data) | [Page] |
 
-Specifically, the project aims to:
+---
 
-1. Develop an AI assisted lesson plan creation module for generating, customizing, and editing lesson plans. It will support structured templates (DepEd 4As, DLP, DLL, 5Es, UbD, and CHED OBE or SLM formats), learning objectives, subject areas, grade levels, and teaching approaches.
-2. Develop an AI assisted presentation generation module that turns lesson topics, instructional content, and lesson plans into organized, editable PowerPoint style presentations with customizable layouts, classroom themes, and speaker notes.
-3. Provide teaching demonstration preparation tools that help students build teaching scripts, organize lesson discussions, prepare instructional activities, structure demonstrations, and plan optional short visual examples for specific lesson items they choose.
-4. Integrate a centralized academic workspace that lets users create, save, edit, manage, and organize lesson plans, slide decks, demo scripts, and video storyboards in one platform.
-5. Implement a responsive interface built for phones first so students can access and use the platform smoothly on smartphones, tablets, laptops, and desktop computers.
-6. Provide browser based document export and download tools that generate completed materials in commonly used file formats, namely DOCX, PPTX, and PDF.
-7. Provide reliable online workspace storage and cross device access using cloud database integration (Supabase) so users can save, open, and manage their materials from any connected device.
+## I. INTRODUCTION
+
+### Background of the Study
+
+Education students in the Philippines regularly prepare teaching materials across their major subjects. These requirements include structured lesson plans, slide presentations, instructional activities, and scripts for practice demonstrations. Each requirement takes several stages: picking curriculum competencies, writing measurable objectives, arranging classroom activities, designing slides, and checking time pacing.
+
+Heavy preparation load continues after graduation into public school teaching. A review by the Second Congressional Commission on Education (EDCOM II) with IDinsight examined teacher work hours in the Philippines. It reported that Filipino public school teachers work an average of 52 hours per week, with heavy administrative and preparation duties (EDCOM II, 2025). International randomized trials also report that structured AI support can save lesson preparation time while keeping resource quality steady when teachers stay in control of editing (Roy et al., 2024; Poet et al., 2026).
+
+At the same time, many Education students lack access to personal laptops and paid productivity tools. Students from provincial communities often rely mainly on smartphones to finish academic requirements. Editing tables inside word processors, arranging slide boxes on a small screen, and producing engaging visual explanations for younger learners are slow on a phone. Existing AI chat apps and office suites stay separated, forcing students to switch between several tools for documents, slides, scripts, and visual clips.
+
+To address this gap, this study developed **YourFriendlyTurio**, an online academic and teaching preparation workspace built for phones and desktop browsers. Rather than functioning as a traditional learning management system (LMS) focused on grades and quizzes, it centers on preparing classroom lessons. Users can type lesson details or upload clear photos of their notes, review extracted concepts, and generate editable lesson plans, PowerPoint style slide decks, teaching demo scripts, and cute cartoon video storyboards inside one workspace.
+
+### Statement of the Problem
+
+#### General Problem
+
+Education students who rely mainly on smartphones face extra barriers in preparing academic work. They lack an integrated, affordable, and easy to use online workspace for lesson plans, slide decks, demo scripts, and visual teaching materials.
+
+#### Specific Questions
+
+1. What challenges do Education students encounter when creating, editing, organizing, and exporting lesson plans, slide presentations, and teaching demonstration materials using their available devices?
+2. How can **YourFriendlyTurio** be designed as an online workspace accepting typed lesson details or uploaded note photos? It must produce editable lesson plans, slide decks, demo scripts, and cute cartoon storyboards with DOCX, PPTX, and PDF export.
+3. What is the software quality of the developed platform when evaluated by selected Education students and reviewers in terms of functional suitability, performance efficiency, usability, reliability, compatibility, and overall user satisfaction?
+4. Based on the evaluation findings, what technical and pedagogical improvements should be prioritized for later phases, including downloadable MP4 video rendering, PDF/DOCX uploads, and native mobile apps?
+
+### Objectives of the Study
+
+This study aims to design, develop, and evaluate **YourFriendlyTurio**, an online teaching preparation workspace. It helps Education students create, customize, organize, and export lesson plans, presentations, teaching demonstration materials, and cute cartoon video storyboards.
+
+Specifically, this study aims to:
+
+1. Develop an AI assisted lesson plan creation module for generating, customizing, and editing lesson plans. It supports structured templates (DepEd 4As, DLP, DLL, 5Es, UbD, and CHED OBE or SLM formats), objectives, subjects, grade levels, and approaches.
+2. Develop an AI assisted presentation generation module that turns lesson topics, instructional content, and lesson plans into organized, editable PowerPoint style presentations with customizable layouts, themes, and speaker notes.
+3. Provide teaching demonstration preparation tools that help students build timed scripts, organize discussions, prepare activities, and preview cute animated Turio cartoon demo videos and short example clips.
+4. Integrate a centralized online academic workspace where users create, save, edit, manage, and organize lesson plans, slide decks, demo scripts, and cartoon video plans in one platform.
+5. Implement a responsive interface built for phones first so students can access the platform smoothly on smartphones, tablets, laptops, and desktop computers.
+6. Provide browser based exporting and downloading tools for completed materials in standard formats, namely DOCX, PPTX, and PDF.
+7. Enable photo upload reading with human review so users can upload PNG, JPEG, or WebP photos of lesson notes, check extracted details with explicit privacy consent, and generate grounded teaching materials online.
 8. Evaluate the developed platform in terms of functional suitability, performance efficiency, usability, reliability, compatibility, and overall user satisfaction based on feedback from selected Education students.
 
----
+### Significance of the Study
 
-## 4. Target Users and Startup Market Focus
+This study developed an online teaching preparation workspace tailored for future educators. The findings and system are expected to benefit the following groups:
 
-### 4.1 Primary Target Users
+1. **Education Students (BSEd, BEEd, BECEd, and BSNEd).** Primary users across Philippine universities and colleges, with an initial focus on Bachelor of Secondary Education (BSEd) English majors. The platform saves formatting time and helps students who rely on smartphones prepare complete lesson kits in one place.
+2. **Supervising Instructors and Cooperating Teachers.** Receive cleaner, standardized lesson plans, organized slide decks, and well timed scripts during practice teaching observations.
+3. **Elementary and High School Learners.** Benefit indirectly from better paced lessons, clear slides, closed captions, transcripts, and engaging short cartoon explanations.
+4. **Teacher Education Institutions.** Gain a practical, low cost preparation tool that complements existing curriculum templates and supports ethical, educator led AI use.
+5. **Researchers and Future Developers.** May use this architecture, SDG alignment model, and ISO/IEC 25010 evaluation plan as a reference for building accessible educational web systems.
 
-The primary target users are Education students enrolled in colleges and universities across the Philippines, starting with **Bachelor of Secondary Education (BSEd)** students with an initial focus on **English majors**. Starting with one clear beachhead group allows focused testing of real syllabus needs, reading and writing lesson templates, literature activities, and practice teaching requirements before scaling wider.
+### Scope and Delimitations
 
-### 4.2 Secondary Target Users
+The project develops **YourFriendlyTurio**, an online only web workspace locked in light mode. It uses a calm Forest Green, Sage Green, and Warm Cream design system (`Inter` font) with an animated sprout owl mascot named **Turio**.
 
-The platform is built to serve other teacher education programs as well, including:
+The current functional scope covers the following:
 
-| Program | Key Teaching Preparation Needs |
-| --- | --- |
-| **Bachelor of Elementary Education (BEEd)** | Clear daily lesson logs, simple visual aids, concrete examples, and engaging activities for young learners. |
-| **Bachelor of Early Childhood Education (BECEd)** | Play based routines, short visual story prompts, simple instructions, and captioned audio visual cues. |
-| **Bachelor of Special Needs Education (BSNEd)** | Accessible materials with clean typography, captions, transcripts, and adaptable pacing for diverse learners. |
-| **In service and newly hired teachers** | Faster drafting, reusable templates, slide export, and quick customization during heavy school weeks. |
+- **Typed Details and Photo Upload Reading (`POST /api/ingest`):** Users type lesson details or upload up to five PNG, JPEG, or WebP photos (resized to 1600 pixels max) with unchecked consent. Extracted text opens in an editable review card before generation.
+- **Ask Turio Bundle Generator (`/studio`):** Creates a linked lesson plan, slide deck, demo script, overall cartoon demo video, and short example clip from one set of verified inputs.
+- **Lesson Plan Builder (`/plans`):** Supports DepEd (4As, DLP, DLL, 5Es, UbD) and CHED/general (OBE, SLM) templates, English/Filipino/Bilingual options, section pacing bars, materials lists, teacher notes, and DOCX/PDF export.
+- **Slide Deck Studio (`/slides`):** Generates editable slides with themes, speaker notes, Present Mode, reorder controls, and PPTX/PDF export.
+- **Teaching Demo Studio (`/demos`):** Builds timed teaching scripts, board cues, checklists, and a rehearsal timer.
+- **Cute Cartoon Video Studio (`/videos`):** Plays animated blinking Turio scenes with cozy vector classroom backdrops, chalkboard text, props, closed captions (`CC`), clickable transcripts, 16:9 or 9:16 views, and optional browser voiceover preview.
+- **Centralized Library and Settings (`/library`, `/settings`):** Search, filter, duplicate, star, organize folders, configure optional Gemini API keys, and connect optional Supabase cloud storage.
+- **Feedback Survey (`/evaluate`):** Built in ISO/IEC 25010 evaluation form with CSV export for pilot testing.
 
-### 4.3 Access Profile
+To maintain feasibility, the current build is intentionally limited by the following delimitations:
 
-The design explicitly prioritizes students who rely mainly on **smartphones** or share family computers. Running the workspace online in a phone browser reduces device cost and removes heavy desktop software needs.
+- **Online Only Operation:** The system requires an active internet connection. Offline mode, service worker caching, and offline sync queues were removed to keep the system simple and reliable.
+- **Photo Uploads Only (No PDF/DOCX or Live Camera Yet):** File uploads are limited to PNG, JPEG, and WebP images. PDF/DOCX document parsing and live camera capture are deferred to later releases.
+- **No Automated MP4 Video Download Backend Yet:** Video Studio plays live animated cartoon scenes in the browser. Server side text to speech and downloadable MP4 rendering via Remotion are planned for Phase 2.
+- **No Native Mobile Store Apps Yet:** Phase 1 runs in mobile and desktop web browsers. Native Android and Apple apps are planned after web validation.
+- **No Traditional LMS Functions:** Grades, attendance, enrollment, SCORM/LTI courses, and online quiz grading are excluded.
+- **Pending Verification Items:** Automated `scite.ai` Smart Citations checks and full text PDF claim verification remain pending before final defense submission.
 
----
+### Related Literature and Studies
 
-## 5. Alignment with the United Nations Sustainable Development Goals (SDGs)
+#### AI Assistance in Lesson Preparation and Teacher Workload
 
-**YourFriendlyTurio** contributes directly to global education, equity, infrastructure access, and decent work priorities set in the United Nations 2030 Agenda for Sustainable Development. Each SDG link below cites official United Nations wording or published research rather than general claims.
+Reducing unnecessary preparation time while protecting lesson quality is a central goal in education technology research. A randomized controlled trial studied 259 secondary science teachers across 68 UK schools. Teachers using ChatGPT with guidance spent 56.2 minutes per week on targeted lesson prep, versus 81.5 minutes for the control group (Roy et al., 2024). Blind review found no drop in resource quality. In the Philippines, EDCOM II and IDinsight reported that public school teachers work an average of 52 hours per week with heavy administrative and preparation loads (EDCOM II, 2025). Similarly, a national survey of K-12 public school teachers found that weekly AI users estimated saving 5.9 hours per week, led by lesson planning and adapting classroom materials (Walton Family Foundation & Gallup, 2025).
 
-| SDG and Official Target | Official Focus | How YourFriendlyTurio Contributes | Supporting Research / Official Source |
+#### Purpose Built Workspaces Versus General Purpose AI Tools
+
+General chat tools help with brainstorming, yet they still leave teachers manually pasting text into separate slide and document apps. A randomized trial conducted by NFER and EEF evaluated Oak National Academy's specialized AI lesson assistant (`Aila`; trial run autumn 2025). Primary teachers using the tailored tool reduced preparation time from 3.3 to 2.5 hours per week, saving roughly 49 minutes or 24 percent, without harming resource quality (Poet et al., 2026). This finding supports building an integrated, education specific workspace rather than relying on standalone chat prompts.
+
+#### Short Form Educational Videos and Multimedia Learning
+
+Visual explanations engage learners best when kept short and clear. Empirical analysis of MOOC videos showed that shorter, focused videos sustain much higher student engagement than long lectures (Guo, Kim, & Rubin, 2014). Likewise, the Cognitive Theory of Multimedia Learning shows that pairing concise narration with relevant visual cues and minimal clutter improves understanding and transfer (Mayer, 2020). Its Coherence, Modality, Segmenting, and Personalization principles directly shape Turio's 8 to 14 second cartoon scenes, clean chalkboard text, and optional closed captions.
+
+#### Human Centered Educational Technology and Data Privacy
+
+Global policy warns against replacing teachers with automation. UNESCO's Global Education Monitoring Report stresses that technology must support human instruction, address device equity gaps, and fit local contexts (UNESCO, 2023a). UNESCO guidance on generative AI further recommends educator agency, privacy protection, and careful review of AI outputs (Miao & Holmes, 2023). In the Philippines, the Data Privacy Act of 2012 (RA 10173) and National Privacy Commission (NPC) Advisory No. 2024-04 require transparency, consent, and clear safeguards whenever AI systems process personal data.
+
+#### Alignment with the United Nations Sustainable Development Goals (SDGs)
+
+Table 1 maps how **YourFriendlyTurio** aligns with official targets in the United Nations 2030 Agenda for Sustainable Development.
+
+| SDG and Official Target | Official Focus | How YourFriendlyTurio Aligns | Supporting Source |
 | --- | --- | --- | --- |
-| **SDG 4: Quality Education** (Targets 4.1, 4.4, and 4.c) | Ensure inclusive, quality education. Grow youth ICT skills (4.4). Increase qualified teachers (4.c). Improve learning outcomes (4.1). | Supports future teachers during pre-service training. Provides structured lesson planning, practical digital workflows, slides, and visual scripts that improve teaching readiness. | UN SDG 4 Targets (United Nations, 2015); Roy et al. (2024); Poet et al. (2026); Miao & Holmes / UNESCO (2023). |
-| **SDG 9: Industry, Innovation, and Infrastructure** (Target 9.c) | Significantly increase access to information and communications technology and strive for universal and affordable internet access. | Uses a lightweight online web app with browser side exports so students can work smoothly on standard mobile phones without costly desktop software. | UN SDG 9 Target 9.c (United Nations, 2015); UNESCO (2023) Global Education Monitoring Report on digital gaps and appropriate technology. |
-| **SDG 10: Reduced Inequalities** (Targets 10.2 and 10.3) | Promote social and economic inclusion regardless of economic status (Target 10.2) and ensure equal opportunity while reducing inequalities of outcome (Target 10.3). | Lowers device barriers for provincial and lower income Education students who rely on smartphones instead of laptops, giving them access to structured templates, exports, and WCAG 2.2 AA accessibility features (captions, transcripts, high contrast). | UN SDG 10 Targets (United Nations, 2015); UNESCO (2023) Global Education Monitoring Report. |
-| **SDG 8: Decent Work and Economic Growth** (Target 8.2) | Achieve higher productivity through technological upgrading and innovation. | Reduces repetitive formatting and drafting time so future and practicing teachers spend more energy on learner support and classroom interaction rather than late night manual formatting. | UN SDG 8 Target 8.2 (United Nations, 2015); Walton Family Foundation & Gallup (2025); EDCOM II (2025). |
-| **SDG 5: Gender Equality** *(secondary alignment)* | Support fair working conditions and reduce unequal burdens affecting women. | Because the Philippine teaching workforce is largely female, reducing unpaid after hours preparation burden contributes to healthier work life balance and retention for women educators. | EDCOM II (2025) teacher workload findings; contextual policy alignment with UN SDG 5. |
+| **SDG 4: Quality Education** (4.1, 4.4, 4.c) | Inclusive quality education, ICT skills (4.4), and qualified teachers (4.c). | Supports future teachers with structured templates, practical digital workflows, slides, and engaging cartoon scripts. | United Nations (2015); Roy et al. (2024); Poet et al. (2026); Miao & Holmes (2023). |
+| **SDG 9: Industry, Innovation, and Infrastructure** (9.c) | Increase access to information and communications technology. | Lightweight online web app reduces heavy software needs while exporting standard DOCX, PPTX, and PDF files in the browser. | United Nations (2015); UNESCO (2023a). |
+| **SDG 10: Reduced Inequalities** (10.2, 10.3) | Promote inclusion and equal opportunity across economic status. | Lowers device barriers for provincial students using smartphones instead of laptops, with captions and transcripts included. | United Nations (2015); UNESCO (2023a). |
+| **SDG 8: Decent Work and Economic Growth** (8.2) | Higher productivity through technological upgrading and innovation. | Cuts repetitive formatting time so educators focus on learners rather than unpaid late night preparation work. | United Nations (2015); Walton Family Foundation & Gallup (2025); EDCOM II (2025). |
+| **SDG 5: Gender Equality** *(secondary)* | Support fair working conditions and reduce unequal burdens on women. | Because Philippine basic education teaching is largely female, reducing after hours prep load supports teacher retention. | United Nations (2015); EDCOM II (2025). |
 
-### Note on SDG Evidence Scope
+#### Existing Related Systems and Research Gap
 
-These SDG links describe how the project design aligns with official UN targets and published findings on teacher workload, digital equity, and structured AI assistance. Long term national impact on SDG indicators can only be claimed after wide adoption and longitudinal study.
+Table 2 summarizes the core studies grounding this project.
 
----
-
-## 6. Scope and Limitations
-
-Keeping the paper honest requires separating what already runs in the prototype from what belongs to future startup phases.
-
-### 6.1 Implemented in Current Web Prototype (Phase 1)
-
-| Area | What Is Currently Built |
-| --- | --- |
-| **Platform** | Next.js 15 online web app with an active internet connection guard banner. Includes Light and Dark mode, Forest Green, Sage Green, and Warm Cream styling (`Inter` font), and WCAG 2.2 AA contrast. |
-| **Ask Turio (`/studio`)** | Prompt driven bundle generator that creates a lesson plan, slide deck, and demo script draft from one set of lesson inputs. |
-| **Lesson Plans (`/plans`)** | Structured builder and editor supporting DepEd (4As, DLP, DLL, 5Es, UbD) and CHED/general (OBE, SLM) templates, bilingual options, editable sections, pacing bars, materials list, and teacher notes. |
-| **Slide Decks (`/slides`)** | Generates editable slides directly from a lesson plan or topic, with classroom themes, speaker notes, Present Mode, and reorder or duplicate actions. |
-| **Teaching Demos (`/demos`)** | Demo script builder with rehearsal teleprompter view and structured flow markers. |
-| **Video Studio (`/videos`)** | Selective storyboard and scene preview studio with style settings, 9:16 or 16:9 aspect toggle, Elementary and High School tone options, closed captions (`CC`), and synced clickable transcript. |
-| **Workspace Library (`/library`)** | Centralized dashboard to search, filter, open, duplicate, and organize saved plans, slides, and demo scripts. |
-| **Settings and Cloud (`/settings`)** | Manages profile, Gemini API key, and optional Supabase cloud database connection (`supabase/schema.sql`) for saving materials across devices. |
-| **Exporters** | Browser based generation of DOCX (`docx`), PPTX (`pptxgenjs`), and PDF (`jspdf` and `jspdf-autotable`) files. |
-| **AI Layer** | `/api/generate` integrates Google Gemini (`gemini-2.5-flash` default) and uses a server template engine when no API key is configured. |
-| **Built in Survey (`/evaluate`)** | Local evaluation form aligned with software quality feedback items for pilot testing. |
-
-### 6.2 Limitations and Planned Later Work (Phase 2)
-
-1. **Automated MP4 Video Rendering:** The current Video Studio creates storyboards, scripts, captions, and interactive animated previews in the browser. Connecting a server side text to speech and video rendering backend for downloadable MP4 files is planned for Phase 2.
-2. **Native Android and Apple Apps:** Phase 1 runs as an online web app. Native mobile store builds reusing shared TypeScript models (`src/lib/types.ts`) and Supabase endpoints are planned after web validation.
-3. **Online Only Requirement:** The platform requires an active internet connection to generate and save materials; offline mode and service worker caching are intentionally excluded to keep the system simple and reliable.
-4. **Live Cloud Rollout:** The Supabase database schema and row level security policies exist in the repo, and multi device accounts become active once live project credentials are configured.
-4. **No Traditional LMS Functions:** The system does not manage student grades, class enrollment, attendance tracking, SCORM/LTI courses, or online quiz grading.
-5. **External Citation Checking:** Automated `scite.ai` Smart Citations verification and full text PDF claim checks remain pending and should be completed before final thesis defense submission.
-
----
-
-## 7. Significance of the Study
-
-- **Education Students (Primary Beneficiaries):** Reduces time spent formatting documents and switching apps, especially for students working on smartphones.
-- **Supervising Instructors and Cooperating Teachers:** Receives clearer, standardized lesson plans, organized slide decks, and rehearsed demo scripts during practice teaching observations.
-- **Elementary and High School Learners (Indirect Beneficiaries):** Benefits from lessons with clearer pacing, structured slides, captioned visuals, and focused short examples instead of dense walls of text.
-- **Teacher Education Institutions:** Offers a practical, low cost preparation companion that complements existing curriculum templates and supports ethical, educator led AI use.
-- **Future Researchers and Developers:** Provides a documented online web architecture, SDG alignment model, and evaluation plan for educational tools built for mobile users.
-
----
-
-## 8. Definition of Terms
-
-- **Lesson Plan (Operational):** A structured instructional document created inside YourFriendlyTurio. It includes learning objectives, materials, timed sections, teacher notes, and assessment details using a selected template (4As, DLP, DLL, 5Es, UbD, OBE, or SLM).
-- **Cloud Workspace Storage (Operational):** Online storage powered by Supabase Postgres (`supabase/schema.sql`) when configured, keeping materials accessible across connected devices.
-- **Online Only Web App (Operational):** A browser based application that requires an active internet connection for generating, saving, and managing teaching materials.
-- **Selective Video Example Generation (Operational):** A feature design where the educator picks specific written examples, exercises, or scenarios from a lesson plan. Turio turns only those items into short captioned visual demonstrations instead of converting the entire lesson automatically.
-- **Teaching Demonstration (Operational):** A practice classroom session in which an Education student delivers a structured lesson using a lesson plan, slide deck, and script before peers or an evaluator.
-
----
-
-## 9. Review of Related Literature and Studies
-
-### 9.1 Summary of Verified Core Sources
-
-Table 1 summarizes the empirical studies, randomized trials, and policy reports grounding **YourFriendlyTurio**.
-
-| Source | Type | Key Verified Finding | Relevance to YourFriendlyTurio |
+| Study / Report | Type | Key Finding | Relevance to Study |
 | --- | --- | --- | --- |
-| **Roy et al. (2024, December)** | Randomized Controlled Trial (NFER / EEF, ERIC `ED680921`). | Studied 259 secondary science teachers in 68 UK schools. ChatGPT with guidance reduced targeted lesson prep time from 81.5 to 56.2 min/week (~31% saved), with no quality drop in blind review. | Supports structured AI drafting paired with educator editing and guidance. |
-| **Poet et al. (2026, October)** | Randomized Controlled Trial (NFER / EEF). | Evaluated Oak National Academy's `Aila` assistant (trial run autumn 2025). Primary teachers cut prep time from 3.3 to 2.5 hours/week (~49 min/week, or 24% saved) with steady resource quality. | Directly supports building a specialized teaching prep workspace instead of generic chat tools. |
-| **Walton Family Foundation & Gallup (2025, June)** | National Educator Survey. | K-12 public school teachers using AI weekly estimated saving 5.9 hours per week. Lesson planning and adapting materials ranked among top uses. | Confirms demand for AI workflows centered on lesson creation and customization. |
-| **EDCOM II (2025)** | Philippine National Policy Report (with IDinsight) | Highlighted systemic workload burdens, reporting public school teachers work an average of 52 hours per week with heavy non-teaching and preparation tasks. | Anchors the local Philippine need for practical tools that protect educator time. |
-| **Guo, Kim, & Rubin (2014)** | Empirical Conference Study (ACM L@S, `doi:10.1145/2556325.2566239`) | Large scale analysis of MOOC videos showed shorter videos sustain much higher learner engagement than long lectures. | Backs selective short example clips instead of forcing long, passive lecture videos. |
-| **Mayer (2020)** | Academic Book, 3rd ed. (`doi:10.1017/9781316941355`) | The Cognitive Theory of Multimedia Learning shows concise narration paired with focused visual cues and low clutter (Coherence, Modality, Segmenting, and Personalization principles) improves understanding and transfer. | Guides Video Studio scripting, captions, transcript sync, and segment length. |
-| **UNESCO (2023a)** | Global Policy Report (`doi:10.54676/UZQV8501`) | Warns technology must complement human instruction, address equity and device gaps, and avoid replacing teachers. | Anchors the human centered philosophy and smartphone browser access. |
-| **Miao & Holmes / UNESCO (2023b)** | Global AI Guidance (`doi:10.54675/EWZM9535`) | Recommends human agency, privacy protection, and pedagogical appropriateness when applying generative AI in education. | Supports keeping every AI output editable and separating AI helpers from grading or student surveillance. |
+| Roy et al. (2024) | RCT (NFER / EEF, ERIC `ED680921`) | 259 UK science teachers cut targeted prep from 81.5 to 56.2 min/week (~31% saved), steady quality. | Validates guided AI drafting with educator editing. |
+| Poet et al. (2026) | RCT (NFER / EEF) | Oak `Aila` assistant cut primary prep from 3.3 to 2.5 hrs/week (~24% saved), steady quality. | Supports tailored teaching workspaces over generic chatbots. |
+| Walton & Gallup (2025) | National Survey | Weekly AI users estimated saving 5.9 hours per week on planning and adapting materials. | Confirms teacher demand for integrated prep tools. |
+| EDCOM II (2025) | PH Policy Report | Public school teachers work 52 hours per week on average with heavy non-teaching tasks. | Establishes local Philippine workload urgency. |
+| Guo et al. (2014) | Empirical Study (`doi:10.1145/2556325.2566239`) | Shorter MOOC videos keep learners much more engaged than long lectures. | Backs short selective cartoon example clips. |
+| Mayer (2020) | Book, 3rd ed. (`doi:10.1017/9781316941355`) | Narration paired with clean visuals and low clutter improves learning transfer. | Guides cartoon scene length, text, and captions. |
+| UNESCO (2023a) | Global Report (`doi:10.54676/UZQV8501`) | Technology should assist teachers, not replace them, and fit device realities. | Grounds mobile web focus and human agency. |
+| Miao & Holmes (2023) | AI Guidance (`doi:10.54675/EWZM9535`) | Calls for human control, data privacy, and pedagogical fit in AI tools. | Supports editable outputs and consent steps. |
 
-### 9.2 Research Gap and Synthesis
+Existing tools handle only parts of the workflow. Chatbots draft text without Philippine templates, office apps require desktop screens, and video editors demand skills most students lack. **YourFriendlyTurio** closes this gap by connecting photo reading, structured templates, slide decks, demo scripts, cartoon video previews, and standard exports in one online web app.
 
-The literature points to three clear findings. Structured AI helps teachers save preparation time without lowering quality when teachers stay in control. Short, segmented visual explanations sustain higher learner engagement. Finally, technology must match local device and bandwidth realities.
+### Conceptual Framework
 
-However, general AI chat tools and desktop office suites stay disconnected. They rarely combine Philippine lesson plan templates, editable slides, demo scripts, selective short video storyboards, cloud storage, and browser side DOCX/PPTX/PDF exports in one phone friendly online workspace. **YourFriendlyTurio** addresses this practical integration gap.
+The study uses the **Input-Process-Output (IPO)** model (Figure 1):
 
-### 9.3 Theoretical and Conceptual Framework
-
-The platform draws on three complementary foundations:
-
-1. **Cognitive Theory of Multimedia Learning (Mayer, 2020):** Guides clean slides, concise text, narration paired with visual scenes, and short focused clips.
-2. **Human Centered Design and Educator Agency (UNESCO, 2023a; Miao & Holmes, 2023b):** Keeps the student teacher in full control of editing, pacing, and classroom choices.
-3. **Input-Process-Output (IPO) Conceptual Model:**
-   - **Input:** Lesson topic, grade level, subject, template (DepEd/CHED), language (English, Filipino, or Bilingual), target duration, and optional examples selected by the user.
-   - **Process:** Structured prompt generation (Google Gemini or server template fallback), human editing and pacing adjustment, slide conversion, demo script structuring, storyboard planning, online workspace saving, and browser side DOCX/PPTX/PDF export.
-   - **Output:** Classroom ready lesson plans, editable PowerPoint style decks, rehearsed teaching demonstration scripts, captioned video storyboards (Phase 2: MP4 export), and organized online materials evaluated under ISO/IEC 25010.
+- **Input:** Typed lesson topic details or uploaded lesson note photos (PNG/JPEG/WebP), selected curriculum template (DepEd/CHED), grade level, subject, language (English, Filipino, or Bilingual), target duration, and user privacy consent.
+- **Process:** Client side photo compression, multimodal extraction (`POST /api/ingest`) returning an editable review brief, grounded structured JSON generation (`POST /api/generate`), educator editing, slide theme styling, cute cartoon storyboard playback, and browser based file export.
+- **Output:** Editable lesson plans (DOCX/PDF), PowerPoint style slide decks (PPTX/PDF), timed teaching demo scripts, animated Turio cartoon video storyboards with captions and transcripts, and ISO/IEC 25010 evaluation ratings.
 
 ---
 
-## 10. Methodology and System Design
+## II. METHODOLOGY
 
-### 10.1 Research and Development Design
+### Research Design
 
-This study uses a **descriptive and developmental research design**. The developmental component covers building the working web prototype iteratively from defined user requirements. The descriptive component covers gathering feedback from selected Education students and reviewers through structured software quality evaluation items.
+This study uses a **descriptive and developmental research design**. The developmental part covers the iterative design and coding of the working web application. The descriptive part covers collecting and summarizing software quality evaluations from selected Education students and reviewers.
 
-### 10.2 Solo Builder Development Process
+### Respondents of the Study
 
-Because this project is built by one founder and researcher, development follows short iterative cycles:
+Purposive sampling will recruit selected Education students (starting with BSEd English majors, plus BEEd, BECEd, or BSNEd). It will also include IT or faculty reviewers qualified to check usability and technical quality. Target respondent counts are `[N students, e.g., 30 to 50]` and `[N reviewers, e.g., 3 to 5]`, subject to adviser approval.
 
-1. **Problem Framing and Scope Definition:** Document user pain points, define core workflows, and record key choices in `DECISIONS.md`.
-2. **Architecture and Data Design:** Establish shared TypeScript domain types (`src/lib/types.ts`), workspace persistence, Supabase SQL schema, and server template fallback.
-3. **UI/UX Prototyping and Redesign Cycles:** Iterate on navigation, mobile layout, typography (`Inter`), Forest Green, Sage Green, and Warm Cream tokens (`D-005`), Light and Dark mode, and WCAG 2.2 AA contrast.
-4. **Module Implementation and Integration:** Build Ask Turio, Plans, Slides, Demos, Video Studio, Library, Settings, Survey, and client side exporters.
-5. **Verification and Pilot Preparation:** Confirm route builds, HTTP availability, document exports, and prepare the evaluation instrument for real student testing.
+### Research Locale
 
-### 10.3 System Architecture and Tech Stack
+Pilot testing and evaluation will be conducted at `[University / College Name, City, Province]` during `[Semester / Academic Year]`.
 
-| Layer | Technology Actually Used | Purpose |
-| --- | --- | --- |
-| **Frontend Web App** | Next.js 15 (App Router, TypeScript), Tailwind CSS v4, `Inter`, `lucide-react` | Online only responsive pages, Light/Dark mode, and connection guard banner. |
-| **Workspace & Cloud DB** | Supabase (`@supabase/supabase-js`, `supabase/schema.sql`), browser store for local demo previews | Saves plans, slides, demos, folders, and settings online when Supabase is configured. |
-| **AI Orchestration** | `/api/generate` with Google Gemini (`gemini-2.5-flash`) and `src/lib/ai-fallback.ts` | Returns structured JSON content; uses server template engine when no API key is set. |
-| **Export Engine** | `docx`, `pptxgenjs`, `jspdf`, `jspdf-autotable` | Creates downloadable DOCX, PPTX, and PDF files directly in the browser without needing a server. |
-| **Optional Cloud Sync** | Supabase (`@supabase/supabase-js`, `supabase/schema.sql`) | Ready for accounts and multi device sync once live credentials are set. |
-| **Video Pipeline** | Current: interactive storyboard preview in `/videos`. Planned: TTS + MP4 backend | Lets users choose specific examples and inspect captions/transcripts before rendering backend rollout. |
+### System Development Life Cycle
 
-### 10.4 Data Privacy and Ethical Considerations
+Development follows an **iterative Agile prototyping** cycle tailored for a solo builder:
 
-Pilot evaluation and future cloud features follow the **Data Privacy Act of 2012 (RA 10173)** of the Philippines:
+1. **Planning and Requirements:** Document problem statement, objectives, and architecture decisions in `DECISIONS.md`.
+2. **Design:** Define shared TypeScript types, light mode Forest Green/Sage Green/Warm Cream tokens, Turio brand mascot SVG, and SVG architecture diagrams.
+3. **Development:** Build core routes incrementally (`/`, `/studio`, `/plans`, `/slides`, `/demos`, `/videos`, `/library`, `/evaluate`, `/settings`) plus API routes (`/api/ingest`, `/api/generate`, `/api/health`).
+4. **Testing and Refinement:** Verify TypeScript checks, production builds, export generation, and UI feedback iterations before pilot testing.
+5. **Evaluation:** Conduct ISO/IEC 25010 pilot survey with target Education students and reviewers.
 
-- Participation in pilot testing is voluntary with informed consent.
-- Survey responses avoid collecting sensitive personal IDs and report only aggregated summary statistics.
-- User lesson materials are stored via Supabase when cloud credentials are configured, or within the current browser during local demos.
-- Users may manage or clear API keys anytime through the Settings page.
+### Data Collection
 
----
+Data collection follows three steps:
 
-## 11. Testing and Evaluation Plan
+1. Obtain adviser approval and signed informed consent from participants.
+2. Let respondents test core tasks online (uploading a note photo or typing a topic, editing a lesson plan, exporting PPTX/DOCX/PDF, and playing a cartoon video).
+3. Collect responses through the built in feedback survey (`/evaluate`) and export aggregated results as CSV for analysis.
 
-### 11.1 Planned Respondents and Sampling
+### System Pipeline and Photo Ingestion
 
-Purposive sampling will recruit selected Education students (starting with BSEd English majors, plus optional respondents from BEEd, BECEd, or BSNEd) and IT or pedagogy reviewers who can assess both classroom usefulness and software quality.
+The photo reading flow keeps the user in control at every step:
 
-| Respondent Group | Target Count | Selection Basis |
-| --- | --- | --- |
-| Education students (BSEd English priority, plus other programs) | [Target N, e.g., 30 to 50] | Enrolled students preparing lesson plans, slides, and demo materials |
-| IT / Software reviewers or faculty advisers | [Target N, e.g., 3 to 5] | Qualified to assess technical quality and usability |
+1. User uploads up to five photos (PNG, JPEG, or WebP) inside Ask Turio and checks the RA 10173 privacy consent box.
+2. The browser resizes each photo to a maximum of 1600 pixels wide (JPEG quality 82 percent) for fast upload.
+3. `POST /api/ingest` sends the images in memory to Gemini 2.5 Flash to extract a structured `SourceBrief` (title, summary, key concepts, selectable examples, and blur warnings), then discards the raw image buffers immediately.
+4. The user edits any wording, chooses which examples become short cartoon videos, and runs `POST /api/generate` to build the grounded lesson plan, slide deck, demo script, and cartoon video storyboard.
 
-*(Note: Final counts must reflect actual participants after adviser approval.)*
+### Evaluation Instruments
 
-### 11.2 Evaluation Instrument (ISO/IEC 25010 Aligned)
+Aligned with Objective 8, the survey uses a **5 point Likert scale** covering six criteria adapted from ISO/IEC 25010: functional suitability, performance efficiency, usability, reliability, compatibility, and overall user satisfaction. Confirm with the adviser whether the school requires the 2011 or 2023 edition.
 
-Aligned with Objective 8, respondents will rate the platform on a 5 point Likert scale covering:
-
-1. Functional suitability
-2. Performance efficiency
-3. Usability (interaction capability)
-4. Reliability
-5. Compatibility
-6. Overall user satisfaction
-
-*(Confirm with the adviser whether the institution requires ISO/IEC 25010:2011 or the updated ISO/IEC 25010:2023 edition.)*
+**Table 5. Five Point Likert Scale Interpretation**
 
 | Scale | Range | Verbal Interpretation |
 | --- | --- | --- |
@@ -279,70 +253,156 @@ Aligned with Objective 8, respondents will rate the platform on a 5 point Likert
 | 2 | 1.81 to 2.60 | Disagree / Fair |
 | 1 | 1.00 to 1.80 | Strongly Disagree / Poor |
 
-### 11.3 Statistical Treatment
+Statistical treatment uses:
+- **Percentage:** P = (f / N) × 100 for respondent profile data.
+- **Weighted Mean:** x̄ = Σ(f · w) / N for each quality criterion.
+- **Standard Deviation:** Reported next to each mean to measure answer spread.
 
-- **Percentage:** $P = (f / N) \times 100$ for respondent profiles (program, year level, primary device used).
-- **Weighted Mean:** $\bar{x} = \sum (f \cdot w) / N$ for each ISO/IEC 25010 criterion.
-- **Standard Deviation:** Reported beside each mean to show variation in respondent ratings.
+### Hardware and Software Specifications
 
-### 11.4 Results Table Template (Pending Real Pilot Data)
+**Table 3. Hardware Specifications**
+
+| Component | Development Setup | Minimum User Device |
+| --- | --- | --- |
+| Processor | Dual core or higher laptop CPU | Modern smartphone or laptop CPU |
+| Memory (RAM) | 8 GB or higher | 3 GB or higher recommended |
+| Display | 1366 × 768 or higher | 360 px mobile viewport or larger |
+| Connectivity | Broadband / mobile data | Active internet connection (online only) |
+
+**Table 4. Software Specifications**
+
+| Layer | Software / Library | Purpose |
+| --- | --- | --- |
+| Frontend Framework | Next.js 15 (App Router, TypeScript) | Web pages, routing, and API endpoints |
+| Styling and Icons | Tailwind CSS v4, `Inter`, `lucide-react` | Light mode UI tokens and responsive layout |
+| AI Orchestration | Google Gemini (`gemini-2.5-flash`) + server fallback | Photo reading and grounded JSON generation |
+| Document Exporters | `docx`, `pptxgenjs`, `jspdf`, `jspdf-autotable` | Browser side DOCX, PPTX, and PDF downloads |
+| Optional Cloud DB | Supabase (`@supabase/supabase-js`, PostgreSQL) | Multi device account storage when configured |
+| Mascot & Video | Custom SVG `TurioCharacter` + Web Speech API | Blinking cartoon character and voice preview |
+| Version Control | Git and GitHub (`github.com/Aaeyron/Turio`) | Source history and collaboration |
+
+### Ethical Considerations
+
+The study follows the **Data Privacy Act of 2012 (RA 10173)** and **National Privacy Commission** issuances checked on December 27, 2026:
+
+- **NPC Advisory No. 2024-04:** AI processing follows transparency, fairness, and user control principles.
+- **NPC Circular No. 2023-04:** Consent is specific, informed, and represented by an unchecked box before photo upload.
+- **NPC Circular No. 2026-01:** A Privacy Impact Assessment (PIA) should be completed before wide public launch.
+- **NPC Circular No. 16-03:** Serious breaches involving sensitive personal data require reporting within 72 hours.
+- Raw uploaded photos are processed in memory and discarded immediately after JSON extraction. Survey responses remain anonymous and aggregated.
+
+---
+
+## III. RESULTS AND DISCUSSION
+
+### Development and Implementation of YourFriendlyTurio
+
+All core Phase 1 modules are implemented and compile cleanly with zero TypeScript errors across 16+ routes (Table 6).
+
+**Table 6. Implemented Modules of YourFriendlyTurio**
+
+| Module / Route | Status | Implemented Features |
+| --- | --- | --- |
+| Home (`/`) | Implemented | Minimal welcome screen, frameless animated blinking Turio header, quick Ask Turio prompt, studio shortcuts, readiness progress tracker, and template links. |
+| Ask Turio (`/studio`) | Implemented | White chat composer, photo upload (`PNG`/`JPEG`/`WebP`, drag & drop), RA 10173 consent check, `POST /api/ingest`, editable `SourceBrief` review card, and bundle generation. |
+| Lesson Plans (`/plans`, `/plans/new`, `/plans/[id]`) | Implemented | DepEd (4As, DLP, DLL, 5Es, UbD) and CHED (OBE, SLM) templates, section pacing bars, materials list, teacher notes, and DOCX/PDF export. |
+| Slide Decks (`/slides`, `/slides/[id]`) | Implemented | Editable slides with classroom themes, speaker notes, Present Mode, reorder/duplicate tools, and PPTX/PDF export. |
+| Demo Scripts (`/demos`, `/demos/[id]`) | Implemented | Timed talking points, checklists, board cues, and live rehearsal timer. |
+| Video Studio (`/videos`) | Implemented | Live cute Turio cartoon player with blinking mood expressions, four classroom backdrops, board cards, props, CC captions, clickable script, 16:9 / 9:16 toggle, and optional voice preview. |
+| Library (`/library`) | Implemented | Search, folder organization, starring, duplication, and deletion of saved materials. |
+| Feedback Survey (`/evaluate`) | Implemented | Built in ISO/IEC 25010 rating form with CSV export. |
+| Settings (`/settings`) | Implemented | Profile, optional Gemini API key, and optional Supabase cloud connection settings. |
+
+### Evaluation Results
+
+*(Note: No pilot survey responses have been invented. Replace bracketed placeholders below after actual testing with Education students and reviewers.)*
+
+**Table 7. ISO/IEC 25010 Evaluation Results Template (Pending Pilot Data)**
 
 | Quality Criterion | Weighted Mean | Standard Deviation | Interpretation |
 | --- | --- | --- | --- |
-| Functional suitability | [Mean from survey] | [SD] | [Interpretation] |
-| Performance efficiency | [Mean from survey] | [SD] | [Interpretation] |
-| Usability | [Mean from survey] | [SD] | [Interpretation] |
-| Reliability | [Mean from survey] | [SD] | [Interpretation] |
-| Compatibility | [Mean from survey] | [SD] | [Interpretation] |
-| Overall user satisfaction | [Mean from survey] | [SD] | [Interpretation] |
-| **Overall Composite** | **[Mean from survey]** | **[SD]** | **[Interpretation]** |
+| Functional suitability | [Mean] | [SD] | [Interpretation] |
+| Performance efficiency | [Mean] | [SD] | [Interpretation] |
+| Usability | [Mean] | [SD] | [Interpretation] |
+| Reliability | [Mean] | [SD] | [Interpretation] |
+| Compatibility | [Mean] | [SD] | [Interpretation] |
+| Overall user satisfaction | [Mean] | [SD] | [Interpretation] |
+| **Overall Composite** | **[Mean]** | **[SD]** | **[Interpretation]** |
 
 ---
 
-## 12. Startup Positioning and Roadmap (Professional Appendix)
+## IV. CONCLUSION AND RECOMMENDATION
 
-Treating **YourFriendlyTurio** as a startup alongside a capstone ensures the product solves a real, repeatable problem with a clear path beyond graduation.
+### Conclusion
 
-### 12.1 Lean Value Proposition Summary
+*(Complete final wording after pilot evaluation results are collected.)*
 
-| Element | Startup Plan |
-| --- | --- |
-| **Problem** | Fragmented workflow and high device barriers when Education students prepare lesson plans, slides, demos, and visual examples on smartphones. |
-| **Solution** | One calm, mobile oriented online workspace connecting structured templates, editable slide decks, demo scripts, selective video storyboards, cloud storage, and DOCX/PPTX/PDF export. |
-| **Beachhead Market** | Philippine BSEd English majors preparing practice teaching demos, then expanding to BEEd, BECEd, BSNEd, and newly hired teachers. |
-| **Differentiator** | Built specifically around classroom preparation templates, browser exports, and user chosen short example videos (not a generic chatbot or bloated LMS). |
-| **Key Pilot Metrics** | Time saved per lesson kit, export completion rate on phones, repeat weekly draft usage, and ISO/IEC 25010 / usability scores. |
+**YourFriendlyTurio** demonstrates an integrated online workspace for Education students. It turns typed lesson details or uploaded note photos into structured lesson plans, slide decks, timed demo scripts, and cute cartoon video previews. By keeping every generated draft editable and enforcing privacy consent before reading photos, the system supports human centered teaching preparation while lowering software barriers for smartphone users.
 
-### 12.2 Phased Roadmap
+### Recommendations
 
-1. **Phase 1 (Current):** Online only web app, core modules, client side DOCX/PPTX/PDF export, interactive Video Studio preview, optional Supabase integration, and pilot evaluation.
-2. **Phase 2:** Live Supabase auth and cloud sync rollout, server side TTS narration and MP4 video rendering for selected examples, and upgraded Next.js security patch release before public launch.
-3. **Phase 3:** Native Android and Apple mobile apps sharing domain types and backend APIs, institutional template packs, and pilot partnerships with teacher education colleges.
+1. **Pilot Evaluation:** Conduct ISO/IEC 25010 testing with BSEd English majors and other Education programs, then analyze real ratings and timing savings.
+2. **Downloadable MP4 Video Backend (Phase 2):** Pair the existing animated `TurioCharacter` React scenes with **Remotion** rendering and server text to speech audio so educators can download MP4 clips directly.
+3. **Additional File Inputs:** Add PDF and DOCX text extraction and optional smartphone camera capture once photo upload validation is complete.
+4. **Cloud Accounts and Privacy Review:** Complete a Privacy Impact Assessment per NPC Circular No. 2026-01, roll out live Supabase authentication and storage, and upgrade Next.js security patches before public launch.
+5. **Native Mobile Expansion:** Reuse shared TypeScript models (`src/lib/core/types.ts`) and Supabase endpoints for future Android and Apple mobile apps.
 
 ---
 
-## 13. Data Still Needed Before Final Defense
+## REFERENCE
 
-- [ ] Proponent name, adviser name, university/college header, and required citation format (APA 7th, IEEE, etc.).
-- [ ] Adviser confirmation on ISO/IEC 25010 edition (2011 vs. 2023) and minimum sample size.
-- [ ] Signed permission letters and Data Privacy Act consent forms for pilot respondents.
-- [ ] Real pilot survey responses, test case pass/fail logs, and device compatibility screenshots (phone and desktop).
-- [ ] Full `scite.ai` Smart Citations check and full text PDF claim verification for key cited studies.
-- [ ] Cost estimate and hosting budget table for Phase 2 AI API and MP4 rendering infrastructure.
+EDCOM II. (2025). *Fixing the foundations: A matter of national survival* (Year Two Report) and *Understanding teacher workload as a systemic issue* (with IDinsight). Second Congressional Commission on Education, Philippines. https://edcom2.gov.ph
+
+Guo, P. J., Kim, J., & Rubin, R. (2014). How video production affects student engagement: An empirical study of MOOC videos. In *Proceedings of the First ACM Conference on Learning@Scale Conference* (pp. 41–50). https://doi.org/10.1145/2556325.2566239
+
+Mayer, R. E. (2020). *Multimedia Learning* (3rd ed.). Cambridge University Press. https://doi.org/10.1017/9781316941355
+
+Miao, F., & Holmes, W. (2023). *Guidance for generative AI in education and research*. UNESCO. https://doi.org/10.54675/EWZM9535
+
+National Privacy Commission. (2023). *NPC Circular No. 2023-04: Guidelines on consent*. https://privacy.gov.ph
+
+National Privacy Commission. (2024). *NPC Advisory No. 2024-04: Guidelines on the application of the Data Privacy Act of 2012 to artificial intelligence systems*. https://privacy.gov.ph
+
+National Privacy Commission. (2026). *NPC Circular No. 2026-01: Updated guidelines on the conduct of Privacy Impact Assessments*. https://privacy.gov.ph
+
+Poet, H., Roy, P., Aston, K., Jackson, D., Thomas, D., Staunton, R., & Liht, J. (2026, October). *Lesson planning using AI lesson assistant, Aila – A Teacher Choices Trial evaluation report*. National Foundation for Educational Research / Education Endowment Foundation. https://educationendowmentfoundation.org.uk/education-evidence/projects-and-evaluation/projects/lesson-planning-using-ai-lesson-assistant-aila
+
+Republic of the Philippines. (2012). *Republic Act No. 10173: Data Privacy Act of 2012*. Official Gazette of the Philippines.
+
+Roy, P., Poet, H., Staunton, R., Aston, K., & Thomas, D. (2024, December). *ChatGPT in lesson preparation: A Teacher Choices Trial. Evaluation report* (ERIC ED680921). National Foundation for Educational Research / Education Endowment Foundation. https://educationendowmentfoundation.org.uk/projects-and-evaluation/projects/choices-in-edtech-using-generative-ai-chatgpt-for-ks3-science-lesson-
+
+UNESCO. (2023a). *Global Education Monitoring Report 2023: Technology in education – A tool on whose terms?* UNESCO. https://doi.org/10.54676/UZQV8501
+
+United Nations. (2015). *Transforming our world: The 2030 Agenda for Sustainable Development* (SDGs 4, 5, 8, 9, and 10). https://sdgs.un.org/goals
+
+Walton Family Foundation & Gallup. (2025, June). *Teaching for tomorrow: Unlocking six weeks a year with AI*. https://www.gallup.com/analytics/659819/k-12-teacher-research.aspx
+
+> *Honesty and Verification Note:* Reference metadata was checked via OpenAlex, CrossRef, and official publisher/UN/NPC pages. Automated `scite.ai` Smart Citations checking and full text PDF claim verification remain pending before final submission.
 
 ---
 
-## References
+## APPENDIX A
 
-- EDCOM II. (2025). *Fixing the foundations: A matter of national survival* (Year Two Report) and *Understanding teacher workload as a systemic issue* (with IDinsight). Second Congressional Commission on Education, Philippines. https://edcom2.gov.ph
-- Guo, P. J., Kim, J., & Rubin, R. (2014). How video production affects student engagement: An empirical study of MOOC videos. In *Proceedings of the First ACM Conference on Learning@Scale Conference* (pp. 41–50). https://doi.org/10.1145/2556325.2566239
-- Mayer, R. E. (2020). *Multimedia Learning* (3rd ed.). Cambridge University Press. https://doi.org/10.1017/9781316941355
-- Miao, F., & Holmes, W. (2023). *Guidance for generative AI in education and research*. UNESCO. https://doi.org/10.54675/EWZM9535
-- Poet, H., Roy, P., Aston, K., Jackson, D., Thomas, D., Staunton, R., & Liht, J. (2026, October). *Lesson planning using AI lesson assistant, Aila – A Teacher Choices Trial evaluation report*. National Foundation for Educational Research / Education Endowment Foundation. https://educationendowmentfoundation.org.uk/education-evidence/projects-and-evaluation/projects/lesson-planning-using-ai-lesson-assistant-aila
-- Republic of the Philippines. (2012). *Republic Act No. 10173: Data Privacy Act of 2012*. Official Gazette of the Philippines.
-- Roy, P., Poet, H., Staunton, R., Aston, K., & Thomas, D. (2024, December). *ChatGPT in lesson preparation: A Teacher Choices Trial. Evaluation report* (ERIC ED680921). National Foundation for Educational Research / Education Endowment Foundation. https://educationendowmentfoundation.org.uk/projects-and-evaluation/projects/choices-in-edtech-using-generative-ai-chatgpt-for-ks3-science-lesson-
-- UNESCO. (2023). *Global Education Monitoring Report 2023: Technology in education – A tool on whose terms?* UNESCO. https://doi.org/10.54676/UZQV8501
-- United Nations. (2015). *Transforming our world: The 2030 Agenda for Sustainable Development* (SDGs 4, 5, 8, 9, and 10). https://sdgs.un.org/goals
-- Walton Family Foundation & Gallup. (2025, June). *Teaching for tomorrow: Unlocking six weeks a year with AI*. https://www.gallup.com/analytics/659819/k-12-teacher-research.aspx
+### Validations and Evaluation Instrument
 
-> *Honesty & Verification Note:* Reference metadata above was checked via OpenAlex, CrossRef, and official publisher/UN sources. Automated `scite.ai` Smart Citations verification and full text PDF claim checks have not yet been completed. Always verify original sources directly and follow your institution's policy on AI assistance in academic writing.
+Attach signed adviser validation letters, respondent informed consent forms (RA 10173), and blank copies of the ISO/IEC 25010 evaluation questionnaire used inside `/evaluate`:
+
+- [ ] Functional suitability (lesson plans, slides, demos, cartoon videos, photo reading, exports meet requirements)
+- [ ] Performance efficiency (page load time and response speed)
+- [ ] Usability (clarity, ease of navigation, phone comfort)
+- [ ] Reliability (saves cleanly online without errors or data loss)
+- [ ] Compatibility (works across Android, iOS, tablet, and desktop browsers)
+- [ ] Overall user satisfaction (willingness to recommend to fellow Education students)
+
+---
+
+## APPENDIX B
+
+### CURRICULUM VITAE
+
+- **Full Name:** `[Your Full Name]`
+- **Degree Program:** `[Your Degree Program]`
+- **Institution:** `[Your University or College]`
+- **Email:** `[Your Email]`
+- **GitHub:** https://github.com/Aaeyron
+- **Project Repository:** https://github.com/Aaeyron/Turio
