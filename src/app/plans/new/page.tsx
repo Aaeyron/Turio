@@ -6,17 +6,17 @@ import Link from "next/link";
 import { ArrowLeft, Loader2 } from "lucide-react";
 import { Button, FieldLabel, PageHeader, fieldBaseClass } from "@/components/ui";
 import { useWorkspace } from "@/context/WorkspaceContext";
-import { useToast } from "@/components/ToastProvider";
-import { generateLessonPlanAI } from "@/lib/ai-client";
+import { useToast } from "@/components/providers/ToastProvider";
+import { generateLessonPlanAI } from "@/lib/ai/ai-client";
 import {
   BLOOMS_VERBS,
   GRADE_LEVEL_SUGGESTIONS,
   INSTRUCTIONAL_APPROACHES,
   LESSON_TEMPLATES,
   SUBJECT_SUGGESTIONS,
-} from "@/lib/templates";
-import type { LanguageOption, LessonPlanDoc, TemplateId } from "@/lib/types";
-import { cn, createId } from "@/lib/utils";
+} from "@/lib/core/templates";
+import type { LanguageOption, LessonPlanDoc, TemplateId } from "@/lib/core/types";
+import { cn, createId } from "@/lib/core/utils";
 
 function NewPlanFormInner() {
   const router = useRouter();

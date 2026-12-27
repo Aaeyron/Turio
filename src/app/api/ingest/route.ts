@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import type { LanguageOption, SourceBrief } from "@/lib/types";
-import { createId } from "@/lib/utils";
+import type { LanguageOption, SourceBrief } from "@/lib/core/types";
+import { createId } from "@/lib/core/utils";
 
 const ALLOWED_MIME = new Set(["image/jpeg", "image/png", "image/webp"]);
 const MAX_FILES = 5;

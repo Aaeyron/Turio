@@ -6,7 +6,7 @@
 
 > **Finalized MVP Scope (`D-008`):** Currently ships **Upload Photos (PNG/JPEG/WebP, max 5, client-resized ≤ 1600px)** and **typed lesson details**. **PDF/DOCX upload**, **live phone camera capture (`capture="environment"`)**, and **Remotion MP4 download rendering** are intentionally deferred to later phases.
 
-![Turio Document-to-Cartoon-Video Architecture](../public/diagrams/doc-to-video-architecture.svg)
+![Turio Document-to-Cartoon-Video Architecture](../../public/diagrams/doc-to-video-architecture.svg)
 
 ---
 

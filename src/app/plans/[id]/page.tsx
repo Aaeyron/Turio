@@ -20,14 +20,14 @@ import {
   Star,
   Trash2,
 } from "lucide-react";
-import { ExportMenu } from "@/components/ExportMenu";
+import { ExportMenu } from "@/components/workspace/ExportMenu";
 import { Badge, Button, FieldLabel, SurfacePanel, fieldBaseClass } from "@/components/ui";
 import { useWorkspace } from "@/context/WorkspaceContext";
-import { useToast } from "@/components/ToastProvider";
-import { generateDemoScriptAI, generatePresentationAI, refineSectionAI } from "@/lib/ai-client";
-import { getTemplateSpec } from "@/lib/templates";
-import type { DemoScriptDoc, LessonPlanDoc, PresentationDoc } from "@/lib/types";
-import { cn, createId } from "@/lib/utils";
+import { useToast } from "@/components/providers/ToastProvider";
+import { generateDemoScriptAI, generatePresentationAI, refineSectionAI } from "@/lib/ai/ai-client";
+import { getTemplateSpec } from "@/lib/core/templates";
+import type { DemoScriptDoc, LessonPlanDoc, PresentationDoc } from "@/lib/core/types";
+import { cn, createId } from "@/lib/core/utils";
 
 const SEGMENT_TONES = [
   "bg-primary",

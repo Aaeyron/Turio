@@ -4,8 +4,8 @@ import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { Search, FolderPlus, Star, Copy, Trash2, RotateCcw, X } from "lucide-react";
 import { useWorkspace } from "@/context/WorkspaceContext";
-import type { DocumentType } from "@/lib/types";
-import { cn, docTypeMeta, formatRelativeDate } from "@/lib/utils";
+import type { DocumentType } from "@/lib/core/types";
+import { cn, docTypeMeta, formatRelativeDate } from "@/lib/core/utils";
 import { Badge, Button, EmptyState, PageHeader, fieldBaseClass } from "@/components/ui";
 
 export default function LibraryPage() {

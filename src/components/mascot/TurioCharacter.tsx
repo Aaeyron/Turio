@@ -2,8 +2,8 @@
 
 import React, { useState } from "react";
 import { usePathname } from "next/navigation";
-import { cn } from "@/lib/utils";
-import type { CartoonMood } from "@/lib/types";
+import { cn } from "@/lib/core/utils";
+import type { CartoonMood } from "@/lib/core/types";
 
 /**
  * Pure transparent animated SVG of Turio the sprout-owl mascot.

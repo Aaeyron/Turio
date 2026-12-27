@@ -13,24 +13,24 @@ import {
   ShieldCheck,
   X,
 } from "lucide-react";
-import { SlideCanvas } from "@/components/SlideCanvas";
+import { SlideCanvas } from "@/components/workspace/SlideCanvas";
 import { Badge, Button, FieldLabel, PageHeader, fieldBaseClass } from "@/components/ui";
 import { useWorkspace } from "@/context/WorkspaceContext";
-import { useToast } from "@/components/ToastProvider";
+import { useToast } from "@/components/providers/ToastProvider";
 import {
   generateCartoonVideoAI,
   generateDemoScriptAI,
   generateLessonPlanAI,
   generatePresentationAI,
   ingestPhotosAI,
-} from "@/lib/ai-client";
-import { saveCartoonVideo } from "@/lib/cartoon-store";
+} from "@/lib/ai/ai-client";
+import { saveCartoonVideo } from "@/lib/storage/cartoon-store";
 import {
   GRADE_LEVEL_SUGGESTIONS,
   LESSON_TEMPLATES,
   SLIDE_THEMES,
   SUBJECT_SUGGESTIONS,
-} from "@/lib/templates";
+} from "@/lib/core/templates";
 import type {
   CartoonVideoPlan,
   DemoScriptDoc,
@@ -40,8 +40,8 @@ import type {
   SlideThemeId,
   SourceBrief,
   TemplateId,
-} from "@/lib/types";
-import { cn, createId } from "@/lib/utils";
+} from "@/lib/core/types";
+import { cn, createId } from "@/lib/core/utils";
 
 const STARTER_PROMPTS = [
   {

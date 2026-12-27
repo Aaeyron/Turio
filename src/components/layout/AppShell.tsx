@@ -18,10 +18,10 @@ import {
   WifiOff,
   X,
 } from "lucide-react";
-import { TurioMascot } from "./TurioMascot";
-import { CreateModal } from "./CreateModal";
+import { TurioMascot } from "@/components/mascot/TurioMascot";
+import { CreateModal } from "@/components/workspace/CreateModal";
 import { useWorkspace } from "@/context/WorkspaceContext";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/core/utils";
 
 const MAIN_NAV = [
   { href: "/", label: "Home", icon: LayoutDashboard },

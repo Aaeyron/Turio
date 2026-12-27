@@ -5,12 +5,12 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Plus, Loader2, X } from "lucide-react";
 import { useWorkspace } from "@/context/WorkspaceContext";
-import { useToast } from "@/components/ToastProvider";
+import { useToast } from "@/components/providers/ToastProvider";
 import { Badge, Button, FieldLabel, PageHeader, fieldBaseClass } from "@/components/ui";
-import { generateDemoScriptAI } from "@/lib/ai-client";
-import { GRADE_LEVEL_SUGGESTIONS, SUBJECT_SUGGESTIONS } from "@/lib/templates";
-import type { DemoScriptDoc, LanguageOption, LessonPlanDoc, PresentationDoc } from "@/lib/types";
-import { createId, formatRelativeDate } from "@/lib/utils";
+import { generateDemoScriptAI } from "@/lib/ai/ai-client";
+import { GRADE_LEVEL_SUGGESTIONS, SUBJECT_SUGGESTIONS } from "@/lib/core/templates";
+import type { DemoScriptDoc, LanguageOption, LessonPlanDoc, PresentationDoc } from "@/lib/core/types";
+import { createId, formatRelativeDate } from "@/lib/core/utils";
 
 function DemosPageInner() {
   const router = useRouter();

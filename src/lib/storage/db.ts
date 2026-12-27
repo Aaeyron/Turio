@@ -5,7 +5,7 @@ import type {
   WorkspaceDocument,
   WorkspaceFolder,
   WorkspaceSettings,
-} from "./types";
+} from "@/lib/core/types";
 
 interface TurioDB extends DBSchema {
   documents: {

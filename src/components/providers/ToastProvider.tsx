@@ -2,7 +2,7 @@
 
 import React, { createContext, useCallback, useContext, useState } from "react";
 import { CheckCircle2, Info, AlertCircle, X } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib/core/utils";
 
 type ToastKind = "success" | "info" | "warning" | "sparkle";
 

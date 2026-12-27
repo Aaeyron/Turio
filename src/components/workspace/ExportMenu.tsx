@@ -9,10 +9,10 @@ import {
   exportLessonPlanPdf,
   exportPresentationPdf,
   exportPresentationPptx,
-} from "@/lib/exporters";
-import type { WorkspaceDocument } from "@/lib/types";
-import { useToast } from "./ToastProvider";
-import { cn } from "@/lib/utils";
+} from "@/lib/core/exporters";
+import type { WorkspaceDocument } from "@/lib/core/types";
+import { useToast } from "@/components/providers/ToastProvider";
+import { cn } from "@/lib/core/utils";
 
 export function ExportMenu({ doc, className }: { doc: WorkspaceDocument; className?: string }) {
   const { notify } = useToast();

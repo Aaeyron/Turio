@@ -14,10 +14,10 @@ import {
   Star,
 } from "lucide-react";
 import { Badge, Button, ProgressBar, SurfacePanel } from "@/components/ui";
-import { TurioHeaderCompanion } from "@/components/TurioCharacter";
+import { TurioHeaderCompanion } from "@/components/mascot/TurioCharacter";
 import { useWorkspace } from "@/context/WorkspaceContext";
-import { LESSON_TEMPLATES } from "@/lib/templates";
-import { cn, docTypeMeta, formatRelativeDate } from "@/lib/utils";
+import { LESSON_TEMPLATES } from "@/lib/core/templates";
+import { cn, docTypeMeta, formatRelativeDate } from "@/lib/core/utils";
 
 export default function HomePage() {
   const router = useRouter();

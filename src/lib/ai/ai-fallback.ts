@@ -1,4 +1,4 @@
-import { getTemplateSpec } from "./templates";
+import { getTemplateSpec } from "@/lib/core/templates";
 import type {
   DemoPhase,
   DemoScriptContent,
@@ -11,8 +11,8 @@ import type {
   PresentationContent,
   RefineSectionRequest,
   SlideItem,
-} from "./types";
-import { createId } from "./utils";
+} from "@/lib/core/types";
+import { createId } from "@/lib/core/utils";
 
 function isFil(lang: LanguageOption) {
   return lang === "Filipino";

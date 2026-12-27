@@ -2,8 +2,8 @@
 
 import React from "react";
 import Link from "next/link";
-import { cn } from "@/lib/utils";
-import { TurioHeaderCompanion } from "./TurioCharacter";
+import { cn } from "@/lib/core/utils";
+import { TurioHeaderCompanion } from "@/components/mascot/TurioCharacter";
 
 /* ─────────────────────────────── Button ─────────────────────────────── */
 

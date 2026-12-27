@@ -4,7 +4,7 @@ import {
   generateOfflineLessonPlan,
   generateOfflinePresentation,
   generateOfflineRefinedItems,
-} from "@/lib/ai-fallback";
+} from "@/lib/ai/ai-fallback";
 import type {
   CartoonBackdrop,
   CartoonMood,
@@ -12,9 +12,9 @@ import type {
   CartoonVideoPlan,
   GenerateCartoonVideoRequest,
   GenerateRequest,
-} from "@/lib/types";
-import { getTemplateSpec } from "@/lib/templates";
-import { createId } from "@/lib/utils";
+} from "@/lib/core/types";
+import { getTemplateSpec } from "@/lib/core/templates";
+import { createId } from "@/lib/core/utils";
 
 function extractJson(text: string): unknown {
   const cleaned = text

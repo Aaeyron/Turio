@@ -164,7 +164,7 @@ YourFriendlyTurio aligns with specific targets in the **United Nations 2030 Agen
 | **SDG 8 — Decent Work & Economic Growth** (`8.2`) | Reduces repetitive formatting and drafting time so future and practicing educators can focus on learner guidance and classroom delivery rather than unpaid after-hours prep work. | [UN SDG 8](https://sdgs.un.org/goals/goal8) · [Walton Family Foundation & Gallup (2025)](https://www.gallup.com/analytics/659819/k-12-teacher-research.aspx) · [EDCOM II (2025)](https://edcom2.gov.ph) |
 | **SDG 5 — Gender Equality** *(secondary)* | Because basic education teaching in the Philippines is predominantly female, cutting repetitive after-hours preparation burden supports healthier work-life balance and educator retention. | [UN SDG 5](https://sdgs.un.org/goals/goal5) · [EDCOM II (2025)](https://edcom2.gov.ph) |
 
-> Full capstone & startup research paper (Word / Google Docs compatible): [`docs/YourFriendlyTurio - An AI-powered academic and teaching preparation workspace for future educators.docx`](./docs/YourFriendlyTurio%20-%20An%20AI-powered%20academic%20and%20teaching%20preparation%20workspace%20for%20future%20educators.docx) · Markdown source: [`paper/research-document.md`](./paper/research-document.md)
+> Full capstone & startup research paper (Word / Google Docs compatible): [`docs/research/YourFriendlyTurio - An AI-powered academic and teaching preparation workspace for future educators.docx`](./docs/research/YourFriendlyTurio%20-%20An%20AI-powered%20academic%20and%20teaching%20preparation%20workspace%20for%20future%20educators.docx) · Markdown source: [`docs/research/research-document.md`](./docs/research/research-document.md)
 
 [↑ Back to top](#top)
 
@@ -214,15 +214,27 @@ GEMINI_MODEL=gemini-2.5-flash
 
 ```text
 src/
-  app/          # Next.js routes (Home, Ask Turio, Plans, Slides, Demos, Videos, Library, Sync & settings, Survey, API)
-  components/   # Shared shell, UI primitives, export menu, slide canvas, theme provider
-  context/      # Online workspace state & connection guard
-  lib/          # Shared types, templates, AI client, server fallback, Supabase, exporters, seed data
-public/         # App icon & architecture/workflow SVG diagrams
-docs/           # Design system documentation & capstone/startup Word (.docx) paper
-paper/          # Plain-writing markdown research document source
-research/       # Allowed domain terms list for writing checks
-supabase/       # Optional Postgres schema & RLS policies
+  app/                 # Next.js routes (Home, Ask Turio, Plans, Slides, Demos, Videos, Library, Survey, Settings, API)
+  components/
+    layout/            # AppShell navigation & layout frame
+    mascot/            # Animated Turio character & brush-sketch logo mark
+    providers/         # Light-mode & toast providers
+    workspace/         # Create modal, export menu, slide canvas
+    ui.tsx             # Shared UI primitives & page header
+  context/             # Online workspace state & connection guard
+  lib/
+    ai/                # AI API client & server template fallback
+    core/              # Shared types, templates, exporters, utilities
+    storage/           # Browser persistence, Supabase helpers, seed & cartoon store
+public/
+  diagrams/            # Architecture & workflow SVG diagrams
+  mascot/              # Turio hero & pose sheet artwork
+  icon.svg             # App favicon mark
+docs/
+  architecture/        # System & feature architecture specs
+  design/              # Design system documentation
+  research/            # Capstone/startup paper (.docx & .md) & writing terms
+supabase/              # Optional Postgres schema & RLS policies
 ```
 
 ---

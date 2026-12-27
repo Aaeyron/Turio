@@ -3,11 +3,11 @@
 import React, { use, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Save, Play, Pause, RotateCcw, Plus, Trash2, CheckSquare, Square, X, Timer } from "lucide-react";
-import { ExportMenu } from "@/components/ExportMenu";
+import { ExportMenu } from "@/components/workspace/ExportMenu";
 import { Badge, Button, FieldLabel, fieldBaseClass } from "@/components/ui";
 import { useWorkspace } from "@/context/WorkspaceContext";
-import type { DemoScriptDoc } from "@/lib/types";
-import { cn, createId, formatTimer } from "@/lib/utils";
+import type { DemoScriptDoc } from "@/lib/core/types";
+import { cn, createId, formatTimer } from "@/lib/core/utils";
 
 export default function DemoEditorPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);

@@ -12,7 +12,7 @@ import type {
   PresentationContent,
   RefineSectionRequest,
   SourceBrief,
-} from "./types";
+} from "@/lib/core/types";
 
 async function callGenerateAPI<T>(
   req: GenerateRequest

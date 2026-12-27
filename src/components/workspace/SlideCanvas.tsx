@@ -1,9 +1,9 @@
 "use client";
 
 import React from "react";
-import { getSlideTheme } from "@/lib/templates";
-import type { SlideItem, SlideThemeId } from "@/lib/types";
-import { cn } from "@/lib/utils";
+import { getSlideTheme } from "@/lib/core/templates";
+import type { SlideItem, SlideThemeId } from "@/lib/core/types";
+import { cn } from "@/lib/core/utils";
 import { Sparkles, CheckCircle2, HelpCircle, Users } from "lucide-react";
 
 interface SlideCanvasProps {

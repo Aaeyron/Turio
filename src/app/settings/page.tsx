@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { Badge, Button, FieldLabel, PageHeader, SurfacePanel, fieldBaseClass } from "@/components/ui";
 import { useWorkspace } from "@/context/WorkspaceContext";
-import { useToast } from "@/components/ToastProvider";
+import { useToast } from "@/components/providers/ToastProvider";
 
 export default function SettingsPage() {
   const {

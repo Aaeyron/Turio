@@ -1,5 +1,5 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
-import type { WorkspaceDocument } from "./types";
+import type { WorkspaceDocument } from "@/lib/core/types";
 
 let cachedClient: SupabaseClient | null = null;
 let cachedKey = "";

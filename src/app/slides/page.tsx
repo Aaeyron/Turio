@@ -5,13 +5,13 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Plus, Loader2, X } from "lucide-react";
 import { useWorkspace } from "@/context/WorkspaceContext";
-import { useToast } from "@/components/ToastProvider";
-import { SlideCanvas } from "@/components/SlideCanvas";
+import { useToast } from "@/components/providers/ToastProvider";
+import { SlideCanvas } from "@/components/workspace/SlideCanvas";
 import { Button, FieldLabel, PageHeader, fieldBaseClass } from "@/components/ui";
-import { generatePresentationAI } from "@/lib/ai-client";
-import { SLIDE_THEMES, GRADE_LEVEL_SUGGESTIONS, SUBJECT_SUGGESTIONS } from "@/lib/templates";
-import type { LanguageOption, LessonPlanDoc, PresentationDoc, SlideThemeId } from "@/lib/types";
-import { cn, createId, formatRelativeDate } from "@/lib/utils";
+import { generatePresentationAI } from "@/lib/ai/ai-client";
+import { SLIDE_THEMES, GRADE_LEVEL_SUGGESTIONS, SUBJECT_SUGGESTIONS } from "@/lib/core/templates";
+import type { LanguageOption, LessonPlanDoc, PresentationDoc, SlideThemeId } from "@/lib/core/types";
+import { cn, createId, formatRelativeDate } from "@/lib/core/utils";
 
 function SlidesPageInner() {
   const router = useRouter();

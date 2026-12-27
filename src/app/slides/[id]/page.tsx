@@ -4,15 +4,15 @@ import React, { use, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, Save, Play, Plus, Trash2, ArrowUp, ArrowDown, Copy, X, ChevronLeft, ChevronRight, Mic, Loader2 } from "lucide-react";
-import { ExportMenu } from "@/components/ExportMenu";
-import { SlideCanvas } from "@/components/SlideCanvas";
+import { ExportMenu } from "@/components/workspace/ExportMenu";
+import { SlideCanvas } from "@/components/workspace/SlideCanvas";
 import { Button, FieldLabel, fieldBaseClass } from "@/components/ui";
 import { useWorkspace } from "@/context/WorkspaceContext";
-import { useToast } from "@/components/ToastProvider";
-import { generateDemoScriptAI } from "@/lib/ai-client";
-import { SLIDE_THEMES } from "@/lib/templates";
-import type { DemoScriptDoc, PresentationDoc, SlideItem, SlideLayout } from "@/lib/types";
-import { cn, createId } from "@/lib/utils";
+import { useToast } from "@/components/providers/ToastProvider";
+import { generateDemoScriptAI } from "@/lib/ai/ai-client";
+import { SLIDE_THEMES } from "@/lib/core/templates";
+import type { DemoScriptDoc, PresentationDoc, SlideItem, SlideLayout } from "@/lib/core/types";
+import { cn, createId } from "@/lib/core/utils";
 
 const LAYOUTS: { id: SlideLayout; label: string }[] = [
   { id: "title", label: "Title" },

@@ -14,9 +14,9 @@ import {
   Star,
 } from "lucide-react";
 import { useWorkspace } from "@/context/WorkspaceContext";
-import { LESSON_TEMPLATES, getTemplateSpec } from "@/lib/templates";
-import type { LessonPlanDoc } from "@/lib/types";
-import { cn, formatRelativeDate } from "@/lib/utils";
+import { LESSON_TEMPLATES, getTemplateSpec } from "@/lib/core/templates";
+import type { LessonPlanDoc } from "@/lib/core/types";
+import { cn, formatRelativeDate } from "@/lib/core/utils";
 import { Badge, EmptyState, PageHeader, fieldBaseClass } from "@/components/ui";
 
 const SEGMENT_TONES = [

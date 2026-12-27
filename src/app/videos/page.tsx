@@ -22,22 +22,22 @@ import {
   Pencil,
 } from "lucide-react";
 import { Badge, Button, FieldLabel, PageHeader, fieldBaseClass } from "@/components/ui";
-import { TurioCharacter } from "@/components/TurioCharacter";
+import { TurioCharacter } from "@/components/mascot/TurioCharacter";
 import { useWorkspace } from "@/context/WorkspaceContext";
-import { useToast } from "@/components/ToastProvider";
-import { generateCartoonVideoAI } from "@/lib/ai-client";
+import { useToast } from "@/components/providers/ToastProvider";
+import { generateCartoonVideoAI } from "@/lib/ai/ai-client";
 import {
   deleteCartoonVideo,
   loadCartoonVideos,
   saveCartoonVideo,
-} from "@/lib/cartoon-store";
+} from "@/lib/storage/cartoon-store";
 import type {
   CartoonBackdrop,
   CartoonProp,
   CartoonVideoPlan,
   LanguageOption,
-} from "@/lib/types";
-import { cn } from "@/lib/utils";
+} from "@/lib/core/types";
+import { cn } from "@/lib/core/utils";
 
 const BACKDROP_STYLES: Record<
   CartoonBackdrop,

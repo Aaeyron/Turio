@@ -4,7 +4,7 @@ import type {
   PresentationDoc,
   WorkspaceDocument,
   WorkspaceFolder,
-} from "./types";
+} from "@/lib/core/types";
 
 export const SEED_FOLDERS: WorkspaceFolder[] = [
   { id: "folder_default", name: "Practice Teaching", color: "#2F7D6D", emoji: "🌱", createdAt: "2026-12-10T08:00:00.000Z" },

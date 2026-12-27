@@ -1,4 +1,4 @@
-import type { CartoonVideoPlan } from "./types";
+import type { CartoonVideoPlan } from "@/lib/core/types";
 
 const STORAGE_KEY = "turio-cartoon-videos-v1";
 

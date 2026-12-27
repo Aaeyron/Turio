@@ -4,8 +4,8 @@ import React, { useMemo, useState } from "react";
 import { Download, Star } from "lucide-react";
 import { Button, FieldLabel, PageHeader, fieldBaseClass } from "@/components/ui";
 import { useWorkspace } from "@/context/WorkspaceContext";
-import type { EvaluationResponse } from "@/lib/types";
-import { cn, createId, triggerBlobDownload } from "@/lib/utils";
+import type { EvaluationResponse } from "@/lib/core/types";
+import { cn, createId, triggerBlobDownload } from "@/lib/core/utils";
 
 const CRITERIA = [
   { key: "functionalSuitability", label: "Functional suitability", desc: "Lesson plans, slides, demos & exports meet student needs" },

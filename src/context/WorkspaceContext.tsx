@@ -18,20 +18,20 @@ import {
   removeDocument,
   removeFolder,
   resetDemoData,
-} from "@/lib/db";
+} from "@/lib/storage/db";
 import {
   deleteDocumentInSupabase,
   getSupabaseConfig,
   upsertDocumentInSupabase,
-} from "@/lib/supabase";
+} from "@/lib/storage/supabase";
 import type {
   EvaluationResponse,
   WorkspaceDocument,
   WorkspaceFolder,
   WorkspaceSettings,
-} from "@/lib/types";
-import { createId } from "@/lib/utils";
-import { useToast } from "@/components/ToastProvider";
+} from "@/lib/core/types";
+import { createId } from "@/lib/core/utils";
+import { useToast } from "@/components/providers/ToastProvider";
 
 interface WorkspaceContextValue {
   ready: boolean;
