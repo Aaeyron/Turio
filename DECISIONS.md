@@ -8,9 +8,9 @@ mark the old one as replaced.
 
 | Question | Value | Why |
 |---|---|---|
-| Product | web (PWA, mobile-first) | Next.js App Router web app installable on phones today, with Android/iOS planned later |
-| AI level | L2 (structured prompt generation with local fallback) | `/api/generate` calls Gemini when configured; falls back to offline templates |
-| Data | personal (optional profile & local drafts, student survey) | Local-first IndexedDB storage; optional Supabase sync later |
+| Product | web (online-only, mobile-first) | Next.js App Router web app for phones and desktops (requires internet); Android/iOS planned later |
+| AI level | L2 (structured prompt generation with server template fallback) | `/api/generate` calls Gemini when configured; falls back to server template engine |
+| Data | personal (optional profile & cloud drafts, student survey) | Online workspace with optional Supabase Postgres persistence |
 | Scale | demo / real users (pilot testing with Education students) | Startup prototype evaluated via ISO/IEC 25010 survey |
 | Size of this request | feature (full UI/UX redesign) | Complete simplification to a 2-color palette, single font (`Inter`), and open container-free layout |
 
@@ -23,7 +23,7 @@ mark the old one as replaced.
 - **Why:** Runs immediately on smartphones and laptops, works offline, exports real DOCX/PPTX/PDF files, and keeps shared types (`src/lib/types.ts`) ready for future mobile apps.
 - **Evidence:** All 16 routes build cleanly and serve HTTP 200.
 - **Revisit when:** Native iOS/Android apps or real MP4 video rendering move to production.
-- **Status:** active
+- **Status:** partially replaced by D-006 (offline-first removed)
 
 ### D-002: Unified Material 3 Expressive + Apple HIG Design System (Sage + Cream)
 - **Date:** 2026-12-26
@@ -61,6 +61,15 @@ mark the old one as replaced.
 - **Revisit when:** Moving to native Android/Apple apps or adding live MP4 video rendering.
 - **Status:** active
 
+### D-006: Online-Only Architecture (Removed Offline-First)
+- **Date:** 2026-12-27
+- **Chosen:** Fully online-only web app. Removed Service Worker (`public/sw.js`), `/offline` route (replaced by `/settings`), offline simulation toggle, `syncQueue`, and client-side offline AI fallback. Added an online-required alert banner in `AppShell`, blocked saves/generations when `!navigator.onLine`, and kept server-side template fallback inside `/api/generate` strictly for missing/unavailable Gemini API keys.
+- **Simpler option rejected:** Retaining offline-first sync queues and conflict resolution adds unnecessary complexity before validating core online workflows.
+- **Why:** Explicit product direction — YourFriendlyTurio will operate fully online only.
+- **Evidence:** Typecheck, route updates, diagrams, README, and research document aligned with online-only behavior.
+- **Revisit when:** If future institutional deployments request offline classroom editing.
+- **Status:** active
+
 ## Gate log
 
 | Date | Task | Gate | Result |
@@ -71,6 +80,7 @@ mark the old one as replaced.
 | 2026-12-27 | Forest/Sage/Cream workspace (D-005) | ui-ux-design (Design) | pass — Forest + Sage + Warm Cream, Inter, minimal productivity workspace |
 | 2026-12-27 | Forest/Sage/Cream workspace (D-005) | ui-ux-design (Review) | pass — removed LMS role tabs, quiz & SCORM clutter; soft nature-inspired palette, single Inter font, WCAG accessibility & Video captions/transcripts retained |
 | 2026-12-26 | Calm Paper & Cobalt redesign (D-003) | ui-ux-design (Review) | pass — 2 brand colors (Cobalt + Amber), Inter only, zero container soup, top-nav + flat mobile tabs, accessible contrast & focus |
+| 2026-12-27 | Online-only pivot (D-006) | scope-guard + output-auditor | pass — removed SW, `/offline`, syncQueue, and offline simulation; replaced with `/settings` & online guard banner |
 
 ## Scope-guard exceptions
 

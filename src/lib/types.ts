@@ -11,7 +11,7 @@ export type TemplateId =
 
 export type LanguageOption = "English" | "Filipino" | "Bilingual";
 
-export type SyncStatus = "synced" | "pending" | "local-only" | "error";
+export type SyncStatus = "synced" | "pending" | "error";
 
 export type SlideLayout =
   | "title"
@@ -29,7 +29,7 @@ export type SlideThemeId =
   | "peach"
   | "chalkboard";
 
-export type GenerationSource = "gemini" | "offline-template" | "manual";
+export type GenerationSource = "gemini" | "template" | "manual";
 
 export interface LessonPlanSection {
   id: string;
@@ -161,26 +161,15 @@ export interface WorkspaceFolder {
   createdAt: string;
 }
 
-export interface SyncQueueItem {
-  id: string;
-  docId: string;
-  action: "upsert" | "delete";
-  queuedAt: string;
-  attempts: number;
-  lastError?: string;
-}
-
 export interface WorkspaceSettings {
   id: "default";
   studentName: string;
   schoolOrProgram: string;
   defaultLanguage: LanguageOption;
   preferredTemplate: TemplateId;
-  simulatedOffline: boolean;
   aiApiKeyOverride: string;
   supabaseUrl: string;
   supabaseAnonKey: string;
-  autoSyncOnReconnect: boolean;
   streakDays: number;
   lastActiveDate: string;
 }

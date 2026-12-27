@@ -3,7 +3,7 @@
 import React from "react";
 import { cn } from "@/lib/utils";
 
-export type TurioMood = "happy" | "thinking" | "cheering" | "offline" | "waving";
+export type TurioMood = "happy" | "thinking" | "cheering" | "waving";
 
 interface TurioMascotProps {
   mood?: TurioMood;

@@ -178,8 +178,8 @@ export async function POST(request: NextRequest) {
   if (!apiKey) {
     return NextResponse.json({
       data: getFallback(req),
-      source: "offline-template",
-      message: "Generated with Turio's Smart Template Engine. Add a GEMINI_API_KEY anytime for live AI!",
+      source: "template",
+      message: "Generated with Turio's server template engine. Add a GEMINI_API_KEY in Settings for live Gemini AI.",
     });
   }
 
@@ -191,14 +191,14 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({
       data,
       source: "gemini",
-      message: "Generated live with Google Gemini AI ✨",
+      message: "Generated live with Google Gemini AI.",
     });
   } catch (err) {
     console.warn("Gemini generation fallback:", err);
     return NextResponse.json({
       data: getFallback(req),
-      source: "offline-template",
-      message: "Gemini was unavailable right now — fell back smoothly to Turio's Smart Template Engine.",
+      source: "template",
+      message: "Gemini was unavailable right now — used Turio's server template engine.",
     });
   }
 }

@@ -30,7 +30,7 @@
   <rect x="374" y="96" width="146" height="72" rx="10" fill="#E7F0EA" stroke="#1E4D3B" stroke-width="1.5"/>
   <text x="447" y="118" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#1E4D3B">STEP 3</text>
   <text x="447" y="136" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#1E4D3B">AI Generation</text>
-  <text x="447" y="153" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#2A4C3E">Gemini or Offline Engine</text>
+  <text x="447" y="153" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#2A4C3E">Gemini or Server Template</text>
 
   <line x1="520" y1="132" x2="548" y2="132" stroke="#1E4D3B" stroke-width="1.5" marker-end="url(#arrow)"/>
 
@@ -38,7 +38,7 @@
   <rect x="550" y="96" width="150" height="72" rx="10" fill="#FFFFFF" stroke="#1D2A24" stroke-width="1.4"/>
   <text x="625" y="118" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#1E4D3B">STEP 4</text>
   <text x="625" y="136" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#1D2A24">Edit &amp; Auto-Save</text>
-  <text x="625" y="153" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#55645C">Pacing · Refine · IndexedDB</text>
+  <text x="625" y="153" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#55645C">Pacing · Refine · Cloud/Save</text>
 
   <!-- Branches out -->
   <path d="M700 132 L732 132 L732 90 L762 90" stroke="#1E4D3B" stroke-width="1.4" marker-end="url(#arrow)"/>
@@ -54,5 +54,5 @@
   <rect x="764" y="156" width="166" height="38" rx="8" fill="#FFFFFF" stroke="#1D2A24" stroke-width="1.2"/>
   <text x="847" y="179" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#1D2A24">Send to Demo &amp; Video</text>
 
-  <text x="480" y="236" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#6B7F75">Educators maintain full control — every objective, activity, note, and minute allocation is editable offline.</text>
+  <text x="480" y="236" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#6B7F75">Educators maintain full control — every objective, activity, note, and minute allocation is editable online.</text>
 </svg>

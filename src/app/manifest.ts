@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "YourFriendlyTurio — Teaching Prep Workspace",
     short_name: "Turio",
     description:
-      "AI-powered, offline-ready academic and teaching preparation workspace for future educators.",
+      "AI-powered academic and teaching preparation workspace for future educators.",
     start_url: "/",
     display: "standalone",
     background_color: "#FFFBF5",

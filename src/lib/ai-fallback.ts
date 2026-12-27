@@ -137,7 +137,7 @@ export function generateOfflineLessonPlan(
       `Learners demonstrate understanding of ${topic} in ${subject} (${grade}) and apply it accurately in familiar contexts.`,
     objectives,
     materials: [
-      `Teacher slide deck on ${topic} (printable backup cards included for offline/no-projector rooms)`,
+      `Teacher slide deck on ${topic} (printable backup cards included for no-projector rooms)`,
       "Visual chart, whiteboard markers, or manila paper",
       `Activity task strips & short reflection worksheet for ${grade}`,
       "Quick scoring rubric / checklist",
@@ -579,7 +579,7 @@ export function generateOfflineDemoScript(
     phases,
     materialsChecklist: [
       { id: createId("mc"), label: "Lesson Plan printed copy (for observer / panel)", checked: false },
-      { id: createId("mc"), label: "Offline Slide Deck saved (PPTX + PDF backup)", checked: false },
+      { id: createId("mc"), label: "Slide Deck exported (PPTX + PDF backup)", checked: false },
       { id: createId("mc"), label: "Whiteboard markers, eraser & tape", checked: false },
       { id: createId("mc"), label: "Activity task cards / visual aids", checked: false },
       { id: createId("mc"), label: "Timer on phone (set to Do Not Disturb!)", checked: false },

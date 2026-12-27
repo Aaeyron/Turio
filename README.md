@@ -61,7 +61,7 @@ AI serves as a **supportive assistant** that sparks creativity and saves time wh
 
 ## System Architecture
 
-YourFriendlyTurio uses a **web-first, offline-capable modular architecture** designed so future Android and Apple mobile apps can reuse the same domain models, API layer, and cloud schema.
+YourFriendlyTurio uses an **online-only, web-first modular architecture** designed so future Android and Apple mobile apps can reuse the same domain models, API layer, and cloud schema.
 
 ![YourFriendlyTurio System Architecture](./public/diagrams/system-architecture.svg)
 
@@ -69,10 +69,10 @@ YourFriendlyTurio uses a **web-first, offline-capable modular architecture** des
 
 | Layer | Responsibility |
 | --- | --- |
-| **Presentation (UI / PWA)** | Mobile-first responsive pages, Light/Dark mode, WCAG 2.2 AA accessibility, offline app-shell caching (`public/sw.js`), and installable manifest. |
-| **Local-First Data & Sync** | Stores all lesson plans, slide decks, demo scripts, folders, and settings in **IndexedDB** (`src/lib/db.ts`) with a pending sync queue for weak/no signal areas. |
-| **API & AI Orchestration** | `/api/generate` sends structured JSON prompts to **Google Gemini** and gracefully falls back to `src/lib/ai-fallback.ts` when offline or when no API key is configured. |
-| **Document Export Engine** | Generates formatted **DOCX** (`docx`), **PPTX** (`pptxgenjs`), and **PDF** (`jspdf` + `jspdf-autotable`) directly in the browser so exports work offline. |
+| **Presentation (Web UI)** | Mobile-first responsive pages, Light/Dark mode, WCAG 2.2 AA accessibility, online connection guard banner, and installable web manifest. |
+| **Workspace Store & Cloud DB** | Stores lesson plans, slide decks, demo scripts, folders, and settings via **Supabase** (`supabase/schema.sql`) when configured (with browser IndexedDB persistence only for local demo previews). |
+| **API & AI Orchestration** | `/api/generate` sends structured JSON prompts to **Google Gemini** and falls back to the server template engine (`src/lib/ai-fallback.ts`) when no API key is configured. |
+| **Document Export Engine** | Generates formatted **DOCX** (`docx`), **PPTX** (`pptxgenjs`), and **PDF** (`jspdf` + `jspdf-autotable`) directly in the browser. |
 | **Cloud Sync (Optional)** | Connects to **Supabase** (`supabase/schema.sql`) when credentials are provided, enabling accounts and multi-device sync across web and future mobile apps. |
 | **Video Generation Pipeline** *(planned rendering backend)* | Currently delivers an interactive **Storyboard & Scene Preview Studio** (`/videos`) with captions and transcripts; future backend connects TTS narration, visual scene rendering, and MP4 export. |
 
@@ -88,7 +88,7 @@ YourFriendlyTurio uses a **web-first, offline-capable modular architecture** des
 
 1. Educators provide lesson details through **Ask Turio** (`/studio`) or the guided builder (`/plans/new`), including template, grade level, subject, duration, language (English, Filipino, or Bilingual), and optional competencies or Bloom's objectives.
 2. The AI layer returns structured JSON containing objectives, materials, timed sections, teacher notes, assessment notes, assignments, and (for DLL) a 5-day weekly matrix.
-3. Users can edit every line, adjust section minutes against the visual pacing bar, refine individual sections, save offline automatically, and export to **DOCX** or **PDF**—or pass the plan directly into Slides or Demo Prep.
+3. Users can edit every line, adjust section minutes against the visual pacing bar, refine individual sections, save online to their workspace, and export to **DOCX** or **PDF**—or pass the plan directly into Slides or Demo Prep.
 
 ---
 
@@ -98,7 +98,7 @@ YourFriendlyTurio uses a **web-first, offline-capable modular architecture** des
 
 1. Users either convert an existing lesson plan in one click (**Slides**) or generate a fresh deck from a topic in `/slides`.
 2. Each slide receives a classroom-ready layout (`Title`, `Objectives`, `Bullets`, `Two Column`, `Activity`, `Quiz`, `Summary`), concise text, and student-teacher **speaker notes**.
-3. Educators can switch classroom themes, reorder/duplicate/delete slides, rehearse in **Present Mode**, and download an editable **PowerPoint `.PPTX`** (including speaker notes) or **`.PDF`** backup—even offline.
+3. Educators can switch classroom themes, reorder/duplicate/delete slides, rehearse in **Present Mode**, and download an editable **PowerPoint `.PPTX`** (including speaker notes) or **`.PDF`** backup anytime online.
 
 ---
 
@@ -125,7 +125,7 @@ YourFriendlyTurio combines **Human-Centered Design**, **Minimalist Design**, **L
 - Calm, approachable, nature-inspired palette (**Forest Green**, **Sage Green**, and **Warm Cream**) with consistent typography (`Inter`) and Light/Dark mode support.
 - Clean, mobile-first, responsive layout accessible on smartphones, tablets, laptops, and desktops.
 - Built with **WCAG 2.2 AA** accessibility in mind (clear contrast, keyboard focus rings, screen-reader labels, captions, and transcripts for video previews).
-- Offline-friendly drafts and client-side document exports for students working with limited bandwidth or relying on smartphones.
+- Lightweight, online-only web workspace and browser-side document exports built to run smoothly on smartphones.
 
 ---
 
@@ -142,11 +142,11 @@ The concept behind **YourFriendlyTurio** is grounded in empirical education rese
 | **Walton Family Foundation & Gallup (2025, June).** *Teaching for Tomorrow: Unlocking Six Weeks a Year With AI.* [Gallup Research](https://www.gallup.com/analytics/659819/k-12-teacher-research.aspx) | K–12 public school teachers using AI weekly estimated saving an average of **5.9 hours per week**, with lesson planning and adapting classroom materials cited among the top time savers. | Reinforces real-world educator demand for AI workflows centered on lesson creation, customization, and presentation prep. |
 | **Guo, P. J., Kim, J., & Rubin, R. (2014).** *How Video Production Affects Student Engagement: An Empirical Study of MOOC Videos.* Proceedings of ACM Learning@Scale (pp. 41–50). [doi:10.1145/2556325.2566239](https://doi.org/10.1145/2556325.2566239) | Large-scale empirical analysis found **shorter videos** sustain substantially higher student engagement than long lectures, favoring concise, segmented visual explanations. | Directly backs YourFriendlyTurio's **selective short example videos**—letting teachers turn individual examples or scenarios into bite-sized clips instead of long, passive videos. |
 | **Mayer, R. E. (2020).** *Multimedia Learning* (3rd ed.). Cambridge University Press. [doi:10.1017/9781316941355](https://doi.org/10.1017/9781316941355) | Combining concise narration with relevant visual cues—while avoiding extraneous clutter (*Coherence*, *Modality*, *Segmenting*, and *Personalization* principles)—consistently improves learner understanding and transfer. | Guides our **Video Studio** design: warm conversational narration, focused visuals, captions/transcripts, and short concept-specific segments built for Elementary and High School learners. |
-| **UNESCO (2023).** *Global Education Monitoring Report 2023: Technology in Education – A Tool on Whose Terms?* UNESCO. [doi:10.54676/UZQV8501](https://doi.org/10.54676/UZQV8501) | Warns against replacing teachers with technology and stresses that EdTech must **complement human instruction**, address device/equity gaps, and empower teachers with practical, pedagogically grounded preparation tools. | Anchors Turio's **human-centered philosophy**: AI assists preparation while educators stay in full control of classroom delivery, with mobile-first and offline-friendly access for resource-constrained contexts. |
+| **UNESCO (2023).** *Global Education Monitoring Report 2023: Technology in Education – A Tool on Whose Terms?* UNESCO. [doi:10.54676/UZQV8501](https://doi.org/10.54676/UZQV8501) | Warns against replacing teachers with technology and stresses that EdTech must **complement human instruction**, address device/equity gaps, and empower teachers with practical, pedagogically grounded preparation tools. | Anchors Turio's **human-centered philosophy**: AI assists preparation while educators stay in full control of classroom delivery, with mobile-first browser access for students without laptops. |
 
 ### Balanced Considerations from the Research
 - **Keep educators in the loop:** Studies on pre-service teachers highlight that unreviewed AI outputs can miss localized learner context or misconceptions. YourFriendlyTurio addresses this by making **every plan, slide, script, and video example fully editable** rather than locked automation.
-- **Address the smartphone & bandwidth reality:** Regional studies on Filipino pre-service teachers document that many rely primarily on smartphones with limited access to laptops and editing software—reinforcing our **mobile-first, offline-draft, zero-video-editing** approach.
+- **Address the smartphone & editing reality:** Regional studies on Filipino pre-service teachers document that many rely primarily on smartphones with limited access to laptops and editing software—reinforcing our **mobile-first, browser-based, zero-video-editing** approach. *(Note: the workspace requires an active internet connection.)*
 
 [↑ Back to top](#top)
 
@@ -159,7 +159,7 @@ YourFriendlyTurio aligns with specific targets in the **United Nations 2030 Agen
 | SDG & Official Target | How YourFriendlyTurio Aligns | Supporting Research / Official Source |
 | --- | --- | --- |
 | **SDG 4 — Quality Education** (`4.1`, `4.4`, `4.c`) | Strengthens pre-service teacher preparation with structured lesson templates, practical ICT workflows, editable slides, and classroom-ready visual scripts—supporting future qualified teachers and learner outcomes. | [UN SDG 4](https://sdgs.un.org/goals/goal4) · Roy et al. (2024) · Poet et al. (2026) · [Miao & Holmes / UNESCO (2023)](https://doi.org/10.54675/EWZM9535) |
-| **SDG 9 — Industry, Innovation & Infrastructure** (`9.c`) | Lightweight progressive web app with local offline storage (`IndexedDB`) and browser-side DOCX/PPTX/PDF exports keeps working reliably under limited, costly, or interrupted internet connections. | [UN SDG 9](https://sdgs.un.org/goals/goal9) · [UNESCO (2023)](https://doi.org/10.54676/UZQV8501) |
+| **SDG 9 — Industry, Innovation & Infrastructure** (`9.c`) | Lightweight, mobile-first online web app reduces device and software overhead while generating standard downloadable DOCX, PPTX, and PDF files directly in the browser. | [UN SDG 9](https://sdgs.un.org/goals/goal9) · [UNESCO (2023)](https://doi.org/10.54676/UZQV8501) |
 | **SDG 10 — Reduced Inequalities** (`10.2`, `10.3`) | Lowers device barriers for provincial and lower-income Education students who rely primarily on smartphones rather than laptops, paired with WCAG 2.2 AA accessibility (captions, transcripts, high contrast). | [UN SDG 10](https://sdgs.un.org/goals/goal10) · [UNESCO (2023)](https://doi.org/10.54676/UZQV8501) |
 | **SDG 8 — Decent Work & Economic Growth** (`8.2`) | Reduces repetitive formatting and drafting time so future and practicing educators can focus on learner guidance and classroom delivery rather than unpaid after-hours prep work. | [UN SDG 8](https://sdgs.un.org/goals/goal8) · [Walton Family Foundation & Gallup (2025)](https://www.gallup.com/analytics/659819/k-12-teacher-research.aspx) · [EDCOM II (2025)](https://edcom2.gov.ph) |
 | **SDG 5 — Gender Equality** *(secondary)* | Because basic education teaching in the Philippines is predominantly female, cutting repetitive after-hours preparation burden supports healthier work-life balance and educator retention. | [UN SDG 5](https://sdgs.un.org/goals/goal5) · [EDCOM II (2025)](https://edcom2.gov.ph) |
@@ -172,7 +172,7 @@ YourFriendlyTurio aligns with specific targets in the **United Nations 2030 Agen
 
 ## Platform Strategy
 
-1. **Web-First (Current Focus):** Responsive Next.js web application and installable Progressive Web App (PWA) so students can use it immediately from phone and laptop browsers.
+1. **Web-First, Online-Only (Current Focus):** Responsive Next.js web application requiring an internet connection so students can use it immediately from phone and laptop browsers.
 2. **Future Mobile Expansion (Android & Apple):** Shared TypeScript data models (`src/lib/types.ts`), API routes, and optional Supabase schema (`supabase/schema.sql`) ready for future Google Play and Apple App Store apps.
 
 ---
@@ -181,9 +181,9 @@ YourFriendlyTurio aligns with specific targets in the **United Nations 2030 Agen
 
 - **Framework:** Next.js 15 (App Router, TypeScript)
 - **Styling:** Tailwind CSS v4 (CSS-first theme tokens, Light & Dark mode), `Inter` font, `lucide-react` icons
-- **AI Layer:** Pluggable `/api/generate` endpoint supporting **Google Gemini** (`gemini-2.5-flash` by default) with a built-in offline template fallback
-- **Offline Storage & Sync:** IndexedDB (`idb`) + Service Worker (`public/sw.js`) + optional **Supabase** (`@supabase/supabase-js`, `supabase/schema.sql`)
-- **Document Exports (Client-Side, Offline-Ready):** `docx`, `pptxgenjs`, `jspdf` + `jspdf-autotable`
+- **AI Layer:** Pluggable `/api/generate` endpoint supporting **Google Gemini** (`gemini-2.5-flash` by default) with a server-side template engine fallback when no API key is configured
+- **Workspace Storage & Cloud DB:** Optional **Supabase** Postgres (`@supabase/supabase-js`, `supabase/schema.sql`) for live cloud persistence (browser IndexedDB retained for local demo previews only)
+- **Document Exports (Browser-Side):** `docx`, `pptxgenjs`, `jspdf` + `jspdf-autotable`
 
 ---
 
@@ -202,11 +202,11 @@ Copy `.env.example` to `.env.local` and set:
 GEMINI_API_KEY=your_gemini_api_key_here
 GEMINI_MODEL=gemini-2.5-flash
 ```
-*(You can also enter a temporary key inside **Sync & settings** for quick demos. Without a key or internet connection, the built-in offline template engine is used.)*
+*(You can also enter a temporary key inside **Settings** for quick demos. Without a key, the server template engine is used.)*
 
 ### Optional: Enable Supabase Cloud Sync
 1. Run [`supabase/schema.sql`](./supabase/schema.sql) in your Supabase SQL Editor.
-2. Add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` to `.env.local` (or inside **Sync & settings**).
+2. Add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` to `.env.local` (or inside **Settings**).
 
 ---
 
@@ -216,9 +216,9 @@ GEMINI_MODEL=gemini-2.5-flash
 src/
   app/          # Next.js routes (Home, Ask Turio, Plans, Slides, Demos, Videos, Library, Sync & settings, Survey, API)
   components/   # Shared shell, UI primitives, export menu, slide canvas, theme provider
-  context/      # Local-first workspace state & sync queue
-  lib/          # Shared types, templates, AI client & fallback, IndexedDB, Supabase, exporters, seed data
-public/         # App icon & offline service worker
+  context/      # Online workspace state & connection guard
+  lib/          # Shared types, templates, AI client, server fallback, Supabase, exporters, seed data
+public/         # App icon & architecture/workflow SVG diagrams
 docs/           # Design system documentation & capstone/startup Word (.docx) paper
 paper/          # Plain-writing markdown research document source
 research/       # Allowed domain terms list for writing checks

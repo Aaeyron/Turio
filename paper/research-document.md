@@ -11,15 +11,15 @@
 
 ## Document Classification
 
-This paper documents **YourFriendlyTurio**, a web software project built by a solo proponent for both academic capstone submission and early startup validation. The current build runs as a progressive web app in mobile and desktop browsers. Native Android and Apple apps and server side video rendering are planned for a later phase.
+This paper documents **YourFriendlyTurio**, a web software project built by a solo proponent for both academic capstone submission and early startup validation. The current build runs as an online only web app in mobile and desktop browsers. Native Android and Apple apps and server side video rendering are planned for a later phase.
 
 ---
 
 ## Abstract
 
-Education students in the Philippines prepare lesson plans, presentation slides, instructional activities, and teaching demonstration scripts for every major subject. These tasks take hours and often require switching between separate apps. Students who rely mostly on smartphones, especially in provincial areas without steady laptop access or strong internet, face extra barriers during editing and file formatting. **YourFriendlyTurio** addresses this gap with a single workspace designed for phones first. It offers local offline storage, structured lesson plan templates, editable PowerPoint style slides, demo script tools, and browser based exports to DOCX, PPTX, and PDF. It also introduces a selective video studio where future teachers pick specific written examples to turn into captioned visual explanations. The current web prototype uses Next.js 15, IndexedDB, client side exporters, and a pluggable Google Gemini endpoint with an offline template fallback. This paper presents the problem background, specific objectives, target users, alignment with the United Nations Sustainable Development Goals (SDGs), reviewed literature, development methodology, system design, and evaluation plan. Actual respondent survey ratings and software test counts will be inserted after pilot testing under ISO/IEC 25010.
+Education students in the Philippines prepare lesson plans, presentation slides, instructional activities, and teaching demonstration scripts for every major subject. These tasks take hours and often require switching between separate apps. Students who rely mostly on smartphones, especially in provincial areas without steady laptop access, face extra barriers during editing and file formatting. **YourFriendlyTurio** addresses this gap with a single online workspace designed for phones first. It offers structured lesson plan templates, editable PowerPoint style slides, demo script tools, and browser based exports to DOCX, PPTX, and PDF. It also introduces a selective video studio where future teachers pick specific written examples to turn into captioned visual explanations. The current web prototype uses Next.js 15, optional Supabase cloud storage, browser side exporters, and a pluggable Google Gemini endpoint with a server template engine fallback. This paper presents the problem background, specific objectives, target users, alignment with the United Nations Sustainable Development Goals (SDGs), reviewed literature, development methodology, system design, and evaluation plan. Actual respondent survey ratings and software test counts will be inserted after pilot testing under ISO/IEC 25010.
 
-**Keywords:** teaching preparation, lesson planning, Education students, mobile access, offline web app, generative AI, SDG 4
+**Keywords:** teaching preparation, lesson planning, Education students, mobile access, online web app, generative AI, SDG 4
 
 ---
 
@@ -39,7 +39,7 @@ At the same time, access to tools is uneven. Many Education students in provinci
 
 ### 2.1 General Problem
 
-Education students who rely mostly on smartphones or weak internet face extra barriers in preparing academic requirements. They lack an integrated, affordable, and phone friendly platform for creating, editing, organizing, and exporting lesson plans, slide decks, and teaching demonstration resources.
+Education students who rely mostly on smartphones face extra barriers in preparing academic requirements. They lack an integrated, affordable, and phone friendly online platform for creating, editing, organizing, and exporting lesson plans, slide decks, and teaching demonstration resources.
 
 ### 2.2 Background Context
 
@@ -52,7 +52,7 @@ Students who rely primarily on smartphones face added difficulty due to small sc
 Specifically, this study aims to answer the following questions:
 
 1. What challenges do Education students encounter when creating, editing, organizing, and exporting lesson plans, slide presentations, and teaching demonstration materials across their available devices?
-2. How can **YourFriendlyTurio** be designed and developed as an integrated workspace with AI assisted lesson planning, slide deck generation, teaching demonstration tools, selective video example planning, local offline drafts, and standard file exports?
+2. How can **YourFriendlyTurio** be designed and developed as an integrated online workspace with AI assisted lesson planning, slide deck generation, teaching demonstration tools, selective video example planning, cloud workspace storage, and standard file exports?
 3. What is the level of software quality of the developed platform when evaluated by selected Education students and reviewers in terms of functional suitability, performance efficiency, usability, reliability, compatibility, and overall user satisfaction?
 4. Based on evaluation findings, what technical and pedagogical improvements should be prioritized for later releases, including server side MP4 video rendering and native Android and Apple apps?
 
@@ -73,8 +73,8 @@ Specifically, the project aims to:
 3. Provide teaching demonstration preparation tools that help students build teaching scripts, organize lesson discussions, prepare instructional activities, structure demonstrations, and plan optional short visual examples for specific lesson items they choose.
 4. Integrate a centralized academic workspace that lets users create, save, edit, manage, and organize lesson plans, slide decks, demo scripts, and video storyboards in one platform.
 5. Implement a responsive interface built for phones first so students can access and use the platform smoothly on smartphones, tablets, laptops, and desktop computers.
-6. Provide client side document export and download tools that generate completed materials in commonly used file formats, namely DOCX, PPTX, and PDF, even when offline.
-7. Implement offline document accessibility and synchronization features that store saved drafts locally in the browser, let students continue editing without internet access, and queue changes to sync when cloud storage is configured and connectivity returns.
+6. Provide browser based document export and download tools that generate completed materials in commonly used file formats, namely DOCX, PPTX, and PDF.
+7. Provide reliable online workspace storage and cross device access using cloud database integration (Supabase) so users can save, open, and manage their materials from any connected device.
 8. Evaluate the developed platform in terms of functional suitability, performance efficiency, usability, reliability, compatibility, and overall user satisfaction based on feedback from selected Education students.
 
 ---
@@ -98,7 +98,7 @@ The platform is built to serve other teacher education programs as well, includi
 
 ### 4.3 Access Profile
 
-The design explicitly prioritizes students who rely mainly on **smartphones**, share family computers, or study in provincial areas with unstable internet connections. Keeping file exports and local drafts inside the browser reduces both device cost and data usage.
+The design explicitly prioritizes students who rely mainly on **smartphones** or share family computers. Running the workspace online in a phone browser reduces device cost and removes heavy desktop software needs.
 
 ---
 
@@ -109,7 +109,7 @@ The design explicitly prioritizes students who rely mainly on **smartphones**, s
 | SDG and Official Target | Official Focus | How YourFriendlyTurio Contributes | Supporting Research / Official Source |
 | --- | --- | --- | --- |
 | **SDG 4: Quality Education** (Targets 4.1, 4.4, and 4.c) | Ensure inclusive, quality education. Grow youth ICT skills (4.4). Increase qualified teachers (4.c). Improve learning outcomes (4.1). | Supports future teachers during pre-service training. Provides structured lesson planning, practical digital workflows, slides, and visual scripts that improve teaching readiness. | UN SDG 4 Targets (United Nations, 2015); Roy et al. (2024); Poet et al. (2026); Miao & Holmes / UNESCO (2023). |
-| **SDG 9: Industry, Innovation, and Infrastructure** (Target 9.c) | Significantly increase access to information and communications technology and strive for universal and affordable internet access. | Uses a lightweight progressive web app with local offline storage (IndexedDB) and browser side exports so students can work even under slow, costly, or interrupted internet connections. | UN SDG 9 Target 9.c (United Nations, 2015); UNESCO (2023) Global Education Monitoring Report on digital gaps and appropriate technology. |
+| **SDG 9: Industry, Innovation, and Infrastructure** (Target 9.c) | Significantly increase access to information and communications technology and strive for universal and affordable internet access. | Uses a lightweight online web app with browser side exports so students can work smoothly on standard mobile phones without costly desktop software. | UN SDG 9 Target 9.c (United Nations, 2015); UNESCO (2023) Global Education Monitoring Report on digital gaps and appropriate technology. |
 | **SDG 10: Reduced Inequalities** (Targets 10.2 and 10.3) | Promote social and economic inclusion regardless of economic status (Target 10.2) and ensure equal opportunity while reducing inequalities of outcome (Target 10.3). | Lowers device barriers for provincial and lower income Education students who rely on smartphones instead of laptops, giving them access to structured templates, exports, and WCAG 2.2 AA accessibility features (captions, transcripts, high contrast). | UN SDG 10 Targets (United Nations, 2015); UNESCO (2023) Global Education Monitoring Report. |
 | **SDG 8: Decent Work and Economic Growth** (Target 8.2) | Achieve higher productivity through technological upgrading and innovation. | Reduces repetitive formatting and drafting time so future and practicing teachers spend more energy on learner support and classroom interaction rather than late night manual formatting. | UN SDG 8 Target 8.2 (United Nations, 2015); Walton Family Foundation & Gallup (2025); EDCOM II (2025). |
 | **SDG 5: Gender Equality** *(secondary alignment)* | Support fair working conditions and reduce unequal burdens affecting women. | Because the Philippine teaching workforce is largely female, reducing unpaid after hours preparation burden contributes to healthier work life balance and retention for women educators. | EDCOM II (2025) teacher workload findings; contextual policy alignment with UN SDG 5. |
@@ -128,23 +128,24 @@ Keeping the paper honest requires separating what already runs in the prototype 
 
 | Area | What Is Currently Built |
 | --- | --- |
-| **Platform** | Next.js 15 progressive web app with app shell caching (`public/sw.js`). Includes Light and Dark mode, Forest Green, Sage Green, and Warm Cream styling (`Inter` font), and WCAG 2.2 AA contrast. |
+| **Platform** | Next.js 15 online web app with an active internet connection guard banner. Includes Light and Dark mode, Forest Green, Sage Green, and Warm Cream styling (`Inter` font), and WCAG 2.2 AA contrast. |
 | **Ask Turio (`/studio`)** | Prompt driven bundle generator that creates a lesson plan, slide deck, and demo script draft from one set of lesson inputs. |
 | **Lesson Plans (`/plans`)** | Structured builder and editor supporting DepEd (4As, DLP, DLL, 5Es, UbD) and CHED/general (OBE, SLM) templates, bilingual options, editable sections, pacing bars, materials list, and teacher notes. |
 | **Slide Decks (`/slides`)** | Generates editable slides directly from a lesson plan or topic, with classroom themes, speaker notes, Present Mode, and reorder or duplicate actions. |
 | **Teaching Demos (`/demos`)** | Demo script builder with rehearsal teleprompter view and structured flow markers. |
 | **Video Studio (`/videos`)** | Selective storyboard and scene preview studio with style settings, 9:16 or 16:9 aspect toggle, Elementary and High School tone options, closed captions (`CC`), and synced clickable transcript. |
 | **Workspace Library (`/library`)** | Centralized dashboard to search, filter, open, duplicate, and organize saved plans, slides, and demo scripts. |
-| **Offline and Sync (`/offline`)** | Local storage via IndexedDB (`idb`) with a pending sync queue and optional Supabase schema (`supabase/schema.sql`) ready for cloud sign in when keys are configured. |
-| **Exporters** | Browser side offline generation of DOCX (`docx`), PPTX (`pptxgenjs`), and PDF (`jspdf` and `jspdf-autotable`) files. |
-| **AI Layer** | `/api/generate` integrates Google Gemini (`gemini-2.5-flash` default) and automatically falls back to deterministic offline templates when offline or when no API key is present. |
+| **Settings and Cloud (`/settings`)** | Manages profile, Gemini API key, and optional Supabase cloud database connection (`supabase/schema.sql`) for saving materials across devices. |
+| **Exporters** | Browser based generation of DOCX (`docx`), PPTX (`pptxgenjs`), and PDF (`jspdf` and `jspdf-autotable`) files. |
+| **AI Layer** | `/api/generate` integrates Google Gemini (`gemini-2.5-flash` default) and uses a server template engine when no API key is configured. |
 | **Built in Survey (`/evaluate`)** | Local evaluation form aligned with software quality feedback items for pilot testing. |
 
 ### 6.2 Limitations and Planned Later Work (Phase 2)
 
 1. **Automated MP4 Video Rendering:** The current Video Studio creates storyboards, scripts, captions, and interactive animated previews in the browser. Connecting a server side text to speech and video rendering backend for downloadable MP4 files is planned for Phase 2.
-2. **Native Android and Apple Apps:** Phase 1 runs as an installable web app. Native mobile store builds reusing shared TypeScript models (`src/lib/types.ts`) and Supabase endpoints are planned after web validation.
-3. **Live Cloud Sync Rollout:** The Supabase database schema and row level security policies exist in the repo, but multi device cloud sync and user accounts are optional until deployed with live project credentials.
+2. **Native Android and Apple Apps:** Phase 1 runs as an online web app. Native mobile store builds reusing shared TypeScript models (`src/lib/types.ts`) and Supabase endpoints are planned after web validation.
+3. **Online Only Requirement:** The platform requires an active internet connection to generate and save materials; offline mode and service worker caching are intentionally excluded to keep the system simple and reliable.
+4. **Live Cloud Rollout:** The Supabase database schema and row level security policies exist in the repo, and multi device accounts become active once live project credentials are configured.
 4. **No Traditional LMS Functions:** The system does not manage student grades, class enrollment, attendance tracking, SCORM/LTI courses, or online quiz grading.
 5. **External Citation Checking:** Automated `scite.ai` Smart Citations verification and full text PDF claim checks remain pending and should be completed before final thesis defense submission.
 
@@ -152,19 +153,19 @@ Keeping the paper honest requires separating what already runs in the prototype 
 
 ## 7. Significance of the Study
 
-- **Education Students (Primary Beneficiaries):** Reduces time spent formatting documents and switching apps, especially for students working on smartphones or in low bandwidth areas.
+- **Education Students (Primary Beneficiaries):** Reduces time spent formatting documents and switching apps, especially for students working on smartphones.
 - **Supervising Instructors and Cooperating Teachers:** Receives clearer, standardized lesson plans, organized slide decks, and rehearsed demo scripts during practice teaching observations.
 - **Elementary and High School Learners (Indirect Beneficiaries):** Benefits from lessons with clearer pacing, structured slides, captioned visuals, and focused short examples instead of dense walls of text.
 - **Teacher Education Institutions:** Offers a practical, low cost preparation companion that complements existing curriculum templates and supports ethical, educator led AI use.
-- **Future Researchers and Developers:** Provides a documented local first web architecture, SDG alignment model, and evaluation plan for educational tools built for resource constrained settings.
+- **Future Researchers and Developers:** Provides a documented online web architecture, SDG alignment model, and evaluation plan for educational tools built for mobile users.
 
 ---
 
 ## 8. Definition of Terms
 
 - **Lesson Plan (Operational):** A structured instructional document created inside YourFriendlyTurio. It includes learning objectives, materials, timed sections, teacher notes, and assessment details using a selected template (4As, DLP, DLL, 5Es, UbD, OBE, or SLM).
-- **Local First Storage (Operational):** A browser storage approach using IndexedDB that saves user materials directly on the device before any optional cloud synchronization.
-- **Progressive Web App (PWA) (Conceptual/Operational):** A web application that uses a service worker and web manifest. Users can install it on a phone home screen and open cached pages offline (adapted for this project's `public/sw.js` setup).
+- **Cloud Workspace Storage (Operational):** Online storage powered by Supabase Postgres (`supabase/schema.sql`) when configured, keeping materials accessible across connected devices.
+- **Online Only Web App (Operational):** A browser based application that requires an active internet connection for generating, saving, and managing teaching materials.
 - **Selective Video Example Generation (Operational):** A feature design where the educator picks specific written examples, exercises, or scenarios from a lesson plan. Turio turns only those items into short captioned visual demonstrations instead of converting the entire lesson automatically.
 - **Teaching Demonstration (Operational):** A practice classroom session in which an Education student delivers a structured lesson using a lesson plan, slide deck, and script before peers or an evaluator.
 
@@ -184,14 +185,14 @@ Table 1 summarizes the empirical studies, randomized trials, and policy reports 
 | **EDCOM II (2025)** | Philippine National Policy Report (with IDinsight) | Highlighted systemic workload burdens, reporting public school teachers work an average of 52 hours per week with heavy non-teaching and preparation tasks. | Anchors the local Philippine need for practical tools that protect educator time. |
 | **Guo, Kim, & Rubin (2014)** | Empirical Conference Study (ACM L@S, `doi:10.1145/2556325.2566239`) | Large scale analysis of MOOC videos showed shorter videos sustain much higher learner engagement than long lectures. | Backs selective short example clips instead of forcing long, passive lecture videos. |
 | **Mayer (2020)** | Academic Book, 3rd ed. (`doi:10.1017/9781316941355`) | The Cognitive Theory of Multimedia Learning shows concise narration paired with focused visual cues and low clutter (Coherence, Modality, Segmenting, and Personalization principles) improves understanding and transfer. | Guides Video Studio scripting, captions, transcript sync, and segment length. |
-| **UNESCO (2023a)** | Global Policy Report (`doi:10.54676/UZQV8501`) | Warns technology must complement human instruction, address equity and device gaps, and avoid replacing teachers. | Anchors the human centered philosophy, smartphone focus, and offline access. |
+| **UNESCO (2023a)** | Global Policy Report (`doi:10.54676/UZQV8501`) | Warns technology must complement human instruction, address equity and device gaps, and avoid replacing teachers. | Anchors the human centered philosophy and smartphone browser access. |
 | **Miao & Holmes / UNESCO (2023b)** | Global AI Guidance (`doi:10.54675/EWZM9535`) | Recommends human agency, privacy protection, and pedagogical appropriateness when applying generative AI in education. | Supports keeping every AI output editable and separating AI helpers from grading or student surveillance. |
 
 ### 9.2 Research Gap and Synthesis
 
 The literature points to three clear findings. Structured AI helps teachers save preparation time without lowering quality when teachers stay in control. Short, segmented visual explanations sustain higher learner engagement. Finally, technology must match local device and bandwidth realities.
 
-However, general AI chat tools and desktop office suites stay disconnected. They rarely combine Philippine lesson plan templates, editable slides, demo scripts, selective short video storyboards, offline drafts, and browser side DOCX/PPTX/PDF exports in one phone friendly workspace. **YourFriendlyTurio** addresses this practical integration gap.
+However, general AI chat tools and desktop office suites stay disconnected. They rarely combine Philippine lesson plan templates, editable slides, demo scripts, selective short video storyboards, cloud storage, and browser side DOCX/PPTX/PDF exports in one phone friendly online workspace. **YourFriendlyTurio** addresses this practical integration gap.
 
 ### 9.3 Theoretical and Conceptual Framework
 
@@ -201,8 +202,8 @@ The platform draws on three complementary foundations:
 2. **Human Centered Design and Educator Agency (UNESCO, 2023a; Miao & Holmes, 2023b):** Keeps the student teacher in full control of editing, pacing, and classroom choices.
 3. **Input-Process-Output (IPO) Conceptual Model:**
    - **Input:** Lesson topic, grade level, subject, template (DepEd/CHED), language (English, Filipino, or Bilingual), target duration, and optional examples selected by the user.
-   - **Process:** Structured prompt generation (Google Gemini or offline fallback), human editing and pacing adjustment, slide conversion, demo script structuring, storyboard planning, local IndexedDB saving, and browser side DOCX/PPTX/PDF export.
-   - **Output:** Classroom ready lesson plans, editable PowerPoint style decks, rehearsed teaching demonstration scripts, captioned video storyboards (Phase 2: MP4 export), and organized offline accessible materials evaluated under ISO/IEC 25010.
+   - **Process:** Structured prompt generation (Google Gemini or server template fallback), human editing and pacing adjustment, slide conversion, demo script structuring, storyboard planning, online workspace saving, and browser side DOCX/PPTX/PDF export.
+   - **Output:** Classroom ready lesson plans, editable PowerPoint style decks, rehearsed teaching demonstration scripts, captioned video storyboards (Phase 2: MP4 export), and organized online materials evaluated under ISO/IEC 25010.
 
 ---
 
@@ -217,18 +218,18 @@ This study uses a **descriptive and developmental research design**. The develop
 Because this project is built by one founder and researcher, development follows short iterative cycles:
 
 1. **Problem Framing and Scope Definition:** Document user pain points, define core workflows, and record key choices in `DECISIONS.md`.
-2. **Architecture and Data Design:** Establish shared TypeScript domain types (`src/lib/types.ts`), local IndexedDB stores (`src/lib/db.ts`), optional Supabase SQL schema, and offline fallback templates.
+2. **Architecture and Data Design:** Establish shared TypeScript domain types (`src/lib/types.ts`), workspace persistence, Supabase SQL schema, and server template fallback.
 3. **UI/UX Prototyping and Redesign Cycles:** Iterate on navigation, mobile layout, typography (`Inter`), Forest Green, Sage Green, and Warm Cream tokens (`D-005`), Light and Dark mode, and WCAG 2.2 AA contrast.
-4. **Module Implementation and Integration:** Build Ask Turio, Plans, Slides, Demos, Video Studio, Library, Offline/Sync, Survey, and client side exporters.
+4. **Module Implementation and Integration:** Build Ask Turio, Plans, Slides, Demos, Video Studio, Library, Settings, Survey, and client side exporters.
 5. **Verification and Pilot Preparation:** Confirm route builds, HTTP availability, document exports, and prepare the evaluation instrument for real student testing.
 
 ### 10.3 System Architecture and Tech Stack
 
 | Layer | Technology Actually Used | Purpose |
 | --- | --- | --- |
-| **Frontend and PWA** | Next.js 15 (App Router, TypeScript), Tailwind CSS v4, `Inter`, `lucide-react`, `public/sw.js` | Mobile friendly responsive pages, Light/Dark mode, and offline app shell caching. |
-| **Local Data Store** | IndexedDB via `idb` (`src/lib/db.ts`) | Saves drafts, slides, demos, folders, settings, and pending sync items on the device. |
-| **AI Orchestration** | `/api/generate` with Google Gemini (`gemini-2.5-flash`) and `src/lib/ai-fallback.ts` | Returns structured JSON content; falls back cleanly to local templates when offline or unconfigured. |
+| **Frontend Web App** | Next.js 15 (App Router, TypeScript), Tailwind CSS v4, `Inter`, `lucide-react` | Online only responsive pages, Light/Dark mode, and connection guard banner. |
+| **Workspace & Cloud DB** | Supabase (`@supabase/supabase-js`, `supabase/schema.sql`), browser store for local demo previews | Saves plans, slides, demos, folders, and settings online when Supabase is configured. |
+| **AI Orchestration** | `/api/generate` with Google Gemini (`gemini-2.5-flash`) and `src/lib/ai-fallback.ts` | Returns structured JSON content; uses server template engine when no API key is set. |
 | **Export Engine** | `docx`, `pptxgenjs`, `jspdf`, `jspdf-autotable` | Creates downloadable DOCX, PPTX, and PDF files directly in the browser without needing a server. |
 | **Optional Cloud Sync** | Supabase (`@supabase/supabase-js`, `supabase/schema.sql`) | Ready for accounts and multi device sync once live credentials are set. |
 | **Video Pipeline** | Current: interactive storyboard preview in `/videos`. Planned: TTS + MP4 backend | Lets users choose specific examples and inspect captions/transcripts before rendering backend rollout. |
@@ -239,8 +240,8 @@ Pilot evaluation and future cloud features follow the **Data Privacy Act of 2012
 
 - Participation in pilot testing is voluntary with informed consent.
 - Survey responses avoid collecting sensitive personal IDs and report only aggregated summary statistics.
-- In Phase 1, user lesson materials stay locally in the user's browser IndexedDB unless optional cloud sync is deliberately configured.
-- Users may clear local drafts and API keys anytime through the Sync and Settings page.
+- User lesson materials are stored via Supabase when cloud credentials are configured, or within the current browser during local demos.
+- Users may manage or clear API keys anytime through the Settings page.
 
 ---
 
@@ -307,14 +308,14 @@ Treating **YourFriendlyTurio** as a startup alongside a capstone ensures the pro
 | Element | Startup Plan |
 | --- | --- |
 | **Problem** | Fragmented workflow and high device barriers when Education students prepare lesson plans, slides, demos, and visual examples on smartphones. |
-| **Solution** | One calm, mobile oriented workspace connecting structured templates, editable slide decks, demo scripts, selective video storyboards, offline drafts, and DOCX/PPTX/PDF export. |
+| **Solution** | One calm, mobile oriented online workspace connecting structured templates, editable slide decks, demo scripts, selective video storyboards, cloud storage, and DOCX/PPTX/PDF export. |
 | **Beachhead Market** | Philippine BSEd English majors preparing practice teaching demos, then expanding to BEEd, BECEd, BSNEd, and newly hired teachers. |
-| **Differentiator** | Built specifically around classroom preparation templates, offline reliability, and user chosen short example videos (not a generic chatbot or bloated LMS). |
+| **Differentiator** | Built specifically around classroom preparation templates, browser exports, and user chosen short example videos (not a generic chatbot or bloated LMS). |
 | **Key Pilot Metrics** | Time saved per lesson kit, export completion rate on phones, repeat weekly draft usage, and ISO/IEC 25010 / usability scores. |
 
 ### 12.2 Phased Roadmap
 
-1. **Phase 1 (Current):** Web app and installable PWA, core modules, offline IndexedDB drafts, client side DOCX/PPTX/PDF export, interactive Video Studio preview, and pilot evaluation.
+1. **Phase 1 (Current):** Online only web app, core modules, client side DOCX/PPTX/PDF export, interactive Video Studio preview, optional Supabase integration, and pilot evaluation.
 2. **Phase 2:** Live Supabase auth and cloud sync rollout, server side TTS narration and MP4 video rendering for selected examples, and upgraded Next.js security patch release before public launch.
 3. **Phase 3:** Native Android and Apple mobile apps sharing domain types and backend APIs, institutional template packs, and pilot partnerships with teacher education colleges.
 

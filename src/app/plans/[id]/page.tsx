@@ -41,7 +41,7 @@ const SEGMENT_TONES = [
 export default function PlanEditorPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
   const router = useRouter();
-  const { ready, getDocumentById, saveDocument, isEffectivelyOffline, settings } = useWorkspace();
+  const { ready, getDocumentById, saveDocument, settings } = useWorkspace();
   const { notify } = useToast();
 
   const existing = getDocumentById(id);
@@ -86,20 +86,17 @@ export default function PlanEditorPage({ params }: { params: Promise<{ id: strin
     if (!sec) return;
     setRefiningId(secId);
     try {
-      const res = await refineSectionAI(
-        {
-          kind: "refine_section",
-          topic: draft.title,
-          subject: c.subject,
-          gradeLevel: c.gradeLevel,
-          sectionTitle: sec.title,
-          currentItems: sec.items,
-          instruction: "Make this more fun and interactive",
-          language: c.language,
-          apiKeyOverride: settings.aiApiKeyOverride || undefined,
-        },
-        isEffectivelyOffline
-      );
+      const res = await refineSectionAI({
+        kind: "refine_section",
+        topic: draft.title,
+        subject: c.subject,
+        gradeLevel: c.gradeLevel,
+        sectionTitle: sec.title,
+        currentItems: sec.items,
+        instruction: "Make this more fun and interactive",
+        language: c.language,
+        apiKeyOverride: settings.aiApiKeyOverride || undefined,
+      });
       patchDraft((prev) => ({
         ...prev,
         content: {
@@ -118,22 +115,19 @@ export default function PlanEditorPage({ params }: { params: Promise<{ id: strin
   const handleToSlides = async () => {
     setConverting("slides");
     try {
-      const res = await generatePresentationAI(
-        {
-          kind: "presentation",
-          topic: draft.title.replace(/\s*\([^)]*\)\s*$/, ""),
-          subject: c.subject,
-          gradeLevel: c.gradeLevel,
-          slideCount: 7,
-          themeId: "matcha",
-          language: c.language,
-          objectives: c.objectives,
-          outlineHints: c.sections.map((s) => s.title).join(", "),
-          sourcePlanTitle: draft.title,
-          apiKeyOverride: settings.aiApiKeyOverride || undefined,
-        },
-        isEffectivelyOffline
-      );
+      const res = await generatePresentationAI({
+        kind: "presentation",
+        topic: draft.title.replace(/\s*\([^)]*\)\s*$/, ""),
+        subject: c.subject,
+        gradeLevel: c.gradeLevel,
+        slideCount: 7,
+        themeId: "matcha",
+        language: c.language,
+        objectives: c.objectives,
+        outlineHints: c.sections.map((s) => s.title).join(", "),
+        sourcePlanTitle: draft.title,
+        apiKeyOverride: settings.aiApiKeyOverride || undefined,
+      });
       const now = new Date().toISOString();
       const deck: PresentationDoc = {
         id: createId("slides"),
@@ -162,21 +156,18 @@ export default function PlanEditorPage({ params }: { params: Promise<{ id: strin
   const handleToDemo = async () => {
     setConverting("demo");
     try {
-      const res = await generateDemoScriptAI(
-        {
-          kind: "demo_script",
-          topic: draft.title.replace(/\s*\([^)]*\)\s*$/, ""),
-          subject: c.subject,
-          gradeLevel: c.gradeLevel,
-          totalMinutes: Math.min(45, c.durationMinutes || 30),
-          teachingStyle: c.instructionalApproach,
-          language: c.language,
-          objectives: c.objectives,
-          sectionTitles: c.sections.map((s) => s.title),
-          apiKeyOverride: settings.aiApiKeyOverride || undefined,
-        },
-        isEffectivelyOffline
-      );
+      const res = await generateDemoScriptAI({
+        kind: "demo_script",
+        topic: draft.title.replace(/\s*\([^)]*\)\s*$/, ""),
+        subject: c.subject,
+        gradeLevel: c.gradeLevel,
+        totalMinutes: Math.min(45, c.durationMinutes || 30),
+        teachingStyle: c.instructionalApproach,
+        language: c.language,
+        objectives: c.objectives,
+        sectionTitles: c.sections.map((s) => s.title),
+        apiKeyOverride: settings.aiApiKeyOverride || undefined,
+      });
       const now = new Date().toISOString();
       const demo: DemoScriptDoc = {
         id: createId("demo"),

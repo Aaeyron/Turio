@@ -20,7 +20,7 @@ import { cn, docTypeMeta, formatRelativeDate } from "@/lib/utils";
 
 export default function HomePage() {
   const router = useRouter();
-  const { ready, documents, settings, isEffectivelyOffline } = useWorkspace();
+  const { ready, documents, settings, isBrowserOnline } = useWorkspace();
   const [quickPrompt, setQuickPrompt] = useState("");
   const [includeVideos, setIncludeVideos] = useState(true);
 
@@ -58,7 +58,7 @@ export default function HomePage() {
             <h1 className="text-[28px] sm:text-[32px] font-bold tracking-[-0.025em] text-ink leading-tight">
               Welcome back, {settings.studentName}
             </h1>
-            {isEffectivelyOffline && <Badge tone="accent">Offline</Badge>}
+            {!isBrowserOnline && <Badge tone="accent">No internet</Badge>}
           </div>
           <p className="text-sm sm:text-[15px] text-ink-muted leading-relaxed">
             Your calm workspace to draft, organize, and personalize lesson plans,
@@ -213,7 +213,7 @@ export default function HomePage() {
           </div>
 
           <p className="text-[11px] text-ink-muted">
-            Everything saves automatically offline on this device.
+            Works online — keep an internet connection while generating and saving.
           </p>
         </SurfacePanel>
       </section>

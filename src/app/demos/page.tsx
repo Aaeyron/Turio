@@ -15,7 +15,7 @@ import { createId, formatRelativeDate } from "@/lib/utils";
 function DemosPageInner() {
   const router = useRouter();
   const params = useSearchParams();
-  const { documents, saveDocument, isEffectivelyOffline, settings, folders } = useWorkspace();
+  const { documents, saveDocument, settings, folders } = useWorkspace();
   const { notify } = useToast();
 
   const demos = documents.filter((d): d is DemoScriptDoc => d.type === "demo_script");
@@ -43,14 +43,11 @@ function DemosPageInner() {
     try {
       const plan = plans.find((p) => p.id === linkedPlanId);
       const deck = decks.find((d) => d.id === linkedPresentationId);
-      const res = await generateDemoScriptAI(
-        {
-          kind: "demo_script", topic: topic.trim(), subject, gradeLevel, totalMinutes, teachingStyle, language,
-          objectives: plan?.content.objectives, sectionTitles: plan?.content.sections.map((s) => s.title),
-          slideTitles: deck?.content.slides.map((s) => s.title), apiKeyOverride: settings.aiApiKeyOverride || undefined,
-        },
-        isEffectivelyOffline
-      );
+      const res = await generateDemoScriptAI({
+        kind: "demo_script", topic: topic.trim(), subject, gradeLevel, totalMinutes, teachingStyle, language,
+        objectives: plan?.content.objectives, sectionTitles: plan?.content.sections.map((s) => s.title),
+        slideTitles: deck?.content.slides.map((s) => s.title), apiKeyOverride: settings.aiApiKeyOverride || undefined,
+      });
       const now = new Date().toISOString();
       const doc: DemoScriptDoc = {
         id: createId("demo"), type: "demo_script", title: `${totalMinutes}-min ${topic.trim()} demo`,

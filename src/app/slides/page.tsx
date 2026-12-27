@@ -16,7 +16,7 @@ import { cn, createId, formatRelativeDate } from "@/lib/utils";
 function SlidesPageInner() {
   const router = useRouter();
   const params = useSearchParams();
-  const { documents, saveDocument, isEffectivelyOffline, settings, folders } = useWorkspace();
+  const { documents, saveDocument, settings, folders } = useWorkspace();
   const { notify } = useToast();
 
   const decks = documents.filter((d): d is PresentationDoc => d.type === "presentation");
@@ -41,14 +41,11 @@ function SlidesPageInner() {
     setBusy(true);
     try {
       const linked = plans.find((p) => p.id === linkedPlanId);
-      const res = await generatePresentationAI(
-        {
-          kind: "presentation", topic: topic.trim(), subject, gradeLevel, slideCount, themeId, language,
-          objectives: linked?.content.objectives, outlineHints: linked?.content.sections.map((s) => s.title).join(", "),
-          sourcePlanTitle: linked?.title, apiKeyOverride: settings.aiApiKeyOverride || undefined,
-        },
-        isEffectivelyOffline
-      );
+      const res = await generatePresentationAI({
+        kind: "presentation", topic: topic.trim(), subject, gradeLevel, slideCount, themeId, language,
+        objectives: linked?.content.objectives, outlineHints: linked?.content.sections.map((s) => s.title).join(", "),
+        sourcePlanTitle: linked?.title, apiKeyOverride: settings.aiApiKeyOverride || undefined,
+      });
       const now = new Date().toISOString();
       const doc: PresentationDoc = {
         id: createId("slides"), type: "presentation", title: `${topic.trim()} deck`,

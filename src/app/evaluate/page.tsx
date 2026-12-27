@@ -11,7 +11,7 @@ const CRITERIA = [
   { key: "functionalSuitability", label: "Functional suitability", desc: "Lesson plans, slides, demos & exports meet student needs" },
   { key: "performanceEfficiency", label: "Performance efficiency", desc: "Fast loading and responsive generation" },
   { key: "usability", label: "Usability", desc: "Simple, clear, and easy to edit" },
-  { key: "reliability", label: "Reliability", desc: "Offline drafts save safely without data loss" },
+  { key: "reliability", label: "Reliability", desc: "Online workspace saves cleanly without errors or data loss" },
   { key: "compatibility", label: "Compatibility", desc: "Works smoothly across phone, tablet, and desktop" },
   { key: "userSatisfaction", label: "Overall satisfaction", desc: "Likely to recommend to fellow Education students" },
 ] as const;
@@ -64,7 +64,7 @@ export default function EvaluatePage() {
     <div className="max-w-3xl space-y-10">
       <PageHeader
         title="Feedback survey"
-        subtitle="ISO/IEC 25010 evaluation form for Education students. Responses store locally and export as CSV."
+        subtitle="ISO/IEC 25010 evaluation form for Education students. Export responses as CSV anytime."
       />
 
       <form onSubmit={handleSubmit} className="space-y-6">
@@ -123,7 +123,7 @@ export default function EvaluatePage() {
             <option>Slide deck generator & PPTX export</option>
             <option>Demo script & live timer</option>
             <option>Video studio preview</option>
-            <option>Offline drafts & sync</option>
+            <option>Cloud workspace & exports</option>
           </select>
         </div>
 

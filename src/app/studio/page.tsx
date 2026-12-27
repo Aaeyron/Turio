@@ -71,7 +71,7 @@ function inferTopic(text: string): string {
 
 function StudioInner() {
   const searchParams = useSearchParams();
-  const { saveDocument, settings, isEffectivelyOffline, folders } = useWorkspace();
+  const { saveDocument, settings, folders } = useWorkspace();
   const { notify } = useToast();
 
   const [prompt, setPrompt] = useState("");
@@ -121,10 +121,9 @@ function StudioInner() {
 
       if (wantPlan) {
         setStepText("Drafting lesson plan...");
-        const res = await generateLessonPlanAI(
-          { kind: "lesson_plan", templateId, topic, subject, gradeLevel, durationMinutes: 45, instructionalApproach: "Learner-Centered & Interactive", language, extraNotes: prompt, apiKeyOverride },
-          isEffectivelyOffline
-        );
+        const res = await generateLessonPlanAI({
+          kind: "lesson_plan", templateId, topic, subject, gradeLevel, durationMinutes: 45, instructionalApproach: "Learner-Centered & Interactive", language, extraNotes: prompt, apiKeyOverride,
+        });
         planDoc = {
           id: createId("plan"), type: "lesson_plan", title: `${topic} (${templateId.toUpperCase()})`,
           description: `${subject} • ${gradeLevel}`, folderId, tags: [templateId.toUpperCase(), subject],
@@ -135,10 +134,9 @@ function StudioInner() {
 
       if (wantSlides) {
         setStepText("Creating slide deck...");
-        const res = await generatePresentationAI(
-          { kind: "presentation", topic, subject, gradeLevel, slideCount: 7, themeId, language, objectives: planDoc?.content.objectives, sourcePlanTitle: planDoc?.title, apiKeyOverride },
-          isEffectivelyOffline
-        );
+        const res = await generatePresentationAI({
+          kind: "presentation", topic, subject, gradeLevel, slideCount: 7, themeId, language, objectives: planDoc?.content.objectives, sourcePlanTitle: planDoc?.title, apiKeyOverride,
+        });
         deckDoc = {
           id: createId("slides"), type: "presentation", title: `${topic} — slides`,
           description: `7-slide deck • ${gradeLevel}`, folderId, tags: [subject, gradeLevel],
@@ -149,10 +147,9 @@ function StudioInner() {
 
       if (wantDemoScript) {
         setStepText("Timing demo script...");
-        const res = await generateDemoScriptAI(
-          { kind: "demo_script", topic, subject, gradeLevel, totalMinutes: 30, teachingStyle: "Warm & Interactive", language, objectives: planDoc?.content.objectives, sectionTitles: planDoc?.content.sections.map((s) => s.title), slideTitles: deckDoc?.content.slides.map((s) => s.title), apiKeyOverride },
-          isEffectivelyOffline
-        );
+        const res = await generateDemoScriptAI({
+          kind: "demo_script", topic, subject, gradeLevel, totalMinutes: 30, teachingStyle: "Warm & Interactive", language, objectives: planDoc?.content.objectives, sectionTitles: planDoc?.content.sections.map((s) => s.title), slideTitles: deckDoc?.content.slides.map((s) => s.title), apiKeyOverride,
+        });
         demoDoc = {
           id: createId("demo"), type: "demo_script", title: `${topic} — demo script`,
           description: "30-min timed script & checklist", folderId, tags: ["Demo", subject],

@@ -15,6 +15,7 @@ import {
   ClipboardCheck,
   Plus,
   Menu,
+  WifiOff,
   X,
 } from "lucide-react";
 import { TurioMascot } from "./TurioMascot";
@@ -39,7 +40,7 @@ const MODULE_NAV = [
 const WORKSPACE_NAV = [
   { href: "/library", label: "Library", icon: FolderKanban },
   { href: "/evaluate", label: "Feedback survey", icon: ClipboardCheck },
-  { href: "/offline", label: "Sync & settings", icon: SlidersHorizontal },
+  { href: "/settings", label: "Settings", icon: SlidersHorizontal },
 ];
 
 const MOBILE_TABS = [
@@ -51,7 +52,7 @@ const MOBILE_TABS = [
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const { settings, syncQueue } = useWorkspace();
+  const { settings, isBrowserOnline } = useWorkspace();
   const [createOpen, setCreateOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
 
@@ -77,11 +78,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <Icon className="w-4 h-4 shrink-0" />
           <span className="truncate">{item.label}</span>
         </span>
-        {item.href === "/offline" && syncQueue.length > 0 && (
-          <span className="rounded-md bg-accent-soft px-1.5 py-0.5 text-[10px] font-semibold text-on-accent tabular-nums">
-            {syncQueue.length}
-          </span>
-        )}
       </Link>
     );
   };
@@ -184,6 +180,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         id="main-content"
         className="md:pl-60 pb-24 md:pb-14 min-h-screen"
       >
+        {!isBrowserOnline && (
+          <div
+            role="alert"
+            className="no-print flex items-center justify-center gap-2 border-b border-border bg-accent-soft px-4 py-2.5 text-xs font-medium text-on-accent"
+          >
+            <WifiOff className="w-3.5 h-3.5 shrink-0" />
+            <span>
+              Internet connection required — YourFriendlyTurio works online only. Reconnect to generate or save changes.
+            </span>
+          </div>
+        )}
         <div className="mx-auto max-w-5xl px-4 py-6 sm:px-8 sm:py-8">
           {children}
         </div>

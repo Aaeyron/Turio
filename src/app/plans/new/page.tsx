@@ -21,7 +21,7 @@ import { cn, createId } from "@/lib/utils";
 function NewPlanFormInner() {
   const router = useRouter();
   const params = useSearchParams();
-  const { saveDocument, settings, isEffectivelyOffline, folders } = useWorkspace();
+  const { saveDocument, settings, folders } = useWorkspace();
   const { notify } = useToast();
 
   const initialTpl = (params.get("template") as TemplateId) || settings.preferredTemplate || "4as";
@@ -54,15 +54,12 @@ function NewPlanFormInner() {
     }
     setBusy(true);
     try {
-      const res = await generateLessonPlanAI(
-        {
-          kind: "lesson_plan", templateId, topic: topic.trim(), subject, gradeLevel,
-          durationMinutes, instructionalApproach, language, quarterOrTerm,
-          learningCompetency, customObjectives, extraNotes,
-          apiKeyOverride: settings.aiApiKeyOverride || undefined,
-        },
-        isEffectivelyOffline
-      );
+      const res = await generateLessonPlanAI({
+        kind: "lesson_plan", templateId, topic: topic.trim(), subject, gradeLevel,
+        durationMinutes, instructionalApproach, language, quarterOrTerm,
+        learningCompetency, customObjectives, extraNotes,
+        apiKeyOverride: settings.aiApiKeyOverride || undefined,
+      });
       const now = new Date().toISOString();
       const doc: LessonPlanDoc = {
         id: createId("plan"), type: "lesson_plan", title: `${topic.trim()} (${templateId.toUpperCase()})`,
@@ -87,11 +84,7 @@ function NewPlanFormInner() {
 
       <PageHeader
         title="New lesson plan"
-        subtitle={
-          isEffectivelyOffline
-            ? "Offline mode active — generates locally with structured templates."
-            : "Uses Gemini AI when configured, or built-in structured templates offline."
-        }
+        subtitle="Online AI generation with Gemini when configured, or Turio's server template engine."
       />
 
       <form onSubmit={handleGenerate} className="space-y-6">

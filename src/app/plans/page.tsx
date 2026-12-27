@@ -51,7 +51,7 @@ export default function PlansPage() {
     <div className="space-y-10">
       <PageHeader
         title="Lesson plans"
-        subtitle="Structured DepEd and CHED lesson plans — organized, editable offline, and ready to export."
+        subtitle="Structured DepEd and CHED lesson plans — organized, editable online, and ready to export."
         action={
           <Link
             href="/plans/new"

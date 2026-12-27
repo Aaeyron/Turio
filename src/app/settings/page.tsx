@@ -1,23 +1,18 @@
 "use client";
 
 import React, { useState } from "react";
-import { RefreshCw } from "lucide-react";
 import { Badge, Button, FieldLabel, PageHeader, SurfacePanel, ThemeToggle, fieldBaseClass } from "@/components/ui";
 import { useWorkspace } from "@/context/WorkspaceContext";
 import { useToast } from "@/components/ToastProvider";
-import { cn, formatRelativeDate } from "@/lib/utils";
 
-export default function OfflineSyncPage() {
+export default function SettingsPage() {
   const {
     documents,
-    syncQueue,
     settings,
     health,
     isBrowserOnline,
-    isEffectivelyOffline,
-    isSyncing,
+    isCloudConfigured,
     updateSettings,
-    runSyncNow,
   } = useWorkspace();
   const { notify } = useToast();
 
@@ -36,84 +31,41 @@ export default function OfflineSyncPage() {
       supabaseUrl: supaUrl.trim(),
       supabaseAnonKey: supaAnon.trim(),
     });
-    notify("Settings saved locally.");
+    notify("Settings saved.");
   };
 
   return (
     <div className="max-w-3xl space-y-6">
       <PageHeader
-        title="Sync & settings"
-        subtitle="Manage offline storage, appearance, AI assistant key, and optional cloud sync."
-        action={
-          <>
-            <ThemeToggle />
-            <Button onClick={() => runSyncNow(true)} disabled={isSyncing}>
-              <RefreshCw className={cn("w-4 h-4", isSyncing && "animate-spin")} />
-              <span>{isSyncing ? "Syncing..." : "Sync now"}</span>
-            </Button>
-          </>
-        }
+        title="Settings"
+        subtitle="Manage your profile, appearance, AI assistant key, and Supabase cloud connection."
+        action={<ThemeToggle />}
       />
 
-      {/* Offline Status Summary */}
+      {/* Online Status Summary */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <SurfacePanel className="space-y-1 p-5">
-          <div className="text-xs font-medium text-ink-muted">Connection</div>
+          <div className="text-xs font-medium text-ink-muted">Connection mode</div>
           <div className="text-xl font-bold text-ink">
-            {isEffectivelyOffline ? "Offline" : "Online"}
+            {isBrowserOnline ? "Online" : "No internet"}
           </div>
-          <div className="text-xs text-ink-muted">{isBrowserOnline ? "Connected" : "No signal"}</div>
+          <div className="text-xs text-ink-muted">Online-only workspace</div>
         </SurfacePanel>
         <SurfacePanel className="space-y-1 p-5">
-          <div className="text-xs font-medium text-ink-muted">Saved locally</div>
+          <div className="text-xs font-medium text-ink-muted">Workspace items</div>
           <div className="text-xl font-bold text-ink tabular-nums">{documents.length}</div>
-          <div className="text-xs text-ink-muted">IndexedDB items</div>
+          <div className="text-xs text-ink-muted">Plans, slides & scripts</div>
         </SurfacePanel>
         <SurfacePanel className="space-y-1 p-5">
-          <div className="text-xs font-medium text-ink-muted">Pending sync</div>
-          <div className="text-xl font-bold text-ink tabular-nums">{syncQueue.length}</div>
-          <div className="text-xs text-ink-muted">Queued changes</div>
+          <div className="text-xs font-medium text-ink-muted">Cloud database</div>
+          <div className="text-xl font-bold text-ink">
+            {isCloudConfigured ? "Connected" : "Not set"}
+          </div>
+          <div className="text-xs text-ink-muted">Supabase integration</div>
         </SurfacePanel>
       </div>
 
-      {/* Offline Simulation Toggle */}
-      <SurfacePanel className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="space-y-0.5">
-          <div className="text-sm font-semibold text-ink">Simulate offline mode</div>
-          <p className="text-xs text-ink-muted">
-            Test offline editing and sync queueing without turning off Wi-Fi.
-          </p>
-        </div>
-        <Button
-          variant={settings.simulatedOffline ? "danger" : "secondary"}
-          size="sm"
-          onClick={() => updateSettings({ simulatedOffline: !settings.simulatedOffline })}
-        >
-          {settings.simulatedOffline ? "Turn off simulation" : "Simulate offline"}
-        </Button>
-      </SurfacePanel>
-
-      {syncQueue.length > 0 && (
-        <SurfacePanel className="space-y-3">
-          <h2 className="text-base font-semibold text-ink">Pending queue</h2>
-          <div className="divide-y divide-border">
-            {syncQueue.map((q) => {
-              const doc = documents.find((d) => d.id === q.docId);
-              return (
-                <div key={q.id} className="flex items-center justify-between gap-3 py-2.5 text-sm">
-                  <div className="flex items-center gap-2 min-w-0">
-                    <span className="font-medium text-ink truncate">{doc?.title ?? q.docId}</span>
-                    <Badge tone="accent">{q.action}</Badge>
-                  </div>
-                  <span className="text-xs text-ink-muted shrink-0 tabular-nums">{formatRelativeDate(q.queuedAt)}</span>
-                </div>
-              );
-            })}
-          </div>
-        </SurfacePanel>
-      )}
-
-      {/* Profile, AI & Cloud Sync */}
+      {/* Profile, AI & Cloud */}
       <SurfacePanel>
         <form onSubmit={savePrefs} className="space-y-6">
           <h2 className="text-base font-semibold text-ink">Profile & integrations</h2>
@@ -133,17 +85,17 @@ export default function OfflineSyncPage() {
             <div className="flex items-center justify-between gap-2">
               <label htmlFor="pref-gemini" className="text-xs font-medium text-ink">Google Gemini API key (optional)</label>
               <Badge tone={health.geminiConfigured ? "primary" : "neutral"}>
-                {health.geminiConfigured ? "Server key active" : "Offline template engine"}
+                {health.geminiConfigured ? "Server key active" : "Server template engine"}
               </Badge>
             </div>
-            <input id="pref-gemini" type="password" value={geminiKey} onChange={(e) => setGeminiKey(e.target.value)} placeholder="AIza... (stored locally in this browser)" className={fieldBaseClass} />
+            <input id="pref-gemini" type="password" value={geminiKey} onChange={(e) => setGeminiKey(e.target.value)} placeholder="AIza... (used for live Gemini generation)" className={fieldBaseClass} />
           </div>
 
           <div className="pt-4 border-t border-border space-y-2.5">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-medium text-ink">Supabase cloud sync (optional)</span>
-              <Badge tone="neutral">
-                {health.supabaseConfigured || (supaUrl && supaAnon) ? "Configured" : "Local-first"}
+              <span className="text-xs font-medium text-ink">Supabase cloud database (optional)</span>
+              <Badge tone={isCloudConfigured ? "primary" : "neutral"}>
+                {isCloudConfigured ? "Configured" : "Set credentials to enable"}
               </Badge>
             </div>
             <p className="text-xs text-ink-muted">

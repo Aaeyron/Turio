@@ -2,12 +2,10 @@ import { openDB, type DBSchema, type IDBPDatabase } from "idb";
 import { SEED_DOCUMENTS, SEED_FOLDERS } from "./seed";
 import type {
   EvaluationResponse,
-  SyncQueueItem,
   WorkspaceDocument,
   WorkspaceFolder,
   WorkspaceSettings,
 } from "./types";
-import { createId } from "./utils";
 
 interface TurioDB extends DBSchema {
   documents: {
@@ -18,10 +16,6 @@ interface TurioDB extends DBSchema {
   folders: {
     key: string;
     value: WorkspaceFolder;
-  };
-  syncQueue: {
-    key: string;
-    value: SyncQueueItem;
   };
   settings: {
     key: string;
@@ -34,7 +28,7 @@ interface TurioDB extends DBSchema {
 }
 
 const DB_NAME = "your-friendly-turio-db";
-const DB_VERSION = 1;
+const DB_VERSION = 2;
 
 export const DEFAULT_SETTINGS: WorkspaceSettings = {
   id: "default",
@@ -42,11 +36,9 @@ export const DEFAULT_SETTINGS: WorkspaceSettings = {
   schoolOrProgram: "BSED / BEED",
   defaultLanguage: "English",
   preferredTemplate: "4as",
-  simulatedOffline: false,
   aiApiKeyOverride: "",
   supabaseUrl: "",
   supabaseAnonKey: "",
-  autoSyncOnReconnect: true,
   streakDays: 3,
   lastActiveDate: new Date().toISOString().slice(0, 10),
 };
@@ -65,8 +57,8 @@ function getDB(): Promise<IDBPDatabase<TurioDB>> {
         if (!db.objectStoreNames.contains("folders")) {
           db.createObjectStore("folders", { keyPath: "id" });
         }
-        if (!db.objectStoreNames.contains("syncQueue")) {
-          db.createObjectStore("syncQueue", { keyPath: "id" });
+        if (db.objectStoreNames.contains("syncQueue" as never)) {
+          db.deleteObjectStore("syncQueue" as never);
         }
         if (!db.objectStoreNames.contains("settings")) {
           db.createObjectStore("settings", { keyPath: "id" });
@@ -83,14 +75,15 @@ function getDB(): Promise<IDBPDatabase<TurioDB>> {
 export async function initializeAndLoadAll(): Promise<{
   documents: WorkspaceDocument[];
   folders: WorkspaceFolder[];
-  syncQueue: SyncQueueItem[];
   settings: WorkspaceSettings;
   evaluations: EvaluationResponse[];
 }> {
   const db = await getDB();
 
   const existingSettings = await db.get("settings", "default");
-  let settings = existingSettings ?? { ...DEFAULT_SETTINGS };
+  const settings: WorkspaceSettings = existingSettings
+    ? { ...DEFAULT_SETTINGS, ...existingSettings }
+    : { ...DEFAULT_SETTINGS };
   if (!existingSettings) {
     await db.put("settings", settings);
   }
@@ -119,13 +112,12 @@ export async function initializeAndLoadAll(): Promise<{
     (a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime()
   );
 
-  const syncQueue = await db.getAll("syncQueue");
   const evaluations = await db.getAll("evaluations");
   evaluations.sort(
     (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
   );
 
-  return { documents, folders, syncQueue, settings, evaluations };
+  return { documents, folders, settings, evaluations };
 }
 
 export async function putDocument(doc: WorkspaceDocument): Promise<void> {
@@ -148,44 +140,6 @@ export async function removeFolder(id: string): Promise<void> {
   await db.delete("folders", id);
 }
 
-export async function enqueueSyncAction(
-  docId: string,
-  action: "upsert" | "delete"
-): Promise<SyncQueueItem> {
-  const db = await getDB();
-  // Deduplicate existing queue item for the same docId
-  const all = await db.getAll("syncQueue");
-  for (const item of all) {
-    if (item.docId === docId) {
-      await db.delete("syncQueue", item.id);
-    }
-  }
-  const entry: SyncQueueItem = {
-    id: createId("sq"),
-    docId,
-    action,
-    queuedAt: new Date().toISOString(),
-    attempts: 0,
-  };
-  await db.put("syncQueue", entry);
-  return entry;
-}
-
-export async function getSyncQueue(): Promise<SyncQueueItem[]> {
-  const db = await getDB();
-  return db.getAll("syncQueue");
-}
-
-export async function clearSyncQueueItem(id: string): Promise<void> {
-  const db = await getDB();
-  await db.delete("syncQueue", id);
-}
-
-export async function updateSyncQueueItem(item: SyncQueueItem): Promise<void> {
-  const db = await getDB();
-  await db.put("syncQueue", item);
-}
-
 export async function putSettings(settings: WorkspaceSettings): Promise<void> {
   const db = await getDB();
   await db.put("settings", settings);
@@ -200,7 +154,6 @@ export async function resetDemoData(): Promise<void> {
   const db = await getDB();
   await db.clear("documents");
   await db.clear("folders");
-  await db.clear("syncQueue");
   for (const f of SEED_FOLDERS) {
     await db.put("folders", f);
   }

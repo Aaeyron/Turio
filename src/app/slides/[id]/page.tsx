@@ -27,7 +27,7 @@ const LAYOUTS: { id: SlideLayout; label: string }[] = [
 export default function SlideEditorPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
   const router = useRouter();
-  const { ready, getDocumentById, saveDocument, isEffectivelyOffline, settings } = useWorkspace();
+  const { ready, getDocumentById, saveDocument, settings } = useWorkspace();
   const { notify } = useToast();
 
   const existing = getDocumentById(id);
@@ -97,10 +97,9 @@ export default function SlideEditorPage({ params }: { params: Promise<{ id: stri
   const handleMakeDemo = async () => {
     setMakingDemo(true);
     try {
-      const res = await generateDemoScriptAI(
-        { kind: "demo_script", topic: draft.title.replace(/deck|—\s*slides/gi, "").trim(), subject: draft.content.subject, gradeLevel: draft.content.gradeLevel, totalMinutes: 30, teachingStyle: "Interactive & Slide-Guided", language: draft.content.language, slideTitles: slides.map((s) => s.title), apiKeyOverride: settings.aiApiKeyOverride || undefined },
-        isEffectivelyOffline
-      );
+      const res = await generateDemoScriptAI({
+        kind: "demo_script", topic: draft.title.replace(/deck|—\s*slides/gi, "").trim(), subject: draft.content.subject, gradeLevel: draft.content.gradeLevel, totalMinutes: 30, teachingStyle: "Interactive & Slide-Guided", language: draft.content.language, slideTitles: slides.map((s) => s.title), apiKeyOverride: settings.aiApiKeyOverride || undefined,
+      });
       const now = new Date().toISOString();
       const demo: DemoScriptDoc = {
         id: createId("demo"), type: "demo_script", title: `${draft.title} — demo script`,

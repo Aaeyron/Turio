@@ -13,7 +13,7 @@
 
   <!-- Title -->
   <text x="480" y="38" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="700" fill="#1D2A24">YourFriendlyTurio — System Architecture</text>
-  <text x="480" y="58" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#55645C">Web-first, offline-capable workspace designed for future mobile expansion</text>
+  <text x="480" y="58" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#55645C">Online-only web-first workspace designed for future mobile expansion</text>
 
   <!-- Layer 1: User Devices -->
   <rect x="290" y="80" width="380" height="52" rx="10" fill="#FFFFFF" stroke="#1D2A24" stroke-width="1.5"/>
@@ -25,7 +25,7 @@
 
   <!-- Layer 2: Web-First PWA Interface -->
   <rect x="210" y="166" width="540" height="56" rx="10" fill="#E7F0EA" stroke="#1E4D3B" stroke-width="1.6"/>
-  <text x="480" y="191" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#1E4D3B">Web-First PWA Interface</text>
+  <text x="480" y="191" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#1E4D3B">Online-Only Web-First Interface</text>
   <text x="480" y="209" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#2A4C3E">Next.js 15 App Router  ·  React  ·  Tailwind CSS v4  ·  WCAG 2.2 AA</text>
 
   <!-- Branch Lines to 3 Sub-layers -->
@@ -35,19 +35,19 @@
 
   <!-- Column 1: Client Offline Layer -->
   <rect x="35" y="272" width="280" height="222" rx="12" fill="#FFFFFF" stroke="#1D2A24" stroke-width="1.3" stroke-dasharray="4 3"/>
-  <text x="175" y="295" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="700" fill="#1E4D3B">CLIENT LAYER (OFFLINE-READY)</text>
+  <text x="175" y="295" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="700" fill="#1E4D3B">CLIENT LAYER (ONLINE-ONLY)</text>
 
   <rect x="55" y="310" width="240" height="46" rx="8" fill="#FFFFFF" stroke="#1D2A24" stroke-width="1.2"/>
-  <text x="175" y="330" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#1D2A24">Workspace State &amp; Sync</text>
-  <text x="175" y="346" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#55645C">WorkspaceContext · Online Detection</text>
+  <text x="175" y="330" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#1D2A24">Workspace State &amp; Guard</text>
+  <text x="175" y="346" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#55645C">WorkspaceContext · Online Banner</text>
 
   <rect x="55" y="370" width="240" height="46" rx="8" fill="#FFFFFF" stroke="#1D2A24" stroke-width="1.2"/>
-  <text x="175" y="390" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#1D2A24">IndexedDB Local Store</text>
-  <text x="175" y="406" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#55645C">Plans · Slides · Demos · Sync Queue</text>
+  <text x="175" y="390" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#1D2A24">Workspace Store</text>
+  <text x="175" y="406" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#55645C">Plans · Slides · Demos · Settings</text>
 
   <rect x="55" y="430" width="240" height="46" rx="8" fill="#FFFFFF" stroke="#1D2A24" stroke-width="1.2"/>
-  <text x="175" y="450" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#1D2A24">Exporters &amp; Service Worker</text>
-  <text x="175" y="466" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#55645C">Client-side DOCX · PPTX · PDF · Cache</text>
+  <text x="175" y="450" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#1D2A24">Document Exporters</text>
+  <text x="175" y="466" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#55645C">Browser DOCX · PPTX · PDF Export</text>
 
   <!-- Column 2: API & AI Layer -->
   <rect x="340" y="272" width="280" height="222" rx="12" fill="#FFFFFF" stroke="#1D2A24" stroke-width="1.3" stroke-dasharray="4 3"/>
@@ -66,8 +66,8 @@
   <line x1="480" y1="416" x2="480" y2="430" stroke="#6B7F75" stroke-width="1.3" stroke-dasharray="3 3" marker-end="url(#arrow-muted)"/>
 
   <rect x="360" y="430" width="240" height="46" rx="8" fill="#FFFFFF" stroke="#6B7F75" stroke-width="1.2" stroke-dasharray="4 3"/>
-  <text x="480" y="450" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#1D2A24">Offline Template Engine</text>
-  <text x="480" y="466" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#55645C">Fallback when offline or no API key</text>
+  <text x="480" y="450" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="600" fill="#1D2A24">Server Template Engine</text>
+  <text x="480" y="466" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" fill="#55645C">Fallback when no Gemini API key</text>
 
   <!-- Column 3: Optional Cloud & Planned Video -->
   <rect x="645" y="272" width="280" height="222" rx="12" fill="#FFFFFF" stroke="#6B7F75" stroke-width="1.3" stroke-dasharray="4 3"/>
@@ -86,7 +86,7 @@
   <!-- Sync arrow between IndexedDB and Supabase -->
   <path d="M295 393 L315 393 L315 510 L785 510 L785 380" stroke="#6B7F75" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arrow-muted)"/>
   <rect x="442" y="499" width="160" height="20" fill="#FFFFFF"/>
-  <text x="522" y="513" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#55645C">Sync queue when online</text>
+  <text x="522" y="513" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10" fill="#55645C">Direct cloud save when configured</text>
 
   <!-- Legend -->
   <line x1="295" y1="540" x2="325" y2="540" stroke="#1E4D3B" stroke-width="1.6"/>
