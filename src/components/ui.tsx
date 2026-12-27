@@ -2,9 +2,8 @@
 
 import React from "react";
 import Link from "next/link";
-import { Moon, Sun } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { useTheme } from "./ThemeProvider";
+import { TurioHeaderCompanion } from "./TurioCharacter";
 
 /* ─────────────────────────────── Button ─────────────────────────────── */
 
@@ -88,57 +87,41 @@ export function PageHeader({
   title,
   subtitle,
   action,
+  mascotMessage,
+  hideMascot = false,
   className,
 }: {
   title: string;
   subtitle?: string;
   action?: React.ReactNode;
+  mascotMessage?: string;
+  hideMascot?: boolean;
   className?: string;
 }) {
   return (
     <header
       className={cn(
-        "flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-border",
+        "space-y-4 pb-6 border-b border-border",
         className
       )}
     >
-      <div className="space-y-1 max-w-2xl">
-        <h1 className="text-[26px] sm:text-[30px] font-bold tracking-[-0.025em] text-ink leading-tight">
-          {title}
-        </h1>
-        {subtitle && (
-          <p className="text-sm text-ink-muted leading-relaxed">
-            {subtitle}
-          </p>
-        )}
+      <div className="flex items-center justify-between gap-4">
+        <div className="space-y-1 max-w-xl min-w-0">
+          <h1 className="text-[26px] sm:text-[30px] font-bold tracking-[-0.025em] text-ink leading-tight">
+            {title}
+          </h1>
+          {subtitle && (
+            <p className="text-sm text-ink-muted leading-relaxed">
+              {subtitle}
+            </p>
+          )}
+        </div>
+        {!hideMascot && <TurioHeaderCompanion message={mascotMessage} />}
       </div>
-      {action && <div className="shrink-0 flex flex-wrap items-center gap-2">{action}</div>}
+      {action && (
+        <div className="flex flex-wrap items-center gap-2">{action}</div>
+      )}
     </header>
-  );
-}
-
-/* ─────────────────────────────── ThemeToggle ─────────────────────────────── */
-
-export function ThemeToggle({ compact = false }: { compact?: boolean }) {
-  const { theme, toggleTheme } = useTheme();
-  return (
-    <button
-      type="button"
-      onClick={toggleTheme}
-      className={cn(
-        "inline-flex items-center justify-center rounded-lg text-ink-muted hover:bg-surface-muted hover:text-ink transition cursor-pointer",
-        compact ? "h-9 w-9" : "h-9 px-3 gap-2 text-xs font-medium border border-border"
-      )}
-      aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-      title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-    >
-      {theme === "dark" ? (
-        <Sun className="w-4 h-4 text-accent" />
-      ) : (
-        <Moon className="w-4 h-4" />
-      )}
-      {!compact && <span>{theme === "dark" ? "Light" : "Dark"}</span>}
-    </button>
   );
 }
 

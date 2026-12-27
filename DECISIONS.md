@@ -70,6 +70,15 @@ mark the old one as replaced.
 - **Revisit when:** If future institutional deployments request offline classroom editing.
 - **Status:** active
 
+### D-007: Light Mode Only + Frameless Animated Blinking Turio Character
+- **Date:** 2026-12-27
+- **Chosen:** Removed dark mode (`ThemeToggle`, `.dark` tokens) so YourFriendlyTurio stays consistently in its warm Forest Green / Sage Green / Warm Cream light theme. Replaced the boxed floating corner widget with a frameless, transparent animated SVG mascot (`src/components/TurioCharacter.tsx` + `TurioHeaderCompanion`) placed consistently on the header row across Home (`/`) and every subcategory screen (`PageHeader`: `/studio`, `/plans`, `/plans/new`, `/slides`, `/demos`, `/videos`, `/library`, `/evaluate`, `/settings`) with smooth blinking eyes, gentle breathing float, swaying sprout, waving wing, arrival hop, click-to-hop, and a route-specific speech bubble — honoring `prefers-reduced-motion`. Also kept high-res brand art in `public/mascot/`.
+- **Simpler option rejected:** Maintaining dual light/dark color modes alongside multiply-blended mascot illustrations.
+- **Why:** Keeps brand warmth consistent and ensures mascot artwork blends seamlessly onto `#FAF7F2` and `#FFFFFF` surfaces without edge halos.
+- **Evidence:** Typecheck and production build verification pending user review before commit.
+- **Revisit when:** If future user testing strongly requests dark mode (would require transparent PNG/SVG mascot cutouts).
+- **Status:** active
+
 ## Gate log
 
 | Date | Task | Gate | Result |

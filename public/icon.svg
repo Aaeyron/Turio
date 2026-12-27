@@ -1,6 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="16" fill="#1E4D3B"/>
-  <path d="M18 20C18 18.3431 19.3431 17 21 17H34.5C39.1944 17 43 20.8056 43 25.5V45H21C19.3431 45 18 43.6569 18 42V20Z" fill="#FAF7F2"/>
-  <path d="M43 22L47 17V44C47 45.6569 45.6569 47 44 47H21" stroke="#FAF7F2" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
-  <circle cx="40.5" cy="21.5" r="5" fill="#8BB7A0"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <!-- Soft cream badge background -->
+  <rect width="64" height="64" rx="16" fill="#FAF7F2"/>
+  <!-- Two-leaf sage sprout -->
+  <path d="M32 16 C32 11, 29 9, 25 8 C23 12, 26 15, 32 16 Z" fill="#5F8D77"/>
+  <path d="M32 16 C32 10, 36 7, 42 7 C43 12, 39 15, 32 16 Z" fill="#1E4D3B"/>
+  <path d="M32 19 L32 14" stroke="#1E4D3B" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Owl body & ear tufts -->
+  <path d="M16 24 C16 20, 20 18, 23 20 C26 18, 38 18, 41 20 C44 18, 48 20, 48 24 L50 40 C50 51, 42 56, 32 56 C22 56, 14 51, 14 40 Z" fill="#1E4D3B"/>
+  <!-- Cream belly -->
+  <ellipse cx="32" cy="46" rx="11" ry="8" fill="#FAF7F2"/>
+  <!-- Cream face mask -->
+  <path d="M19 32 C19 25, 25 23, 32 27 C39 23, 45 25, 45 32 C45 38, 39 41, 32 41 C25 41, 19 38, 19 32 Z" fill="#FAF7F2"/>
+  <!-- Round scholar glasses -->
+  <circle cx="25.5" cy="32" r="5.2" stroke="#1E4D3B" stroke-width="2"/>
+  <circle cx="38.5" cy="32" r="5.2" stroke="#1E4D3B" stroke-width="2"/>
+  <path d="M30.7 32 L33.3 32" stroke="#1E4D3B" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- Eyes -->
+  <circle cx="25.5" cy="32" r="2.3" fill="#1E4D3B"/>
+  <circle cx="38.5" cy="32" r="2.3" fill="#1E4D3B"/>
+  <circle cx="26.4" cy="31.1" r="0.8" fill="#FAF7F2"/>
+  <circle cx="39.4" cy="31.1" r="0.8" fill="#FAF7F2"/>
+  <!-- Warm ochre beak -->
+  <path d="M32 34 L34.8 36.8 L32 39.6 L29.2 36.8 Z" fill="#C99A5B"/>
 </svg>

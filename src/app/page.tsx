@@ -14,6 +14,7 @@ import {
   Star,
 } from "lucide-react";
 import { Badge, Button, ProgressBar, SurfacePanel } from "@/components/ui";
+import { TurioHeaderCompanion } from "@/components/TurioCharacter";
 import { useWorkspace } from "@/context/WorkspaceContext";
 import { LESSON_TEMPLATES } from "@/lib/templates";
 import { cn, docTypeMeta, formatRelativeDate } from "@/lib/utils";
@@ -51,19 +52,22 @@ export default function HomePage() {
 
   return (
     <div className="space-y-8">
-      {/* Welcoming Minimal Header + Supportive AI Prompt Bar */}
+      {/* Welcoming Minimal Header + Frameless Animated Turio + Chat Bubble */}
       <section className="space-y-5">
-        <div className="space-y-1.5 max-w-2xl">
-          <div className="flex flex-wrap items-center gap-2">
-            <h1 className="text-[28px] sm:text-[32px] font-bold tracking-[-0.025em] text-ink leading-tight">
-              Welcome back, {settings.studentName}
-            </h1>
-            {!isBrowserOnline && <Badge tone="accent">No internet</Badge>}
+        <div className="flex items-center justify-between gap-4">
+          <div className="space-y-1.5 max-w-xl min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <h1 className="text-[28px] sm:text-[32px] font-bold tracking-[-0.025em] text-ink leading-tight">
+                Welcome back, {settings.studentName}
+              </h1>
+              {!isBrowserOnline && <Badge tone="accent">No internet</Badge>}
+            </div>
+            <p className="text-sm sm:text-[15px] text-ink-muted leading-relaxed">
+              Your calm workspace to draft, organize, and personalize lesson plans,
+              presentations, and teaching demonstrations.
+            </p>
           </div>
-          <p className="text-sm sm:text-[15px] text-ink-muted leading-relaxed">
-            Your calm workspace to draft, organize, and personalize lesson plans,
-            presentations, and teaching demonstrations.
-          </p>
+          <TurioHeaderCompanion size={104} />
         </div>
 
         <SurfacePanel className="p-4 sm:p-5 space-y-3">

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Badge, Button, FieldLabel, PageHeader, SurfacePanel, ThemeToggle, fieldBaseClass } from "@/components/ui";
+import { Badge, Button, FieldLabel, PageHeader, SurfacePanel, fieldBaseClass } from "@/components/ui";
 import { useWorkspace } from "@/context/WorkspaceContext";
 import { useToast } from "@/components/ToastProvider";
 
@@ -38,8 +38,7 @@ export default function SettingsPage() {
     <div className="max-w-3xl space-y-6">
       <PageHeader
         title="Settings"
-        subtitle="Manage your profile, appearance, AI assistant key, and Supabase cloud connection."
-        action={<ThemeToggle />}
+        subtitle="Manage your profile, AI assistant key, and Supabase cloud connection."
       />
 
       {/* Online Status Summary */}

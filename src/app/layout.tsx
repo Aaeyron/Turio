@@ -26,28 +26,14 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FAF7F2" },
-    { media: "(prefers-color-scheme: dark)", color: "#111614" },
-  ],
+  themeColor: "#FAF7F2",
 };
-
-const THEME_INIT_SCRIPT = `
-try {
-  var t = localStorage.getItem('turio-theme');
-  var d = t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches);
-  if (d) document.documentElement.classList.add('dark');
-} catch (e) {}
-`;
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={inter.variable} suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
-      </head>
+    <html lang="en" className={inter.variable}>
       <body className="font-sans antialiased bg-surface text-ink">
         <ThemeProvider>
           <ToastProvider>

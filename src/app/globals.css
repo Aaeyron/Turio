@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *));
-
 :root {
+  color-scheme: light;
+
   /* Light — Forest Green, Sage Green & Warm Cream */
   --surface: #faf7f2;
   --surface-card: #ffffff;
@@ -21,27 +21,6 @@
   --accent: #4b7561;
   --accent-soft: #edf3ef;
   --on-accent: #234235;
-}
-
-.dark {
-  /* Dark — Evening Forest & Soft Sage */
-  --surface: #111614;
-  --surface-card: #18201c;
-  --surface-muted: #202b26;
-  --border: #2a3731;
-  --ink: #eef3f0;
-  --ink-muted: #9cb0a6;
-
-  /* Bright Sage-Mint Primary */
-  --primary: #6dc09e;
-  --primary-hover: #8bd1b4;
-  --primary-soft: #1d2c25;
-  --on-primary: #092219;
-
-  /* Soft Sage Secondary */
-  --accent: #98c4ae;
-  --accent-soft: #223029;
-  --on-accent: #cde4d8;
 }
 
 @theme inline {
@@ -76,7 +55,6 @@ body {
   font-family: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
-  transition: background-color 180ms ease, color 180ms ease;
 }
 
 :focus-visible {
@@ -88,17 +66,108 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+/* ── Smooth UI & Turio character animations ── */
+
 @keyframes fade-in {
   from { opacity: 0; transform: translateY(5px); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes turio-hop-in {
+  0% { opacity: 0; transform: translateY(14px) scale(0.92); }
+  58% { opacity: 1; transform: translateY(-5px) scale(1.03); }
+  82% { opacity: 1; transform: translateY(1px) scale(0.99); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes turio-happy-hop {
+  0% { transform: translateY(0) scale(1, 1); }
+  25% { transform: translateY(-9px) scale(0.96, 1.05); }
+  50% { transform: translateY(0) scale(1.05, 0.94); }
+  75% { transform: translateY(-3px) scale(0.99, 1.02); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+
+@keyframes turio-breathe {
+  0%, 100% { transform: translateY(0px) scale(1, 1); }
+  50% { transform: translateY(-3.5px) scale(1.01, 0.992); }
+}
+
+@keyframes turio-wing-wave {
+  0%, 62%, 100% { transform: rotate(0deg); }
+  70% { transform: rotate(-12deg); }
+  78% { transform: rotate(5deg); }
+  86% { transform: rotate(-10deg); }
+  94% { transform: rotate(3deg); }
+}
+
+@keyframes turio-sprout-sway {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(4deg); }
+}
+
+@keyframes turio-blink {
+  0%, 42%, 46%, 84%, 88%, 92%, 96%, 100% { transform: scaleY(0); }
+  44% { transform: scaleY(1); }
+  86%, 94% { transform: scaleY(1); }
+}
+
+@keyframes turio-bubble-pop {
+  0% { opacity: 0; transform: translateX(8px) scale(0.94); }
+  100% { opacity: 1; transform: translateX(0) scale(1); }
 }
 
 .animate-fade-in {
   animation: fade-in 200ms ease-out forwards;
 }
 
+.turio-hop-in {
+  animation: turio-hop-in 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.turio-happy-hop {
+  animation: turio-happy-hop 480ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.turio-breathe {
+  animation: turio-breathe 3.6s ease-in-out infinite;
+}
+
+.turio-wing-wave {
+  transform-box: fill-box;
+  transform-origin: 85% 65%;
+  animation: turio-wing-wave 4.2s ease-in-out infinite;
+}
+
+.turio-sprout-sway {
+  transform-box: fill-box;
+  transform-origin: 50% 95%;
+  animation: turio-sprout-sway 3.2s ease-in-out infinite;
+}
+
+.turio-eyelid {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  animation: turio-blink 5.2s ease-in-out infinite;
+}
+
+.turio-bubble-pop {
+  animation: turio-bubble-pop 320ms cubic-bezier(0.22, 1, 0.36, 1) 140ms both;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-fade-in { animation: none !important; }
+  .animate-fade-in,
+  .turio-hop-in,
+  .turio-happy-hop,
+  .turio-breathe,
+  .turio-wing-wave,
+  .turio-sprout-sway,
+  .turio-eyelid,
+  .turio-bubble-pop {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
   *, *::before, *::after {
     transition-duration: 0.01ms !important;
   }

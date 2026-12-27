@@ -12,32 +12,45 @@ interface TurioMascotProps {
   animate?: boolean;
 }
 
-/** Minimal geometric Turio mark using the active 2-color palette (Cobalt + Amber). */
+/** Compact vector mark of Turio, the Forest Green sprout-owl scholar mascot. */
 export function TurioMascot({ size = 28, className }: TurioMascotProps) {
   return (
     <svg
       width={size}
       height={size}
-      viewBox="0 0 36 36"
+      viewBox="0 0 64 64"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={cn("shrink-0", className)}
       aria-hidden="true"
     >
-      <rect width="36" height="36" rx="9" fill="var(--primary)" />
+      {/* Two-leaf sage sprout */}
+      <path d="M32 16 C32 11, 29 9, 25 8 C23 12, 26 15, 32 16 Z" fill="#5F8D77" />
+      <path d="M32 16 C32 10, 36 7, 42 7 C43 12, 39 15, 32 16 Z" fill="var(--primary)" />
+      <path d="M32 19 L32 14" stroke="var(--primary)" strokeWidth="2.4" strokeLinecap="round" />
+      {/* Body & ear tufts */}
       <path
-        d="M11 11.5C11 10.6716 11.6716 10 12.5 10H19.5C21.9853 10 24 12.0147 24 14.5V25H12.5C11.6716 25 11 24.3284 11 23.5V11.5Z"
-        fill="var(--on-primary)"
-        opacity="0.96"
+        d="M15 24 C15 19.5, 19.5 17.5, 23 20 C26 18, 38 18, 41 20 C44.5 17.5, 49 19.5, 49 24 L51 41 C51 52, 42.5 57, 32 57 C21.5 57, 13 52, 13 41 Z"
+        fill="var(--primary)"
       />
+      {/* Cream belly */}
+      <ellipse cx="32" cy="47" rx="11.5" ry="8" fill="#FAF7F2" />
+      {/* Cream face mask */}
       <path
-        d="M24 12.5L26 10L26 24.5C26 25.3284 25.3284 26 24.5 26H13"
-        stroke="var(--on-primary)"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        opacity="0.55"
+        d="M18.5 32.5 C18.5 25, 25 22.8, 32 27.2 C39 22.8, 45.5 25, 45.5 32.5 C45.5 38.5, 39.2 41.5, 32 41.5 C24.8 41.5, 18.5 38.5, 18.5 32.5 Z"
+        fill="#FAF7F2"
       />
-      <circle cx="22.5" cy="12.5" r="2.6" fill="var(--accent)" />
+      {/* Thin round scholar glasses */}
+      <circle cx="25.2" cy="32.5" r="5.3" stroke="#1E4D3B" strokeWidth="2" />
+      <circle cx="38.8" cy="32.5" r="5.3" stroke="#1E4D3B" strokeWidth="2" />
+      <path d="M30.5 32.5 L33.5 32.5" stroke="#1E4D3B" strokeWidth="1.8" strokeLinecap="round" />
+      {/* Eyes */}
+      <circle cx="25.2" cy="32.5" r="2.3" fill="#1E4D3B" />
+      <circle cx="38.8" cy="32.5" r="2.3" fill="#1E4D3B" />
+      <circle cx="26.1" cy="31.5" r="0.85" fill="#FAF7F2" />
+      <circle cx="39.7" cy="31.5" r="0.85" fill="#FAF7F2" />
+      {/* Warm ochre beak */}
+      <path d="M32 34.5 L35 37.2 L32 39.9 L29 37.2 Z" fill="#C99A5B" />
     </svg>
   );
 }

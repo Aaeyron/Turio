@@ -21,7 +21,6 @@ import {
 import { TurioMascot } from "./TurioMascot";
 import { StatusPill } from "./StatusPill";
 import { CreateModal } from "./CreateModal";
-import { ThemeToggle } from "./ui";
 import { useWorkspace } from "@/context/WorkspaceContext";
 import { cn } from "@/lib/utils";
 
@@ -145,7 +144,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 {settings.streakDays}-day streak
               </div>
             </div>
-            <ThemeToggle compact />
           </div>
           <div className="px-1">
             <StatusPill />
@@ -163,7 +161,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </Link>
         <div className="flex items-center gap-1.5">
           <StatusPill compact />
-          <ThemeToggle compact />
           <button
             type="button"
             onClick={() => setCreateOpen(true)}
