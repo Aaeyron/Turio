@@ -97,7 +97,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       >
         <div className="flex items-center gap-2.5 px-4 h-14 border-b border-border shrink-0">
           <Link href="/" className="flex items-center gap-2.5 min-w-0">
-            <TurioMascot size={30} />
+            <TurioMascot size={38} />
             <span className="text-sm font-bold tracking-tight text-ink truncate">
               YourFriendlyTurio
             </span>
@@ -150,7 +150,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       {/* Mobile Slim Sticky Header */}
       <header className="no-print sticky top-0 z-20 flex md:hidden h-14 items-center justify-between gap-2 border-b border-border bg-surface-card/95 px-4 backdrop-blur-sm">
         <Link href="/" className="flex items-center gap-2 min-w-0">
-          <TurioMascot size={28} />
+          <TurioMascot size={34} />
           <span className="text-sm font-bold tracking-tight text-ink truncate">
             YourFriendlyTurio
           </span>
