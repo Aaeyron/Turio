@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
     unoptimized: true,
   },
   webpack: (config, { isServer, webpack }) => {
+    // Prevent Windows/OneDrive cloud-file reparse points from triggering EINVAL on readlink
+    config.resolve.symlinks = false;
     if (!isServer) {
       config.plugins.push(
         new webpack.NormalModuleReplacementPlugin(/^node:/, (resource: { request: string }) => {
