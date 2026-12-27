@@ -1,25 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
-  <!-- Soft cream badge background -->
   <rect width="64" height="64" rx="16" fill="#FAF7F2"/>
-  <!-- Two-leaf sage sprout -->
-  <path d="M32 16 C32 11, 29 9, 25 8 C23 12, 26 15, 32 16 Z" fill="#5F8D77"/>
-  <path d="M32 16 C32 10, 36 7, 42 7 C43 12, 39 15, 32 16 Z" fill="#1E4D3B"/>
-  <path d="M32 19 L32 14" stroke="#1E4D3B" stroke-width="2.2" stroke-linecap="round"/>
-  <!-- Owl body & ear tufts -->
-  <path d="M16 24 C16 20, 20 18, 23 20 C26 18, 38 18, 41 20 C44 18, 48 20, 48 24 L50 40 C50 51, 42 56, 32 56 C22 56, 14 51, 14 40 Z" fill="#1E4D3B"/>
-  <!-- Cream belly -->
-  <ellipse cx="32" cy="46" rx="11" ry="8" fill="#FAF7F2"/>
-  <!-- Cream face mask -->
-  <path d="M19 32 C19 25, 25 23, 32 27 C39 23, 45 25, 45 32 C45 38, 39 41, 32 41 C25 41, 19 38, 19 32 Z" fill="#FAF7F2"/>
-  <!-- Round scholar glasses -->
-  <circle cx="25.5" cy="32" r="5.2" stroke="#1E4D3B" stroke-width="2"/>
-  <circle cx="38.5" cy="32" r="5.2" stroke="#1E4D3B" stroke-width="2"/>
-  <path d="M30.7 32 L33.3 32" stroke="#1E4D3B" stroke-width="1.8" stroke-linecap="round"/>
-  <!-- Eyes -->
-  <circle cx="25.5" cy="32" r="2.3" fill="#1E4D3B"/>
-  <circle cx="38.5" cy="32" r="2.3" fill="#1E4D3B"/>
-  <circle cx="26.4" cy="31.1" r="0.8" fill="#FAF7F2"/>
-  <circle cx="39.4" cy="31.1" r="0.8" fill="#FAF7F2"/>
-  <!-- Warm ochre beak -->
-  <path d="M32 34 L34.8 36.8 L32 39.6 L29.2 36.8 Z" fill="#C99A5B"/>
+  <path d="M15 33 C13 22, 23 15, 34 16 C45 17, 53 24, 50 35 C47 45, 39 50, 29 49 C20 48, 16 42, 15 33 Z" fill="#E7F0EA" opacity="0.9"/>
+  <path d="M31 20 C27 14, 21 12, 17 12 C20 17, 25 20, 31 20 Z" fill="#5F8D77" opacity="0.92"/>
+  <path d="M32 19 C35 12, 41 9, 47 10 C43 16, 38 19, 32 19 Z" fill="#1E4D3B" opacity="0.88"/>
+  <path d="M12 20 C16 24, 21 26, 26 25 C29 24.5, 31 27, 32 29.5 C33.5 27, 36 24.5, 40 24.5 C45 24.5, 49 21.5, 53 18" stroke="#1E4D3B" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M13 24 C10 34, 13 44, 21 50" stroke="#1E4D3B" stroke-width="2.8" stroke-linecap="round" opacity="0.82"/>
+  <path d="M51 23 C54 33, 51 43, 43 49" stroke="#1E4D3B" stroke-width="2.8" stroke-linecap="round" opacity="0.82"/>
+  <path d="M24 52 C29 54.5, 35 54.5, 40 52" stroke="#5F8D77" stroke-width="2.2" stroke-linecap="round" opacity="0.7"/>
+  <path d="M28 33.5 C27 29.2, 22.8 27.6, 19.3 29.5 C16.2 31.2, 16.2 36.2, 19.4 38.4 C22.5 40.4, 27 38.8, 28 35" stroke="#1E4D3B" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M36 33.5 C37 29.2, 41.2 27.6, 44.7 29.5 C47.8 31.2, 47.8 36.2, 44.6 38.4 C41.5 40.4, 37 38.8, 36 35" stroke="#1E4D3B" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M28.5 33.2 Q32 31.2 35.5 33.2" stroke="#1E4D3B" stroke-width="1.9" stroke-linecap="round"/>
+  <ellipse cx="22.8" cy="34" rx="2.3" ry="2.8" transform="rotate(-8 22.8 34)" fill="#1E4D3B"/>
+  <ellipse cx="41.2" cy="34" rx="2.3" ry="2.8" transform="rotate(8 41.2 34)" fill="#1E4D3B"/>
+  <path d="M32 36.5 C34.8 39, 35.2 42.5, 32 45.2 C28.8 42.5, 29.2 39, 32 36.5 Z" fill="#C99A5B"/>
 </svg>
