@@ -230,8 +230,28 @@ export interface SourceBrief {
 
 export type CartoonMood = "wave" | "explain" | "think" | "point" | "celebrate" | "curious";
 export type CartoonBackdrop = "forest_classroom" | "warm_chalkboard" | "notebook_desk" | "sunny_meadow";
-export type CartoonProp = "book" | "pencil" | "bulb" | "leaf" | "star" | "chart" | "heart" | "question";
+export type CartoonProp =
+  | "book"
+  | "pencil"
+  | "bulb"
+  | "leaf"
+  | "star"
+  | "chart"
+  | "heart"
+  | "question"
+  | "sun"
+  | "droplet"
+  | "wind"
+  | "sparkles"
+  | "pie"
+  | "check";
 export type VideoTransition = "zoom_in" | "zoom_out" | "slide_left" | "slide_up" | "fade";
+
+export interface CartoonExampleItem {
+  icon: CartoonProp;
+  label: string;
+  detail: string;
+}
 
 export interface CartoonScene {
   id: string;
@@ -245,6 +265,7 @@ export interface CartoonScene {
   captionText: string;
   boardText?: string;
   propIcon?: CartoonProp;
+  exampleItems?: CartoonExampleItem[];
 }
 
 export interface CartoonVideoPlan {

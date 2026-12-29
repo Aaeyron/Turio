@@ -47,38 +47,50 @@ class VideoAudioEngine {
 
     switch (transition) {
       case "zoom_in": {
-        // Soft rising whoosh + bright chime pop
-        this.playWhoosh(ctx, now, 320, 920, 0.26, 0.045);
-        this.playTone(ctx, 587.33, now + 0.12, 0.22, "sine", 0.065);
-        this.playTone(ctx, 880, now + 0.18, 0.24, "triangle", 0.05);
+        // Smooth rising whoosh + bright chime pop
+        this.playWhoosh(ctx, now, 340, 940, 0.24, 0.04);
+        this.playTone(ctx, 587.33, now + 0.1, 0.22, "sine", 0.06);
+        this.playTone(ctx, 880, now + 0.16, 0.24, "triangle", 0.045);
         break;
       }
       case "zoom_out": {
         // Gentle descending air settle + warm marimba note
-        this.playWhoosh(ctx, now, 860, 280, 0.28, 0.045);
-        this.playTone(ctx, 523.25, now + 0.14, 0.25, "sine", 0.06);
+        this.playWhoosh(ctx, now, 840, 300, 0.26, 0.04);
+        this.playTone(ctx, 523.25, now + 0.12, 0.24, "sine", 0.055);
         break;
       }
       case "slide_left": {
         // Crisp horizontal paper/slide swoosh + subtle wooden pop
-        this.playWhoosh(ctx, now, 420, 1100, 0.2, 0.05);
-        this.playTone(ctx, 659.25, now + 0.1, 0.16, "triangle", 0.055);
+        this.playWhoosh(ctx, now, 420, 1080, 0.2, 0.042);
+        this.playTone(ctx, 659.25, now + 0.09, 0.16, "triangle", 0.05);
         break;
       }
       case "slide_up": {
         // Bouncy upward pop
-        this.playTone(ctx, 440, now, 0.12, "sine", 0.055);
-        this.playTone(ctx, 659.25, now + 0.07, 0.2, "triangle", 0.065);
+        this.playTone(ctx, 440, now, 0.12, "sine", 0.05);
+        this.playTone(ctx, 659.25, now + 0.07, 0.2, "triangle", 0.055);
         break;
       }
       case "fade":
       default: {
         // Silky pentatonic shimmer
-        this.playTone(ctx, 523.25, now, 0.35, "sine", 0.045);
-        this.playTone(ctx, 783.99, now + 0.06, 0.35, "sine", 0.04);
+        this.playTone(ctx, 523.25, now, 0.34, "sine", 0.042);
+        this.playTone(ctx, 783.99, now + 0.06, 0.34, "sine", 0.038);
         break;
       }
     }
+  }
+
+  /**
+   * Soft, friendly bubble-pop chime synced to each animated example icon card appearing.
+   */
+  playItemPopSfx(index = 0) {
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const pentatonic = [523.25, 587.33, 659.25, 783.99];
+    const freq = pentatonic[index % pentatonic.length];
+    this.playTone(ctx, freq, now, 0.14, "sine", 0.036);
   }
 
   /**
