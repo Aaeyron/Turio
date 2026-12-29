@@ -1,16 +1,20 @@
 "use client";
 
-import React, { Suspense, useEffect, useRef, useState } from "react";
+import React, { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
   ArrowRight,
   Check,
+  Clapperboard,
   ImagePlus,
   Loader2,
+  Palette,
   Play,
   Send,
   ShieldCheck,
+  Sparkles,
+  Volume2,
   X,
 } from "lucide-react";
 import { SlideCanvas } from "@/components/workspace/SlideCanvas";
@@ -23,6 +27,7 @@ import {
   generatePresentationAI,
   ingestPhotosAI,
 } from "@/lib/ai/ai-client";
+import { analyzePrompt, assignSceneTransitions } from "@/lib/core/prompt-analyzer";
 import { saveCartoonVideo } from "@/lib/storage/cartoon-store";
 import {
   GRADE_LEVEL_SUGGESTIONS,
@@ -43,25 +48,16 @@ import { cn, createId } from "@/lib/core/utils";
 
 const STARTER_PROMPTS = [
   {
-    label: "Photosynthesis (Grade 7, 4As)",
-    prompt: "Make a Grade 7 Science lesson planning guide on Photosynthesis using DepEd 4As, a matching PPT slide deck, and a full lesson demo video.",
-    subject: "Science",
-    grade: "Grade 7",
-    template: "4as" as TemplateId,
+    label: "I need a PPT: Photosynthesis (Grade 7)",
+    prompt: "I need a PPT for this lesson: Photosynthesis for Grade 7 Science using DepEd 4As with a fresh botanical nature vibe.",
   },
   {
-    label: "Similar fractions (Grade 4, 5Es)",
-    prompt: "Create a bilingual Grade 4 Math lesson planning guide on Adding Similar Fractions with bibingka and pizza examples, PPT slides, and a full demo video.",
-    subject: "Mathematics",
-    grade: "Grade 4",
-    template: "5es" as TemplateId,
+    label: "Elementary Math: Fractions (Sunny)",
+    prompt: "Create a Grade 4 Math lesson on Adding Similar Fractions with bibingka and pizza examples, sunny playful theme for elementary kids.",
   },
   {
-    label: "Figures of speech (Grade 10, DLP)",
-    prompt: "Build a Grade 10 English DLP lesson planning guide on Simile, Metaphor, and Personification with PPT slides and a full lesson demo video.",
-    subject: "English",
-    grade: "Grade 10",
-    template: "dlp" as TemplateId,
+    label: "High School English: Figures of Speech",
+    prompt: "Make a Grade 10 English DLP lesson on Simile, Metaphor, and Personification in a calm storytelling pastel storybook theme.",
   },
 ];
 
@@ -92,12 +88,25 @@ function StudioInner() {
   const { notify } = useToast();
 
   const [prompt, setPrompt] = useState("");
+  const detected = useMemo(() => analyzePrompt(prompt), [prompt]);
+
   const [subject, setSubject] = useState("Science");
   const [gradeLevel, setGradeLevel] = useState("Grade 7");
   const [templateId, setTemplateId] = useState<TemplateId>("4as");
   const [themeId, setThemeId] = useState<SlideThemeId>("matcha");
   const [language, setLanguage] = useState<LanguageOption>(settings.defaultLanguage);
-  const [videoAudience, setVideoAudience] = useState<"Elementary" | "High School">("Elementary");
+  const [videoAudience, setVideoAudience] = useState<"Elementary" | "High School">("High School");
+
+  // Auto-sync smart prompt recognition into generation defaults whenever prompt changes
+  useEffect(() => {
+    if (!prompt.trim()) return;
+    setSubject(detected.subject);
+    setGradeLevel(detected.gradeLevel);
+    setTemplateId(detected.templateId);
+    setThemeId(detected.themeId);
+    setLanguage(detected.language);
+    setVideoAudience(detected.audience);
+  }, [prompt, detected]);
 
   // Photo upload & SourceBrief review (Web-first: upload photos only, no camera capture yet)
   const [photos, setPhotos] = useState<AttachedPhoto[]>([]);
@@ -238,7 +247,7 @@ function StudioInner() {
       return;
     }
 
-    const topic = sourceBrief?.detectedTitle?.trim() || inferTopic(prompt);
+    const topic = sourceBrief?.detectedTitle?.trim() || detected.topic || inferTopic(prompt);
     const folderId = folders[0]?.id || "folder_default";
     const now = new Date().toISOString();
     const apiKeyOverride = settings.aiApiKeyOverride || undefined;
@@ -322,7 +331,7 @@ function StudioInner() {
       }
 
       if (wantCartoonDemo) {
-        setStepText("Step 3/3: Scripting full lesson demo video...");
+        setStepText("Step 3/3: Directing animated demo video with SFX & pitched voice...");
         const res = await generateCartoonVideoAI({
           kind: "cartoon_video",
           topic,
@@ -335,8 +344,15 @@ function StudioInner() {
           sourceContext,
           apiKeyOverride,
         });
-        cartoonDoc = res.data;
-        saveCartoonVideo(res.data);
+        cartoonDoc = {
+          ...res.data,
+          themeId,
+          voicePitch: detected.voicePitch,
+          voiceRate: detected.voiceRate,
+          voiceLabel: detected.voiceLabel,
+          scenes: assignSceneTransitions(res.data.scenes),
+        };
+        saveCartoonVideo(cartoonDoc);
       }
 
       setBundle({
@@ -358,7 +374,7 @@ function StudioInner() {
     <div className="max-w-3xl space-y-8">
       <PageHeader
         title="Ask Turio"
-        subtitle="Type your lesson topic or upload photos of your notes to build your 3-step kit: Lesson Planning Guide, PPT Slide Deck, and Full Lesson Demo Video."
+        subtitle="Prompt-only teaching studio — describe any lesson or upload photos, and Turio automatically detects your topic, Canva classroom theme, and voice pitch to build your Lesson Guide, ready-made PPT, and optional Demo Video."
       />
 
       <form onSubmit={handleGenerate} className="space-y-6">
@@ -503,28 +519,42 @@ function StudioInner() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2 text-xs text-ink-muted">
-            <span className="mr-0.5">Try:</span>
+            <span className="mr-0.5">Try a prompt:</span>
             {STARTER_PROMPTS.map((s) => (
               <button
                 type="button"
                 key={s.label}
-                onClick={() => {
-                  setPrompt(s.prompt);
-                  setSubject(s.subject);
-                  setGradeLevel(s.grade);
-                  setTemplateId(s.template);
-                  setVideoAudience(
-                    ["Grade 1", "Grade 2", "Grade 3", "Grade 4", "Grade 5", "Grade 6"].includes(s.grade)
-                      ? "Elementary"
-                      : "High School"
-                  );
-                }}
+                onClick={() => setPrompt(s.prompt)}
                 className="rounded-full border border-border bg-surface-card px-3 py-1 font-medium text-ink-muted hover:border-primary/40 hover:text-primary transition cursor-pointer"
               >
                 {s.label}
               </button>
             ))}
           </div>
+
+          {/* Live Smart Prompt Recognition Strip */}
+          {prompt.trim().length > 4 && (
+            <div className="animate-fade-in rounded-xl border border-primary/20 bg-primary-soft/45 px-4 py-3 space-y-2">
+              <div className="flex items-center gap-1.5 text-xs font-semibold text-primary">
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>Turio automatically recognized from your prompt:</span>
+              </div>
+              <div className="flex flex-wrap gap-2 text-xs">
+                <Badge tone="primary">Topic: {detected.topic}</Badge>
+                <Badge tone="neutral">
+                  {detected.subject} · {detected.gradeLevel} ({detected.audience})
+                </Badge>
+                <Badge tone="accent">
+                  <Palette className="w-3 h-3" />
+                  <span>{detected.themeReason}</span>
+                </Badge>
+                <Badge tone="neutral">
+                  <Volume2 className="w-3 h-3" />
+                  <span>Voice: {detected.voiceLabel}</span>
+                </Badge>
+              </div>
+            </div>
+          )}
         </div>
 
         {/* Editable SourceBrief Review Card */}
@@ -628,14 +658,13 @@ function StudioInner() {
           </section>
         )}
 
-        {/* Outputs — 3-Step Core Scope */}
+        {/* Outputs — Prompt-Only 3-Step Kit + Bonus Demo Video Choice */}
         <div className="space-y-3 pt-4 border-t border-border">
-          <div className="text-xs font-medium text-ink">3-step lesson kit to prepare</div>
+          <div className="text-xs font-medium text-ink">What Turio will prepare for you</div>
           <div className="flex flex-wrap gap-2">
             {[
-              { label: "1. Lesson planning guide", on: wantPlan, toggle: () => setWantPlan((v) => !v) },
-              { label: "2. PPT slide deck", on: wantSlides, toggle: () => setWantSlides((v) => !v) },
-              { label: "3. Full lesson demo video", on: wantCartoonDemo, toggle: () => setWantCartoonDemo((v) => !v) },
+              { label: "1. Overall Lesson Guide", on: wantPlan, toggle: () => setWantPlan((v) => !v) },
+              { label: "2. Canva-Standard PPT", on: wantSlides, toggle: () => setWantSlides((v) => !v) },
             ].map((item) => (
               <button
                 type="button"
@@ -654,6 +683,35 @@ function StudioInner() {
               </button>
             ))}
           </div>
+
+          {/* Dedicated "With demo topic presentation" Bonus Choice Card */}
+          <label
+            className={cn(
+              "flex items-start gap-3 rounded-xl border p-3.5 transition cursor-pointer",
+              wantCartoonDemo
+                ? "border-primary bg-primary-soft/45"
+                : "border-border bg-surface-card hover:border-primary/35"
+            )}
+          >
+            <input
+              type="checkbox"
+              checked={wantCartoonDemo}
+              onChange={(e) => setWantCartoonDemo(e.target.checked)}
+              className="mt-1 accent-primary shrink-0"
+            />
+            <div className="space-y-0.5 flex-1">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink">
+                  <Clapperboard className="w-4 h-4 text-primary" />
+                  <span>With demo topic presentation</span>
+                </span>
+                <Badge tone="primary">Bonus Video</Badge>
+              </div>
+              <p className="text-xs text-ink-muted leading-relaxed">
+                Generates a full animated classroom video with smooth zoom-in, zoom-out, slide & fade transitions, sound effects, gentle background music, and voice pitching matched to your learners ({detected.voiceLabel}).
+              </p>
+            </div>
+          </label>
         </div>
 
         {/* Simple Details Grid */}

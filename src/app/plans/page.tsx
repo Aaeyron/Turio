@@ -51,14 +51,14 @@ export default function PlansPage() {
     <div className="space-y-10">
       <PageHeader
         title="Lesson planning guide"
-        subtitle="Step 1 of 3 — Guided DepEd & CHED lesson planning for future educators. Structure your objectives and pacing, then turn your plan into PPT slides."
+        subtitle="Step 1 of 3 — Prompt-generated DepEd & CHED overall lesson guides for teachers and student-teachers. Explore ready examples below or prompt Turio for a new topic."
         action={
           <Link
-            href="/plans/new"
+            href="/studio"
             className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-primary px-4 text-sm font-medium text-on-primary hover:bg-primary-hover transition"
           >
             <Plus className="w-4 h-4" />
-            <span>New lesson guide</span>
+            <span>Prompt a new lesson guide</span>
           </Link>
         }
       />

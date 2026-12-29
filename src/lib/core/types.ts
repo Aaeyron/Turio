@@ -231,6 +231,7 @@ export interface SourceBrief {
 export type CartoonMood = "wave" | "explain" | "think" | "point" | "celebrate" | "curious";
 export type CartoonBackdrop = "forest_classroom" | "warm_chalkboard" | "notebook_desk" | "sunny_meadow";
 export type CartoonProp = "book" | "pencil" | "bulb" | "leaf" | "star" | "chart" | "heart" | "question";
+export type VideoTransition = "zoom_in" | "zoom_out" | "slide_left" | "slide_up" | "fade";
 
 export interface CartoonScene {
   id: string;
@@ -239,6 +240,7 @@ export interface CartoonScene {
   durationSeconds: number;
   mood: CartoonMood;
   backdrop: CartoonBackdrop;
+  transition?: VideoTransition;
   narration: string;
   captionText: string;
   boardText?: string;
@@ -252,6 +254,10 @@ export interface CartoonVideoPlan {
   aspectRatio: "9:16" | "16:9";
   title: string;
   topic: string;
+  themeId?: SlideThemeId;
+  voicePitch?: number;
+  voiceRate?: number;
+  voiceLabel?: string;
   scenes: CartoonScene[];
   totalSeconds: number;
   createdAt: string;

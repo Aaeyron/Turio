@@ -91,23 +91,35 @@ function NewPlanFormInner() {
         <div className="space-y-2">
           <FieldLabel>Template</FieldLabel>
           <div className="flex flex-wrap gap-2">
-            {LESSON_TEMPLATES.map((t) => (
+            {LESSON_TEMPLATES.map((t, idx) => (
               <button
                 type="button"
                 key={t.id}
                 aria-pressed={templateId === t.id}
                 onClick={() => setTemplateId(t.id)}
+                style={{ animationDelay: `${idx * 35}ms` }}
                 className={cn(
-                  "h-9 rounded-lg border px-3 text-xs font-medium transition cursor-pointer",
+                  "demo-card-in inline-flex items-center gap-1.5 h-9 rounded-lg border px-3 text-xs font-medium transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.97] cursor-pointer",
                   templateId === t.id
                     ? "border-primary bg-primary-soft text-primary"
-                    : "border-border bg-surface text-ink-muted hover:text-ink"
+                    : "border-border bg-surface text-ink-muted hover:border-primary/40 hover:text-ink"
                 )}
               >
-                {t.shortName}
+                {templateId === t.id && (
+                  <span aria-hidden="true" className="demo-sparkle h-1.5 w-1.5 rounded-full bg-primary" />
+                )}
+                <span>{t.shortName}</span>
               </button>
             ))}
           </div>
+          {(() => {
+            const activeTpl = LESSON_TEMPLATES.find((t) => t.id === templateId);
+            return activeTpl ? (
+              <p key={activeTpl.id} className="animate-fade-in text-xs text-ink-muted">
+                <strong className="text-ink">{activeTpl.name}:</strong> {activeTpl.description}
+              </p>
+            ) : null;
+          })()}
         </div>
 
         <div>

@@ -65,13 +65,22 @@ function SlidesPageInner() {
   return (
     <div className="space-y-8">
       <PageHeader
-        title="PPT slide decks"
-        subtitle="Step 2 of 3 — Turn your lesson planning guide into editable classroom slides (.PPTX & .PDF), then build your full demo video."
+        title="Canva-standard PPT decks"
+        subtitle="Step 2 of 3 — Ready-made, joyful classroom presentations engineered for Filipino Elementary & High School learners. Preview examples below or prompt Turio for your lesson."
         action={
-          <Button onClick={() => setShowForm((v) => !v)}>
-            {showForm ? <X className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
-            <span>{showForm ? "Close" : "New PPT deck"}</span>
-          </Button>
+          <div className="flex flex-wrap items-center gap-2">
+            <Link
+              href="/studio"
+              className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-primary px-4 text-sm font-medium text-on-primary hover:bg-primary-hover transition"
+            >
+              <Plus className="w-4 h-4" />
+              <span>Prompt a new PPT</span>
+            </Link>
+            <Button variant="secondary" onClick={() => setShowForm((v) => !v)}>
+              {showForm ? <X className="w-4 h-4" /> : null}
+              <span>{showForm ? "Close quick generator" : "Quick PPT from plan"}</span>
+            </Button>
+          </div>
         }
       />
 

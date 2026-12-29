@@ -12,7 +12,7 @@ mark the old one as replaced.
 | AI level | L2 (structured prompt generation with server template fallback) | `/api/generate` calls Gemini when configured; falls back to server template engine |
 | Data | personal (optional profile & drafts, student survey) | Online workspace with planned direct PostgreSQL backend (`db/schema.sql`) |
 | Scale | demo / real users (pilot testing with Education students) | Startup prototype evaluated via ISO/IEC 25010 survey |
-| Size of this request | feature (3-step scope focus) | Narrow active UX to Lesson Planning Guide → PPT Slide Deck → Full Lesson Demo Video; defer extra studios to Later |
+| Size of this request | feature (prompt-only UX + Canva PPT & animated video standard) | Remove manual editors; focus on smart prompt recognition, Canva-standard PPTs, read-only Lesson Guides, and optional animated demo video with SFX, BGM & voice pitch |
 
 ## Decision log
 
@@ -106,6 +106,15 @@ mark the old one as replaced.
 - **Why:** Explicit founder direction to nail the core 3-step teaching prep loop before adding extra features.
 - **Evidence:** `scope-guard` approved with cuts; typecheck, production build, and UI review verified.
 - **Revisit when:** Future educators validate the 3-step Lesson Plan → PPT → Full Demo Video flow and request rehearsal scripts or survey tools.
+- **Status:** active
+
+### D-011: Prompt-Only Product Experience, Canva-Standard PPTs, & Animated Sound-Synced Demo Video
+- **Date:** 2026-12-29
+- **Chosen:** Transition YourFriendlyTurio to a **prompt-only** workflow (removing manual form/slide editing controls). Turio automatically recognizes **topic, subject, Philippine grade level (Elementary vs High School), Canva-inspired design theme, and voiceover pitch** directly from the user's prompt. Outputs are publication-ready and read-only (view, present, watch, export, or re-prompt): (1) Overall DepEd/CHED **Lesson Planning Guide**, (2) **Canva-inspired ready-made PPT** tailored for Filipino children/students, and (3) optional **"With demo topic presentation"** full video featuring **zoom-in, zoom-out, slide, and fade** animations synchronized with **Web Audio API transition SFX, soft background music (BGM), and prompt-pitched voiceover**.
+- **Simpler option rejected:** Keeping manual input boxes on every lesson section and slide contradicts the prompt-only product direction and adds UI clutter.
+- **Why:** Explicit founder direction — Turio should enforce a consistent Canva-grade design and animation standard automatically from prompts, with rich frontend examples ready for live review before any commit.
+- **Evidence:** Pending user live review on `http://localhost:3000` before commit/push.
+- **Revisit when:** User reviews live examples and decides whether to commit or adjust.
 - **Status:** active
 
 ## Gate log

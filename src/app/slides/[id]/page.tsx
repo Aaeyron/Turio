@@ -3,120 +3,117 @@
 import React, { use, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, Save, Play, Plus, Trash2, ArrowUp, ArrowDown, Copy, X, ChevronLeft, ChevronRight, Clapperboard, Loader2 } from "lucide-react";
+import {
+  ArrowLeft,
+  ChevronLeft,
+  ChevronRight,
+  Clapperboard,
+  Loader2,
+  MessageSquareText,
+  Play,
+  Sparkles,
+  X,
+} from "lucide-react";
 import { ExportMenu } from "@/components/workspace/ExportMenu";
 import { SlideCanvas } from "@/components/workspace/SlideCanvas";
-import { Button, FieldLabel, fieldBaseClass } from "@/components/ui";
+import { Badge, Button, SurfacePanel } from "@/components/ui";
 import { useWorkspace } from "@/context/WorkspaceContext";
 import { useToast } from "@/components/providers/ToastProvider";
 import { generateCartoonVideoAI } from "@/lib/ai/ai-client";
+import { analyzePrompt, assignSceneTransitions } from "@/lib/core/prompt-analyzer";
 import { saveCartoonVideo } from "@/lib/storage/cartoon-store";
 import { SLIDE_THEMES } from "@/lib/core/templates";
-import type { PresentationDoc, SlideItem, SlideLayout } from "@/lib/core/types";
-import { cn, createId } from "@/lib/core/utils";
+import type { PresentationDoc, SlideThemeId } from "@/lib/core/types";
+import { cn } from "@/lib/core/utils";
 
-const LAYOUTS: { id: SlideLayout; label: string }[] = [
-  { id: "title", label: "Title" },
-  { id: "objectives", label: "Objectives" },
-  { id: "bullets", label: "Bullets" },
-  { id: "two_column", label: "Two column" },
-  { id: "activity", label: "Activity" },
-  { id: "quiz", label: "Quiz" },
-  { id: "summary", label: "Summary" },
-];
-
-export default function SlideEditorPage({ params }: { params: Promise<{ id: string }> }) {
+/**
+ * Prompt-only, Canva-Standard PPT Showcase Viewer.
+ * No manual slide editing inputs — review every slide in Canva classroom quality,
+ * preview themes, present full-screen, export .PPTX/.PDF, or launch the Bonus Demo Video.
+ */
+export default function SlideShowcasePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
   const router = useRouter();
-  const { ready, getDocumentById, saveDocument, settings } = useWorkspace();
+  const { ready, getDocumentById, settings } = useWorkspace();
   const { notify } = useToast();
 
   const existing = getDocumentById(id);
-  const [draft, setDraft] = useState<PresentationDoc | null>(null);
   const [activeIdx, setActiveIdx] = useState(0);
-  const [dirty, setDirty] = useState(false);
+  const [previewTheme, setPreviewTheme] = useState<SlideThemeId | null>(null);
   const [presenting, setPresenting] = useState(false);
   const [makingVideo, setMakingVideo] = useState(false);
 
-  useEffect(() => {
-    if (existing && existing.type === "presentation" && !draft) setDraft(structuredClone(existing));
-  }, [existing, draft]);
+  const deck = existing && existing.type === "presentation" ? (existing as PresentationDoc) : null;
+  const slides = deck?.content.slides ?? [];
+  const safeIdx = Math.min(activeIdx, Math.max(0, slides.length - 1));
 
-  if (!ready) return <div className="py-12 text-sm text-ink-muted">Loading...</div>;
-  if (!draft) {
+  // Keyboard navigation in presentation mode
+  useEffect(() => {
+    if (!presenting) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "ArrowRight" || e.key === " ") {
+        e.preventDefault();
+        setActiveIdx((i) => Math.min(slides.length - 1, i + 1));
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        setActiveIdx((i) => Math.max(0, i - 1));
+      } else if (e.key === "Escape") {
+        setPresenting(false);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [presenting, slides.length]);
+
+  if (!ready) return <div className="py-12 text-sm text-ink-muted">Loading Canva PPT deck...</div>;
+  if (!deck) {
     return (
       <div className="py-16 text-center space-y-2">
-        <h2 className="text-lg font-semibold text-ink">Presentation not found</h2>
-        <Link href="/slides" className="text-sm font-medium text-primary hover:underline">Back to slide decks</Link>
+        <h2 className="text-lg font-semibold text-ink">PPT deck not found</h2>
+        <Link href="/slides" className="text-sm font-medium text-primary hover:underline">
+          Back to Canva PPT decks
+        </Link>
       </div>
     );
   }
 
-  const slides = draft.content.slides;
-  const safeIdx = Math.min(activeIdx, Math.max(0, slides.length - 1));
+  const activeThemeId: SlideThemeId = previewTheme ?? deck.content.themeId;
   const current = slides[safeIdx];
-
-  const patchDraft = (fn: (prev: PresentationDoc) => PresentationDoc) => { setDraft((p) => (p ? fn(p) : p)); setDirty(true); };
-  const patchSlide = (patch: Partial<SlideItem>) => {
-    patchDraft((prev) => {
-      const next = [...prev.content.slides];
-      next[safeIdx] = { ...next[safeIdx], ...patch };
-      return { ...prev, content: { ...prev.content, slides: next } };
-    });
-  };
-
-  const addSlide = () => {
-    const newSlide: SlideItem = { id: createId("sl"), layout: "bullets", title: "New slide", subtitle: "", bullets: ["Key point 1", "Key point 2"], speakerNotes: "", durationSeconds: 120 };
-    patchDraft((prev) => ({ ...prev, content: { ...prev.content, slides: [...prev.content.slides.slice(0, safeIdx + 1), newSlide, ...prev.content.slides.slice(safeIdx + 1)] } }));
-    setActiveIdx(safeIdx + 1);
-  };
-
-  const duplicateSlide = () => {
-    const copy: SlideItem = { ...structuredClone(current), id: createId("sl") };
-    patchDraft((prev) => ({ ...prev, content: { ...prev.content, slides: [...prev.content.slides.slice(0, safeIdx + 1), copy, ...prev.content.slides.slice(safeIdx + 1)] } }));
-    setActiveIdx(safeIdx + 1);
-  };
-
-  const moveSlide = (dir: -1 | 1) => {
-    const target = safeIdx + dir;
-    if (target < 0 || target >= slides.length) return;
-    patchDraft((prev) => {
-      const next = [...prev.content.slides];
-      const [moved] = next.splice(safeIdx, 1);
-      next.splice(target, 0, moved);
-      return { ...prev, content: { ...prev.content, slides: next } };
-    });
-    setActiveIdx(target);
-  };
-
-  const deleteSlide = () => {
-    if (slides.length <= 1) { notify("Keep at least 1 slide.", "warning"); return; }
-    patchDraft((prev) => ({ ...prev, content: { ...prev.content, slides: prev.content.slides.filter((_, i) => i !== safeIdx) } }));
-    setActiveIdx(Math.max(0, safeIdx - 1));
-  };
+  const exportDoc: PresentationDoc =
+    previewTheme && previewTheme !== deck.content.themeId
+      ? { ...deck, content: { ...deck.content, themeId: previewTheme } }
+      : deck;
 
   const handleMakeDemoVideo = async () => {
     setMakingVideo(true);
     try {
-      const cleanTopic = draft.title.replace(/deck|—\s*slides/gi, "").trim();
-      const audience = /^Grade\s*[1-6]\b/i.test(draft.content.gradeLevel) ? "Elementary" : "High School";
+      const cleanTopic = deck.title.replace(/deck|canva ppt|—\s*slides/gi, "").trim();
+      const analysis = analyzePrompt(`${cleanTopic} ${deck.content.subject} ${deck.content.gradeLevel}`);
       const slideOutline = slides
         .map((s, idx) => `Slide ${idx + 1} (${s.title}): ${s.bullets.slice(0, 3).join("; ")}`)
         .join("\n");
       const res = await generateCartoonVideoAI({
         kind: "cartoon_video",
         topic: cleanTopic,
-        subject: draft.content.subject,
-        gradeLevel: draft.content.gradeLevel,
-        audience,
-        language: draft.content.language,
+        subject: deck.content.subject,
+        gradeLevel: deck.content.gradeLevel,
+        audience: analysis.audience,
+        language: deck.content.language,
         videoKind: "overall_demo",
         sourceContext: `PPT Slide Outline:\n${slideOutline}`,
         apiKeyOverride: settings.aiApiKeyOverride || undefined,
       });
-      saveCartoonVideo(res.data);
-      notify("Full lesson demo video created from your PPT!");
-      router.push(`/videos?id=${encodeURIComponent(res.data.id)}`);
+      const enriched = {
+        ...res.data,
+        themeId: activeThemeId,
+        voicePitch: analysis.voicePitch,
+        voiceRate: analysis.voiceRate,
+        voiceLabel: analysis.voiceLabel,
+        scenes: assignSceneTransitions(res.data.scenes),
+      };
+      saveCartoonVideo(enriched);
+      notify("Bonus demo topic presentation video is ready!");
+      router.push(`/videos?id=${encodeURIComponent(enriched.id)}`);
     } finally {
       setMakingVideo(false);
     }
@@ -124,43 +121,59 @@ export default function SlideEditorPage({ params }: { params: Promise<{ id: stri
 
   return (
     <div className="space-y-6">
+      {/* Header Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-border">
         <div className="flex items-center gap-3 min-w-0 flex-1">
-          <Link href="/slides" className="text-ink-muted hover:text-ink" aria-label="Back to slides">
-            <ArrowLeft className="w-4 h-4" />
+          <Link
+            href="/slides"
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border bg-surface-card px-3 text-xs font-medium text-ink-muted hover:text-ink transition shrink-0"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>Decks</span>
           </Link>
-          <input
-            aria-label="Presentation title"
-            value={draft.title}
-            onChange={(e) => patchDraft((p) => ({ ...p, title: e.target.value }))}
-            className="text-xl font-bold tracking-[-0.02em] text-ink bg-transparent focus:outline-none min-w-0 flex-1"
-          />
+          <div className="min-w-0">
+            <h1 className="text-lg sm:text-xl font-bold tracking-[-0.02em] text-ink truncate">
+              {deck.title}
+            </h1>
+            <p className="text-xs text-ink-muted">
+              {deck.content.subject} · {deck.content.gradeLevel} · {slides.length} Canva-standard slides
+            </p>
+          </div>
         </div>
+
         <div className="flex flex-wrap items-center gap-2">
           <Button variant="secondary" size="sm" onClick={() => setPresenting(true)}>
-            <Play className="w-3.5 h-3.5 fill-current" /> <span>Present</span>
+            <Play className="w-3.5 h-3.5 fill-current" />
+            <span>Present</span>
           </Button>
           <Button variant="primary" size="sm" onClick={handleMakeDemoVideo} disabled={makingVideo}>
-            {makingVideo ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Clapperboard className="w-3.5 h-3.5" />}
-            <span>Next: Demo Video</span>
+            {makingVideo ? (
+              <Loader2 className="w-3.5 h-3.5 animate-spin" />
+            ) : (
+              <Clapperboard className="w-3.5 h-3.5" />
+            )}
+            <span>With Demo Video</span>
           </Button>
-          <Button variant={dirty ? "danger" : "secondary"} size="sm" onClick={async () => { await saveDocument(draft); setDirty(false); }}>
-            <Save className="w-3.5 h-3.5" /> <span>Save</span>
-          </Button>
-          <ExportMenu doc={draft} />
+          <ExportMenu doc={exportDoc} />
         </div>
       </div>
 
-      {/* Theme Strip */}
+      {/* Canva Theme Preview Bar */}
       <div className="flex items-center gap-2 overflow-x-auto pb-1">
-        <span className="text-xs text-ink-muted mr-1 shrink-0">Slide theme:</span>
+        <span className="text-xs font-medium text-ink-muted mr-1 shrink-0">
+          Canva classroom theme:
+        </span>
         {SLIDE_THEMES.map((t) => (
           <button
-            type="button" key={t.id} aria-pressed={draft.content.themeId === t.id}
-            onClick={() => patchDraft((p) => ({ ...p, content: { ...p.content, themeId: t.id } }))}
+            type="button"
+            key={t.id}
+            aria-pressed={activeThemeId === t.id}
+            onClick={() => setPreviewTheme(t.id)}
             className={cn(
-              "inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md border px-2.5 text-xs font-medium cursor-pointer",
-              draft.content.themeId === t.id ? "border-primary bg-primary-soft text-primary" : "border-border text-ink-muted hover:text-ink"
+              "inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium cursor-pointer transition",
+              activeThemeId === t.id
+                ? "border-primary bg-primary-soft text-primary"
+                : "border-border bg-surface-card text-ink-muted hover:text-ink"
             )}
           >
             <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: t.primary }} />
@@ -169,101 +182,174 @@ export default function SlideEditorPage({ params }: { params: Promise<{ id: stri
         ))}
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      {/* Main Presentation Stage + Filmstrip */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        {/* Slide Filmstrip */}
         <div className="lg:col-span-3 space-y-2 order-2 lg:order-1">
           <div className="flex items-center justify-between pb-1">
-            <span className="text-xs font-medium text-ink-muted">Slides ({slides.length})</span>
-            <button type="button" onClick={addSlide} className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline cursor-pointer">
-              <Plus className="w-3.5 h-3.5" /> Add
-            </button>
+            <span className="text-xs font-semibold text-ink-muted">
+              Slide deck ({slides.length})
+            </span>
+            <Badge tone="primary">Ready-made</Badge>
           </div>
-          <div className="flex lg:flex-col gap-2 overflow-x-auto lg:overflow-y-auto lg:max-h-[580px] pb-2">
+          <div className="flex lg:flex-col gap-2 overflow-x-auto lg:overflow-y-auto lg:max-h-[560px] pb-2">
             {slides.map((sl, i) => (
               <button
-                type="button" key={sl.id} onClick={() => setActiveIdx(i)}
+                type="button"
+                key={sl.id}
+                onClick={() => setActiveIdx(i)}
                 className={cn(
-                  "min-w-[140px] lg:min-w-0 shrink-0 rounded-lg border p-1.5 text-left transition cursor-pointer",
-                  i === safeIdx ? "border-primary bg-primary-soft/50" : "border-border hover:bg-surface-muted"
+                  "min-w-[148px] lg:min-w-0 shrink-0 rounded-xl border p-1.5 text-left transition cursor-pointer",
+                  i === safeIdx
+                    ? "border-primary bg-primary-soft/50"
+                    : "border-border bg-surface-card hover:bg-surface-muted"
                 )}
               >
-                <div className="text-[11px] font-medium text-ink-muted px-1 mb-1">{i + 1}. {sl.title}</div>
-                <SlideCanvas slide={sl} themeId={draft.content.themeId} index={i} total={slides.length} subject={draft.content.subject} gradeLevel={draft.content.gradeLevel} deckTitle={draft.title} compact />
+                <div className="text-[11px] font-semibold text-ink px-1 mb-1 truncate">
+                  {i + 1}. {sl.title}
+                </div>
+                <SlideCanvas
+                  slide={sl}
+                  themeId={activeThemeId}
+                  index={i}
+                  total={slides.length}
+                  subject={deck.content.subject}
+                  gradeLevel={deck.content.gradeLevel}
+                  deckTitle={deck.title}
+                  compact
+                />
               </button>
             ))}
           </div>
         </div>
 
-        <div className="lg:col-span-9 space-y-6 order-1 lg:order-2">
+        {/* Active Canva Slide Stage */}
+        <div className="lg:col-span-9 space-y-4 order-1 lg:order-2">
           {current && (
             <>
-              <SlideCanvas slide={current} themeId={draft.content.themeId} index={safeIdx} total={slides.length} subject={draft.content.subject} gradeLevel={draft.content.gradeLevel} deckTitle={draft.title} />
+              <SlideCanvas
+                slide={current}
+                themeId={activeThemeId}
+                index={safeIdx}
+                total={slides.length}
+                subject={deck.content.subject}
+                gradeLevel={deck.content.gradeLevel}
+                deckTitle={deck.title}
+              />
 
-              <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-border">
-                <div className="flex items-center gap-1">
-                  <button type="button" onClick={() => moveSlide(-1)} disabled={safeIdx === 0} className="h-8 w-8 flex items-center justify-center rounded-md border border-border text-ink disabled:opacity-35 cursor-pointer" aria-label="Move up"><ArrowUp className="w-3.5 h-3.5" /></button>
-                  <button type="button" onClick={() => moveSlide(1)} disabled={safeIdx === slides.length - 1} className="h-8 w-8 flex items-center justify-center rounded-md border border-border text-ink disabled:opacity-35 cursor-pointer" aria-label="Move down"><ArrowDown className="w-3.5 h-3.5" /></button>
-                  <button type="button" onClick={duplicateSlide} className="h-8 w-8 flex items-center justify-center rounded-md border border-border text-ink cursor-pointer" aria-label="Duplicate"><Copy className="w-3.5 h-3.5" /></button>
-                  <button type="button" onClick={deleteSlide} className="h-8 w-8 flex items-center justify-center rounded-md border border-border text-ink-muted hover:text-accent cursor-pointer" aria-label="Delete"><Trash2 className="w-3.5 h-3.5" /></button>
+              {/* Slide Prev / Next Controls */}
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-medium text-ink-muted tabular-nums">
+                  Slide {safeIdx + 1} of {slides.length} · Layout: {current.layout.replace("_", " ")}
+                </span>
+                <div className="flex items-center gap-2">
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    disabled={safeIdx === 0}
+                    onClick={() => setActiveIdx((i) => Math.max(0, i - 1))}
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                    <span>Prev</span>
+                  </Button>
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    disabled={safeIdx === slides.length - 1}
+                    onClick={() => setActiveIdx((i) => Math.min(slides.length - 1, i + 1))}
+                  >
+                    <span>Next</span>
+                    <ChevronRight className="w-4 h-4" />
+                  </Button>
                 </div>
-                <select
-                  aria-label="Slide layout"
-                  value={current.layout}
-                  onChange={(e) => {
-                    const l = e.target.value as SlideLayout;
-                    patchSlide({ layout: l, rightColumn: l === "two_column" && !current.rightColumn ? ["Right column point 1"] : current.rightColumn });
-                  }}
-                  className="h-9 rounded-lg border border-border bg-surface px-3 text-xs font-medium text-ink"
-                >
-                  {LAYOUTS.map((l) => <option key={l.id} value={l.id}>Layout: {l.label}</option>)}
-                </select>
               </div>
 
-              <div className="space-y-4">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <FieldLabel htmlFor="sl-t">Title</FieldLabel>
-                    <input id="sl-t" value={current.title} onChange={(e) => patchSlide({ title: e.target.value })} className={fieldBaseClass} />
+              {/* Teacher Speaking Cue Card (Read-Only) */}
+              {current.speakerNotes && (
+                <SurfacePanel className="p-4 flex items-start gap-3">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary-soft text-primary">
+                    <MessageSquareText className="w-4 h-4" />
+                  </span>
+                  <div className="space-y-0.5">
+                    <p className="text-xs font-semibold text-ink">
+                      Teacher speaking cue (included in .PPTX notes)
+                    </p>
+                    <p className="text-sm text-ink-muted leading-relaxed">
+                      {current.speakerNotes}
+                    </p>
                   </div>
-                  <div>
-                    <FieldLabel htmlFor="sl-s">Subtitle</FieldLabel>
-                    <input id="sl-s" value={current.subtitle ?? ""} onChange={(e) => patchSlide({ subtitle: e.target.value })} className={fieldBaseClass} />
-                  </div>
-                </div>
-                <div className={cn("grid gap-4", current.layout === "two_column" ? "sm:grid-cols-2" : "grid-cols-1")}>
-                  <div>
-                    <FieldLabel htmlFor="sl-b">{current.layout === "two_column" ? "Left column (1 per line)" : "Bullets (1 per line)"}</FieldLabel>
-                    <textarea id="sl-b" rows={4} value={current.bullets.join("\n")} onChange={(e) => patchSlide({ bullets: e.target.value.split("\n") })} className={fieldBaseClass} />
-                  </div>
-                  {current.layout === "two_column" && (
-                    <div>
-                      <FieldLabel htmlFor="sl-r">Right column (1 per line)</FieldLabel>
-                      <textarea id="sl-r" rows={4} value={(current.rightColumn ?? []).join("\n")} onChange={(e) => patchSlide({ rightColumn: e.target.value.split("\n") })} className={fieldBaseClass} />
-                    </div>
-                  )}
-                </div>
-                <div>
-                  <FieldLabel htmlFor="sl-n">Speaker notes (saved into PPTX)</FieldLabel>
-                  <textarea id="sl-n" rows={2} value={current.speakerNotes} onChange={(e) => patchSlide({ speakerNotes: e.target.value })} className={fieldBaseClass} />
-                </div>
+                </SurfacePanel>
+              )}
+
+              {/* Prompt-Only Re-prompt Strip */}
+              <div className="rounded-xl border border-primary/20 bg-primary-soft/45 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                <p className="text-xs text-ink">
+                  Want a different theme, grade level, or slide focus? Prompt Turio directly.
+                </p>
+                <Link
+                  href={`/studio?q=${encodeURIComponent(`I need a Canva PPT for ${deck.content.gradeLevel} ${deck.content.subject}: ${deck.title.replace(/—.*$/, "").trim()}`)}`}
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline"
+                >
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>Re-prompt Turio</span>
+                </Link>
               </div>
             </>
           )}
         </div>
       </div>
 
+      {/* Full-Screen Classroom Present Mode */}
       {presenting && current && (
-        <div role="dialog" aria-modal="true" aria-label="Presentation mode" className="fixed inset-0 z-50 bg-black/95 flex flex-col items-center justify-center p-4 sm:p-8">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Presentation mode"
+          className="fixed inset-0 z-50 bg-black/95 flex flex-col items-center justify-center p-4 sm:p-8"
+        >
           <div className="w-full max-w-5xl flex items-center justify-between text-white mb-4">
-            <span className="text-xs font-medium opacity-80">{draft.title} — {safeIdx + 1} / {slides.length}</span>
-            <button type="button" onClick={() => setPresenting(false)} className="h-9 w-9 flex items-center justify-center rounded-lg bg-white/15 hover:bg-white/25 cursor-pointer" aria-label="Close"><X className="w-4 h-4" /></button>
+            <span className="text-xs font-medium opacity-80">
+              {deck.title} — {safeIdx + 1} / {slides.length} (Use ← / → keys)
+            </span>
+            <button
+              type="button"
+              onClick={() => setPresenting(false)}
+              className="h-9 w-9 flex items-center justify-center rounded-lg bg-white/15 hover:bg-white/25 cursor-pointer"
+              aria-label="Close presentation"
+            >
+              <X className="w-4 h-4" />
+            </button>
           </div>
           <div className="w-full max-w-5xl">
-            <SlideCanvas slide={current} themeId={draft.content.themeId} index={safeIdx} total={slides.length} subject={draft.content.subject} gradeLevel={draft.content.gradeLevel} deckTitle={draft.title} />
+            <SlideCanvas
+              slide={current}
+              themeId={activeThemeId}
+              index={safeIdx}
+              total={slides.length}
+              subject={deck.content.subject}
+              gradeLevel={deck.content.gradeLevel}
+              deckTitle={deck.title}
+            />
           </div>
-          {current.speakerNotes && <p className="mt-4 max-w-3xl text-xs sm:text-sm text-white/80 text-center">{current.speakerNotes}</p>}
+          {current.speakerNotes && (
+            <p className="mt-4 max-w-3xl text-xs sm:text-sm text-white/80 text-center">
+              {current.speakerNotes}
+            </p>
+          )}
           <div className="mt-5 flex items-center gap-3">
-            <Button variant="secondary" disabled={safeIdx === 0} onClick={() => setActiveIdx((i) => Math.max(0, i - 1))}><ChevronLeft className="w-4 h-4" /> Prev</Button>
-            <Button disabled={safeIdx === slides.length - 1} onClick={() => setActiveIdx((i) => Math.min(slides.length - 1, i + 1))}>Next <ChevronRight className="w-4 h-4" /></Button>
+            <Button
+              variant="secondary"
+              disabled={safeIdx === 0}
+              onClick={() => setActiveIdx((i) => Math.max(0, i - 1))}
+            >
+              <ChevronLeft className="w-4 h-4" /> Prev
+            </Button>
+            <Button
+              disabled={safeIdx === slides.length - 1}
+              onClick={() => setActiveIdx((i) => Math.min(slides.length - 1, i + 1))}
+            >
+              Next <ChevronRight className="w-4 h-4" />
+            </Button>
           </div>
         </div>
       )}

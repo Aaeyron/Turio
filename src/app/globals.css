@@ -129,6 +129,62 @@ a:focus-visible {
   100% { opacity: 1; transform: translateY(0) scale(1); }
 }
 
+/* ── Product demo & template ambient animations (GPU-composited) ── */
+
+@keyframes demo-drift-slow {
+  0% { transform: translateX(-14px); }
+  50% { transform: translateX(18px); }
+  100% { transform: translateX(-14px); }
+}
+
+@keyframes demo-drift-reverse {
+  0% { transform: translateX(16px); }
+  50% { transform: translateX(-16px); }
+  100% { transform: translateX(16px); }
+}
+
+@keyframes demo-float-soft {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-7px) rotate(2deg); }
+}
+
+@keyframes demo-sway {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3.5deg); }
+}
+
+@keyframes demo-sparkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.8); }
+  50% { opacity: 0.95; transform: scale(1.18); }
+}
+
+@keyframes demo-card-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes demo-progress-bar {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes demo-chalk-draw {
+  0% { transform: scaleX(0); opacity: 0.35; }
+  45%, 100% { transform: scaleX(1); opacity: 0.85; }
+}
+
+@keyframes demo-turio-talk {
+  0%, 100% { transform: translateY(0) rotate(0deg) scale(1, 1); }
+  25% { transform: translateY(-6px) rotate(-1.5deg) scale(0.985, 1.02); }
+  55% { transform: translateY(0) rotate(1.2deg) scale(1.02, 0.985); }
+  80% { transform: translateY(-3px) rotate(0deg) scale(1, 1); }
+}
+
+@keyframes demo-hill-breathe {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
 .animate-fade-in {
   animation: fade-in 200ms ease-out forwards;
 }
@@ -167,6 +223,117 @@ a:focus-visible {
   animation: turio-bubble-pop 320ms cubic-bezier(0.22, 1, 0.36, 1) 140ms both;
 }
 
+.demo-drift-slow {
+  animation: demo-drift-slow 12s ease-in-out infinite;
+}
+
+.demo-drift-reverse {
+  animation: demo-drift-reverse 15s ease-in-out infinite;
+}
+
+.demo-float-soft {
+  animation: demo-float-soft 3.4s ease-in-out infinite;
+}
+
+.demo-float-delayed {
+  animation: demo-float-soft 4.1s ease-in-out 0.9s infinite;
+}
+
+.demo-sway {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  animation: demo-sway 4.4s ease-in-out infinite;
+}
+
+.demo-sway-right {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  animation: demo-sway 5.1s ease-in-out 0.7s infinite;
+}
+
+.demo-sparkle {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: demo-sparkle 2.8s ease-in-out infinite;
+}
+
+.demo-sparkle-delayed {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: demo-sparkle 3.3s ease-in-out 1.1s infinite;
+}
+
+.demo-card-in {
+  animation: demo-card-in 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.demo-progress-bar {
+  transform-origin: left center;
+  animation-name: demo-progress-bar;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+.demo-chalk-draw {
+  transform-origin: left center;
+  animation: demo-chalk-draw 1100ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.demo-turio-talk {
+  animation: demo-turio-talk 1.6s ease-in-out infinite;
+}
+
+.demo-hill-breathe {
+  animation: demo-hill-breathe 6s ease-in-out infinite;
+}
+
+/* ── Cinematic Demo Video Scene Transitions (zoom-in, zoom-out, slide, fade) ── */
+
+@keyframes video-zoom-in {
+  0% { opacity: 0; transform: scale(0.84); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes video-zoom-out {
+  0% { opacity: 0; transform: scale(1.13); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes video-slide-left {
+  0% { opacity: 0; transform: translateX(48px) scale(0.98); }
+  100% { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+@keyframes video-slide-up {
+  0% { opacity: 0; transform: translateY(36px) scale(0.97); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes video-fade {
+  0% { opacity: 0; transform: scale(0.97); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.video-anim-zoom_in {
+  animation: video-zoom-in 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.video-anim-zoom_out {
+  animation: video-zoom-out 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.video-anim-slide_left {
+  animation: video-slide-left 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.video-anim-slide_up {
+  animation: video-slide-up 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.video-anim-fade {
+  animation: video-fade 620ms ease-out both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-fade-in,
   .turio-hop-in,
@@ -175,7 +342,25 @@ a:focus-visible {
   .turio-wing-wave,
   .turio-sprout-sway,
   .turio-eyelid,
-  .turio-bubble-pop {
+  .turio-bubble-pop,
+  .demo-drift-slow,
+  .demo-drift-reverse,
+  .demo-float-soft,
+  .demo-float-delayed,
+  .demo-sway,
+  .demo-sway-right,
+  .demo-sparkle,
+  .demo-sparkle-delayed,
+  .demo-card-in,
+  .demo-progress-bar,
+  .demo-chalk-draw,
+  .demo-turio-talk,
+  .demo-hill-breathe,
+  .video-anim-zoom_in,
+  .video-anim-zoom_out,
+  .video-anim-slide_left,
+  .video-anim-slide_up,
+  .video-anim-fade {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;

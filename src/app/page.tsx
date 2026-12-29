@@ -23,6 +23,7 @@ export default function HomePage() {
   const router = useRouter();
   const { ready, documents, settings, isBrowserOnline } = useWorkspace();
   const [quickPrompt, setQuickPrompt] = useState("");
+  const [withDemoVideo, setWithDemoVideo] = useState(true);
   const [videoCount, setVideoCount] = useState(0);
 
   useEffect(() => {
@@ -52,6 +53,7 @@ export default function HomePage() {
     e.preventDefault();
     const params = new URLSearchParams();
     if (quickPrompt.trim()) params.set("q", quickPrompt.trim());
+    if (withDemoVideo) params.set("videos", "1");
     router.push(`/studio${params.toString() ? `?${params.toString()}` : ""}`);
   };
 
@@ -68,8 +70,9 @@ export default function HomePage() {
               {!isBrowserOnline && <Badge tone="accent">No internet</Badge>}
             </div>
             <p className="text-sm sm:text-[15px] text-ink-muted leading-relaxed">
-              Your focused 3-step workspace for future educators: build a guided lesson
-              plan, turn it into a PPT deck, and watch a full lesson demo video.
+              Prompt-only teaching workspace for Filipino educators — describe your lesson
+              and Turio delivers an overall Lesson Guide, a Canva-standard PPT, and an
+              optional animated Demo Topic Presentation video.
             </p>
           </div>
           <TurioHeaderCompanion size={104} />
@@ -84,7 +87,7 @@ export default function HomePage() {
               id="home-prompt"
               value={quickPrompt}
               onChange={(e) => setQuickPrompt(e.target.value)}
-              placeholder="Share your lesson topic — Turio drafts, you stay in full control..."
+              placeholder='Try: "I need a PPT for this lesson: Photosynthesis for Grade 7"'
               className="flex-1 h-11 rounded-lg border border-border bg-surface px-4 text-sm text-ink placeholder:text-ink-muted/75 focus:border-primary focus:outline-none transition"
             />
             <Button type="submit" size="lg" className="shrink-0">
@@ -93,49 +96,61 @@ export default function HomePage() {
             </Button>
           </form>
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-ink-muted px-0.5">
-            <span>Prepares: 1. Lesson planning guide · 2. PPT slides · 3. Full demo video</span>
+            <div className="flex flex-wrap items-center gap-3">
+              <span>Auto-detects topic, Canva theme & voice pitch</span>
+              <label className="inline-flex items-center gap-1.5 font-semibold text-primary cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={withDemoVideo}
+                  onChange={(e) => setWithDemoVideo(e.target.checked)}
+                  className="accent-primary"
+                />
+                <span>With demo topic presentation</span>
+              </label>
+            </div>
             <Link href="/studio" className="text-primary font-medium hover:underline">
-              Customize options →
+              Open Ask Turio →
             </Link>
           </div>
         </SurfacePanel>
       </section>
 
-      {/* 3-Step Focused Workflow + Readiness Tracker */}
+      {/* 3-Step Live Examples + Readiness Tracker */}
       <section className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-4">
           {[
             {
-              step: "Step 1",
-              href: "/plans",
+              step: "Example 1",
+              href: "/plans/plan_seed_photo",
               title: "Lesson planning guide",
-              meta: `${planCount} saved`,
-              desc: "Guided DepEd & CHED templates with educator tips, objectives, and pacing.",
+              meta: `${planCount} guides`,
+              desc: "See a complete DepEd 4As educator guide — objectives, pacing & delivery tips.",
               icon: BookOpenCheck,
             },
             {
-              step: "Step 2",
-              href: "/slides",
-              title: "PPT slide decks",
+              step: "Example 2",
+              href: "/slides/slides_seed_photo",
+              title: "Canva-standard PPT",
               meta: `${slideCount} decks`,
-              desc: "Turn your lesson guide into editable classroom slides (.PPTX & .PDF).",
+              desc: "Preview a ready-made 7-slide deck designed for Filipino classrooms (.PPTX/.PDF).",
               icon: Presentation,
             },
             {
-              step: "Step 3",
-              href: "/videos",
-              title: "Full demo video",
-              meta: `${videoCount} demos`,
-              desc: "Complete animated lesson walkthrough with captions, transcript & voiceover.",
+              step: "Example 3",
+              href: "/videos?id=vid_photo_overall",
+              title: "Demo topic video",
+              meta: `${videoCount} videos`,
+              desc: "Watch animated zoom/slide/fade transitions with SFX, BGM & pitched voiceover.",
               icon: Clapperboard,
             },
-          ].map((item) => {
+          ].map((item, idx) => {
             const Icon = item.icon;
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                className="group flex flex-col justify-between rounded-xl border border-border bg-surface-card p-5 transition hover:border-primary/45 space-y-3"
+                style={{ animationDelay: `${idx * 70}ms` }}
+                className="demo-card-in group flex flex-col justify-between rounded-xl border border-border bg-surface-card p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/50 active:scale-[0.985] space-y-3"
               >
                 <div className="space-y-2.5">
                   <div className="flex items-center justify-between gap-2">
@@ -272,11 +287,12 @@ export default function HomePage() {
           <span className="text-xs text-ink-muted">DepEd & CHED</span>
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
-          {LESSON_TEMPLATES.map((tpl) => (
+          {LESSON_TEMPLATES.map((tpl, idx) => (
             <Link
               key={tpl.id}
               href={`/plans/new?template=${tpl.id}`}
-              className="group rounded-xl border border-border bg-surface-card p-3.5 transition hover:border-primary/45"
+              style={{ animationDelay: `${idx * 45}ms` }}
+              className="demo-card-in group rounded-xl border border-border bg-surface-card p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/50 active:scale-[0.985]"
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="text-sm font-semibold text-ink group-hover:text-primary transition">
