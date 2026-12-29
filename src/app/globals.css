@@ -223,6 +223,63 @@ a:focus-visible {
   animation: turio-bubble-pop 320ms cubic-bezier(0.22, 1, 0.36, 1) 140ms both;
 }
 
+@keyframes turio-beak-talk {
+  0%, 100% { transform: translateY(0px) scaleY(1); }
+  18% { transform: translateY(2.8px) scaleY(1.18); }
+  36% { transform: translateY(0.4px) scaleY(0.98); }
+  54% { transform: translateY(3.2px) scaleY(1.22); }
+  72% { transform: translateY(0.6px) scaleY(1); }
+  88% { transform: translateY(2.2px) scaleY(1.12); }
+}
+
+@keyframes turio-mouth-open {
+  0%, 100% { opacity: 0; transform: scaleY(0.2); }
+  18%, 54%, 88% { opacity: 1; transform: scaleY(1); }
+  36%, 72% { opacity: 0.2; transform: scaleY(0.35); }
+}
+
+@keyframes turio-chat-reveal-left {
+  0% { opacity: 0; transform: translateX(-10px) scale(0.975); }
+  100% { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+@keyframes turio-chat-reveal-right {
+  0% { opacity: 0; transform: translateX(10px) scale(0.975); }
+  100% { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+@keyframes turio-gentle-tilt {
+  0%, 100% { transform: rotate(0deg); }
+  35% { transform: rotate(-3.5deg); }
+  70% { transform: rotate(2.5deg); }
+}
+
+.turio-beak-talk {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  animation: turio-beak-talk 540ms ease-in-out infinite;
+}
+
+.turio-mouth-open {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  animation: turio-mouth-open 540ms ease-in-out infinite;
+}
+
+.turio-chat-reveal-left {
+  animation: turio-chat-reveal-left 420ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+}
+
+.turio-chat-reveal-right {
+  animation: turio-chat-reveal-right 420ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+}
+
+.turio-gentle-tilt {
+  transform-box: fill-box;
+  transform-origin: 50% 80%;
+  animation: turio-gentle-tilt 4.4s ease-in-out infinite;
+}
+
 .demo-drift-slow {
   animation: demo-drift-slow 12s ease-in-out infinite;
 }
@@ -360,7 +417,12 @@ a:focus-visible {
   .video-anim-zoom_out,
   .video-anim-slide_left,
   .video-anim-slide_up,
-  .video-anim-fade {
+  .video-anim-fade,
+  .turio-beak-talk,
+  .turio-mouth-open,
+  .turio-chat-reveal-left,
+  .turio-chat-reveal-right,
+  .turio-gentle-tilt {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;

@@ -13,7 +13,7 @@ import {
   Star,
 } from "lucide-react";
 import { Badge, Button, ProgressBar, SurfacePanel } from "@/components/ui";
-import { TurioHeaderCompanion } from "@/components/mascot/TurioCharacter";
+import { TurioSpeechHeader } from "@/components/mascot/TurioCharacter";
 import { useWorkspace } from "@/context/WorkspaceContext";
 import { loadCartoonVideos } from "@/lib/storage/cartoon-store";
 import { LESSON_TEMPLATES } from "@/lib/core/templates";
@@ -59,24 +59,15 @@ export default function HomePage() {
 
   return (
     <div className="space-y-8">
-      {/* Welcoming Minimal Header + Frameless Animated Turio + Chat Bubble */}
+      {/* Unified Turio Speech Header (Home: Turio on left, greeting inside speech bubble) */}
       <section className="space-y-5">
-        <div className="flex flex-col-reverse items-start gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-          <div className="space-y-1.5 w-full sm:max-w-xl min-w-0">
-            <div className="flex flex-wrap items-center gap-2">
-              <h1 className="text-[28px] sm:text-[32px] font-bold tracking-[-0.025em] text-ink leading-tight">
-                Welcome back, {settings.studentName}
-              </h1>
-              {!isBrowserOnline && <Badge tone="accent">No internet</Badge>}
-            </div>
-            <p className="text-sm sm:text-[15px] text-ink-muted leading-relaxed">
-              Prompt-only teaching workspace for Filipino educators — describe your lesson
-              and Turio delivers an overall Lesson Guide, a Canva-standard PPT, and an
-              optional animated Demo Topic Presentation video.
-            </p>
-          </div>
-          <TurioHeaderCompanion size={104} />
-        </div>
+        <TurioSpeechHeader
+          side="left"
+          size={110}
+          title={`Welcome back, ${settings.studentName}`}
+          badge={!isBrowserOnline ? <Badge tone="accent">No internet</Badge> : undefined}
+          subtitle="Prompt-only teaching workspace for Filipino educators — describe your lesson and Turio delivers an overall Lesson Guide, a Canva-standard PPT, and an optional animated Demo Topic Presentation video."
+        />
 
         <SurfacePanel className="p-4 sm:p-5 space-y-3">
           <form onSubmit={handleAskTurio} className="flex flex-col sm:flex-row gap-2.5">

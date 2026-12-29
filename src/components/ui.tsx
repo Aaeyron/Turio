@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { cn } from "@/lib/core/utils";
-import { TurioHeaderCompanion } from "@/components/mascot/TurioCharacter";
+import { TurioSpeechHeader } from "@/components/mascot/TurioCharacter";
 
 /* ─────────────────────────────── Button ─────────────────────────────── */
 
@@ -87,7 +87,6 @@ export function PageHeader({
   title,
   subtitle,
   action,
-  mascotMessage,
   hideMascot = false,
   className,
 }: {
@@ -105,8 +104,8 @@ export function PageHeader({
         className
       )}
     >
-      <div className="flex flex-col-reverse items-start gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-        <div className="space-y-1 w-full sm:max-w-xl min-w-0">
+      {hideMascot ? (
+        <div className="space-y-1 max-w-2xl">
           <h1 className="text-[26px] sm:text-[30px] font-bold tracking-[-0.025em] text-ink leading-tight">
             {title}
           </h1>
@@ -116,8 +115,9 @@ export function PageHeader({
             </p>
           )}
         </div>
-        {!hideMascot && <TurioHeaderCompanion message={mascotMessage} />}
-      </div>
+      ) : (
+        <TurioSpeechHeader title={title} subtitle={subtitle} />
+      )}
       {action && (
         <div className="flex flex-wrap items-center gap-2">{action}</div>
       )}

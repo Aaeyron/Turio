@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/core/utils";
 import type { CartoonMood } from "@/lib/core/types";
@@ -9,15 +9,17 @@ import type { CartoonMood } from "@/lib/core/types";
  * Pure transparent animated SVG of Turio the sprout-owl mascot.
  * No border, card, circle, or background frame — blends naturally on any surface.
  * Includes smooth blinking eyes, gentle breathing float, swaying sprout, waving wing,
- * and optional mood expressions for the cute cartoon video player.
+ * optional talking beak animation, and mood expressions.
  */
 export function TurioCharacter({
   size = 104,
   mood = "wave",
+  talking = false,
   className,
 }: {
   size?: number;
   mood?: CartoonMood;
+  talking?: boolean;
   className?: string;
 }) {
   const isCelebrate = mood === "celebrate";
@@ -230,15 +232,38 @@ export function TurioCharacter({
           <path d="M112 68 L115.5 66.5" />
         </g>
 
-        {/* Warm ochre diamond beak */}
-        <path
-          d="M80 71 L85.5 76.5 L80 83 L74.5 76.5 Z"
-          fill="#C99A5B"
-          stroke="#9D743B"
-          strokeWidth="1.5"
-          strokeLinejoin="round"
-        />
-        <path d="M78.5 75.5 L80 73.5" stroke="#E8C99B" strokeWidth="1.2" strokeLinecap="round" />
+        {/* Warm ochre diamond beak with smooth talking animation */}
+        <g>
+          {/* Inner mouth cavity visible gently while talking */}
+          {talking && (
+            <ellipse
+              cx="80"
+              cy="78.4"
+              rx="3.4"
+              ry="2.6"
+              fill="#7A3E32"
+              className="turio-mouth-open"
+            />
+          )}
+          {/* Lower beak (moves smoothly when talking) */}
+          <path
+            d="M75.2 76.5 L84.8 76.5 L80 83 Z"
+            fill="#B78548"
+            stroke="#9D743B"
+            strokeWidth="1.4"
+            strokeLinejoin="round"
+            className={talking ? "turio-beak-talk" : undefined}
+          />
+          {/* Upper beak */}
+          <path
+            d="M80 71 L85.5 76.5 L80 78.2 L74.5 76.5 Z"
+            fill="#C99A5B"
+            stroke="#9D743B"
+            strokeWidth="1.5"
+            strokeLinejoin="round"
+          />
+          <path d="M78.5 75.5 L80 73.5" stroke="#E8C99B" strokeWidth="1.2" strokeLinecap="round" />
+        </g>
 
         {/* Wooden pencil tucked neatly under right wing */}
         <g transform="rotate(-38 106 105)">
@@ -298,9 +323,147 @@ export function getTurioChatMessage(pathname: string): string {
   return match?.message ?? "I'm right here whenever you need help!";
 }
 
+const RANDOM_MOODS: CartoonMood[] = ["wave", "explain", "curious", "celebrate"];
+
 /**
- * Consistent frameless Turio mascot + speech bubble placed directly on the page header,
- * matching the Home screen layout on every screen the user visits.
+ * Alternates Turio's side cleanly across the main workspace screens
+ * so the experience feels lively and expressive as you move between screens.
+ */
+export function getTurioSideForPath(pathname: string): "left" | "right" {
+  if (pathname === "/") return "left";
+  if (pathname.startsWith("/studio")) return "right";
+  if (pathname.startsWith("/plans")) return "left";
+  if (pathname.startsWith("/slides")) return "right";
+  if (pathname.startsWith("/videos")) return "left";
+  if (pathname.startsWith("/library")) return "right";
+  return "left";
+}
+
+/**
+ * Unified Hero Speech Header:
+ * Places the actual page title + subtitle INSIDE Turio's speech bubble so there is
+ * zero duplicate text. Alternates Turio between left and right sides across screens,
+ * with random mood/idle animation, blinking eyes, waving wing, and a talking beak
+ * synced to the speech bubble's smooth entrance.
+ */
+export function TurioSpeechHeader({
+  title,
+  subtitle,
+  badge,
+  side,
+  size = 104,
+  className,
+}: {
+  title: React.ReactNode;
+  subtitle?: React.ReactNode;
+  badge?: React.ReactNode;
+  side?: "left" | "right";
+  size?: number;
+  className?: string;
+}) {
+  const pathname = usePathname();
+  const resolvedSide = side ?? getTurioSideForPath(pathname);
+
+  const [hopKey, setHopKey] = useState(0);
+  const [mood, setMood] = useState<CartoonMood>("wave");
+  const [talking, setTalking] = useState(true);
+  const [extraTilt, setExtraTilt] = useState(false);
+
+  // Pick a random welcoming animation + play talking beak smoothly on route entry
+  useEffect(() => {
+    const picked = RANDOM_MOODS[Math.floor(Math.random() * RANDOM_MOODS.length)];
+    setMood(picked);
+    setExtraTilt(Math.random() > 0.45);
+    setTalking(true);
+    const stopTalk = window.setTimeout(() => setTalking(false), 2600);
+    return () => window.clearTimeout(stopTalk);
+  }, [pathname]);
+
+  const handleTapTurio = () => {
+    setHopKey((k) => k + 1);
+    const nextMood = RANDOM_MOODS[Math.floor(Math.random() * RANDOM_MOODS.length)];
+    setMood(nextMood);
+    setTalking(true);
+    window.setTimeout(() => setTalking(false), 1800);
+  };
+
+  const isLeft = resolvedSide === "left";
+
+  return (
+    <div
+      key={pathname}
+      className={cn(
+        "flex flex-col items-start gap-3 sm:items-center sm:gap-5",
+        isLeft ? "sm:flex-row" : "sm:flex-row-reverse",
+        className
+      )}
+    >
+      {/* Frameless Animated Turio */}
+      <button
+        type="button"
+        onClick={handleTapTurio}
+        aria-label="Tap Turio to wave, hop, and talk"
+        title="Tap Turio!"
+        className="turio-hop-in shrink-0 bg-transparent border-0 p-0 cursor-pointer focus-visible:rounded-xl self-start sm:self-center"
+      >
+        <div
+          key={hopKey}
+          className={cn(
+            hopKey > 0 ? "turio-happy-hop" : "",
+            extraTilt ? "turio-gentle-tilt" : ""
+          )}
+        >
+          <TurioCharacter
+            size={size}
+            mood={mood}
+            talking={talking}
+            className="w-[74px] h-[74px] sm:w-[104px] sm:h-[104px]"
+          />
+        </div>
+      </button>
+
+      {/* Unified Speech Bubble containing the actual Page Title + Subtitle */}
+      <div
+        className={cn(
+          isLeft ? "turio-chat-reveal-left" : "turio-chat-reveal-right",
+          "relative flex-1 min-w-0 w-full rounded-2xl border border-border/90 bg-surface-card px-5 py-4 sm:px-6 sm:py-5 shadow-[0_2px_12px_rgba(29,42,36,0.045)]",
+          isLeft ? "sm:rounded-tl-md" : "sm:rounded-tr-md"
+        )}
+      >
+        {/* Speech Bubble Pointer Tail (Desktop: left or right; Mobile: top-left) */}
+        <span
+          aria-hidden="true"
+          className={cn(
+            "absolute h-3 w-3 rotate-45 bg-surface-card border-border/90",
+            // Mobile: points up toward Turio standing above
+            "-top-[7px] left-7 border-l border-t",
+            // Desktop: points sideways toward Turio on left or right
+            isLeft
+              ? "sm:top-8 sm:-left-[7px] sm:border-l sm:border-b sm:border-t-0 sm:border-r-0"
+              : "sm:top-8 sm:left-auto sm:-right-[7px] sm:border-r sm:border-t sm:border-l-0 sm:border-b-0"
+          )}
+        />
+
+        <div className="space-y-1.5">
+          <div className="flex flex-wrap items-center gap-2">
+            <h1 className="text-[22px] sm:text-[26px] font-bold tracking-[-0.025em] text-ink leading-tight">
+              {title}
+            </h1>
+            {badge}
+          </div>
+          {subtitle && (
+            <p className="text-sm text-ink-muted leading-relaxed">
+              {subtitle}
+            </p>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Legacy helper kept for compatibility if referenced elsewhere.
  */
 export function TurioHeaderCompanion({
   message,
@@ -323,21 +486,18 @@ export function TurioHeaderCompanion({
         className
       )}
     >
-      {/* Clean soft speech bubble pointing to Turio */}
       <div
         role="status"
         aria-live="polite"
         className="turio-bubble-pop relative max-w-[260px] sm:max-w-[190px] rounded-2xl rounded-bl-sm sm:rounded-bl-2xl sm:rounded-br-sm border border-border/75 bg-surface-card px-3 py-2 text-xs font-medium text-ink leading-snug shadow-[0_1px_2px_rgba(29,42,36,0.04)]"
       >
         <span>{text}</span>
-        {/* Small speech bubble tail */}
         <span
           aria-hidden="true"
           className="absolute -left-[5px] bottom-2.5 h-2.5 w-2.5 rotate-45 border-l border-b border-border/75 bg-surface-card sm:left-auto sm:-right-[5px] sm:border-l-0 sm:border-b-0 sm:border-r sm:border-t"
         />
       </div>
 
-      {/* Frameless clickable Turio SVG */}
       <button
         type="button"
         onClick={() => setHopKey((k) => k + 1)}

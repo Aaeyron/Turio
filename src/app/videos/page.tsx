@@ -315,6 +315,7 @@ function VideosPageInner() {
               <div className={cn("shrink-0", playing ? "demo-turio-talk" : "turio-hop-in")}>
                 <TurioCharacter
                   mood={activeScene.mood}
+                  talking={playing}
                   size={aspect === "9:16" ? 116 : 152}
                   className={aspect === "9:16" ? "w-28 h-28" : "w-24 h-24 sm:w-36 sm:h-36"}
                 />
